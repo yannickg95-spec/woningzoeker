@@ -85,5 +85,20 @@
    "Heimstaden: toonde geen woningen in Amsterdam",
    "Zes woningen van Ymere, FRIS en Amstelhoven zijn alleen via Funda bekeken"
   ]
+ },
+ {
+  "tijd": "2026-12-29T14:59",
+  "samenvatting": "Zuidoost valt voortaan af. Begin met Olga de Haasstraat 365 en 445, en reageer daarna op Bert Haanstrakade 880 en Krijn Taconiskade 86.",
+  "nieuw": [
+   "lorriestraat-28"
+  ],
+  "weg": [
+   "pietersbergweg-29-c",
+   "meernhof-154",
+   "maasdrielhof-44",
+   "vianenstraat-152",
+   "pietersbergweg-29-b"
+  ],
+  "niet_gelukt": []
  }
 ]

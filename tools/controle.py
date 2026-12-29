@@ -43,6 +43,8 @@ for w in woningen:
         fouten.append(f"{n}: tijd moet JJJJ-MM-DDTUU:MM zijn")
     if any(w[v] is not None and not TIJD.fullmatch(w[v]) for v in ("sluit", "gecontroleerd")):
         fouten.append(f"{n}: sluit en gecontroleerd moeten JJJJ-MM-DDTUU:MM of null zijn")
+    if w["status"] == "beschikbaar" and w["stadsdeel"] == "Zuidoost":
+        fouten.append(f"{n}: Zuidoost valt buiten het zoekgebied")
     if w["kans"] == "goed" and w["status"] == "beschikbaar" and (not w["gecontroleerd"] or "funda.nl" in w["link"]):
         fouten.append(f"{n}: goede kans mag alleen na controle op en met een link naar de site van de verhuurder")
 open_ = sorted((w for w in woningen if w.get("status") == "beschikbaar" and "rang" in w), key=lambda w: w["rang"])

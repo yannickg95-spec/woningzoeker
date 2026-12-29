@@ -20,6 +20,12 @@ Per verhuurder: waar het aanbod staat en hoe je ziet of een woning nog kans maak
 - Funda: https://www.funda.nl/zoeken/huur?selected_area=["amsterdam"]&price="-1800"&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down", met `&search_result=2` voor de volgende pagina. Zoek elke woning daarna op bij de verhuurder zelf.
 - Pararius staat automatisch uitlezen niet toe.
 
+## Rond Spaklerweg
+Kijk hier elke update extra goed naar:
+- De Spakler, Spaklerweg 12: via vb&t en soms MVGM. Zit vaak snel aan 200 reacties.
+- State, Solitudolaan en Lindenhoeveweg: via MVGM.
+- Amstelvlietstraat, Welnastraat en Welnapad: via MVGM, vaak boven € 1.800.
+
 ## Een paar keer per week
 - REBO: https://www.rebogroep.nl/vestigingen/amsterdam-particulier (browser)
 - Hoen: https://www.hoen.nl/huurwoningen
