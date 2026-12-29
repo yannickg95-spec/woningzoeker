@@ -97,6 +97,11 @@ h1 {
 .feiten .huur small { font-size: 1rem; font-weight: 400; color: var(--zacht); }
 .notitie { margin: .5rem 0 0; max-width: 58ch; }
 .extra { margin: .35rem 0 0; color: var(--zacht); }
+.druk { margin: .5rem 0 0; color: var(--rood); font-weight: 700; }
+.let-op { color: var(--rood); }
+.project { padding-block: 1.25rem; border-top: 1px solid var(--lijn); }
+.project h3 { margin: 0 0 .25rem; font: 600 1.375rem/1.2 "Barlow Semi Condensed", sans-serif; }
+.project p { margin: 0 0 .25rem; max-width: 65ch; }
 .nieuw { color: var(--rood); font-weight: 700; }
 
 .acties { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1rem; }

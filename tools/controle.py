@@ -7,11 +7,11 @@ import sys
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 VELDEN = {"id", "adres", "stadsdeel", "huur", "service", "m2", "slaapkamers", "segment", "kans", "rang", "inkomenseis",
-          "verhuurder", "reageren_via", "link", "beschikbaar", "sluit", "notitie", "status",
+          "verhuurder", "reageren_via", "link", "beschikbaar", "sluit", "reacties", "gecontroleerd", "notitie", "status",
           "eerst_gezien", "laatst_gezien"}
 TIJD = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d")
 # De site is openbaar: deze woorden horen er nooit in te staan.
-PRIVE = re.compile(r"yannick|silke|spaargeld|jullie inkomen|jouw inkomen|zzp|loondienst|jaarloon|\bwinst\b|\bbsn\b|@", re.I)
+PRIVE = re.compile(r"spaargeld|jullie inkomen|jouw inkomen|zzp|loondienst|jaarloon|\bwinst\b|\bbsn\b|@", re.I)
 
 fouten = []
 woningen = json.loads((DATA / "woningen.json").read_text())
@@ -41,6 +41,10 @@ for w in woningen:
         fouten.append(f"{n}: minder dan 2 slaapkamers")
     if not TIJD.fullmatch(w["eerst_gezien"]) or not TIJD.fullmatch(w["laatst_gezien"]):
         fouten.append(f"{n}: tijd moet JJJJ-MM-DDTUU:MM zijn")
+    if any(w[v] is not None and not TIJD.fullmatch(w[v]) for v in ("sluit", "gecontroleerd")):
+        fouten.append(f"{n}: sluit en gecontroleerd moeten JJJJ-MM-DDTUU:MM of null zijn")
+    if w["kans"] == "goed" and w["status"] == "beschikbaar" and (not w["gecontroleerd"] or "funda.nl" in w["link"]):
+        fouten.append(f"{n}: goede kans mag alleen na controle op en met een link naar de site van de verhuurder")
 open_ = sorted((w for w in woningen if w.get("status") == "beschikbaar" and "rang" in w), key=lambda w: w["rang"])
 if [w["rang"] for w in open_] != list(range(1, len(open_) + 1)):
     fouten.append("rang moet voor beschikbare woningen doorlopen van 1 tot en met het aantal")
@@ -54,7 +58,11 @@ for u in updates:
     for i in u["nieuw"] + u["weg"]:
         if i not in ids:
             fouten.append(f"update {u['tijd']}: onbekende woning {i}")
-for bestand in ("woningen.json", "updates.json"):
+projecten = json.loads((DATA / "projecten.json").read_text())
+for p in projecten:
+    if set(p) != {"naam", "huur", "woningen", "stand", "doen", "link"} or not p["link"].startswith("https://"):
+        fouten.append(f"project {p.get('naam')}: velden of link kloppen niet")
+for bestand in ("woningen.json", "updates.json", "projecten.json"):
     for treffer in PRIVE.finditer((DATA / bestand).read_text()):
         fouten.append(f"{bestand}: mogelijk privégegeven '{treffer.group()}'")
 

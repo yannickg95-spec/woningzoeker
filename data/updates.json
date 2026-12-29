@@ -38,5 +38,52 @@
    "Mijn DAK (WoningNet): werkt alleen in een gewone browser",
    "Pararius: staat automatisch uitlezen niet toe"
   ]
+ },
+ {
+  "tijd": "2026-12-29T14:48",
+  "samenvatting": "Begin met Pietersbergweg 29 C: 72 m² voor € 1.250, per direct vrij. Reageer daarna op Olga de Haasstraat 365 en 445 en op de twee woningen van Van der Linden.",
+  "nieuw": [
+   "pietersbergweg-29-c",
+   "olga-de-haasstraat-365",
+   "olga-de-haasstraat-445",
+   "bert-haanstrakade-880",
+   "krijn-taconiskade-86",
+   "dirk-sonoystraat-31-2",
+   "bert-haanstrakade-552",
+   "sumatrakade-1213",
+   "maasdrielhof-44",
+   "vianenstraat-152",
+   "bert-haanstrakade-778",
+   "borgloonstraat-83",
+   "elzenhagensingel-1151",
+   "kraanspoor-3-b6",
+   "elzenhagensingel-295-a",
+   "elzenhagensingel-1163",
+   "bert-haanstrakade-784",
+   "kraanspoor-3-t8",
+   "solitudolaan-274",
+   "tt-vasumweg-32-r3",
+   "pietersbergweg-29-b",
+   "faas-wilkesstraat-131-b",
+   "tt-vasumweg-40-d2"
+  ],
+  "weg": [
+   "hiraistraat-3-c32",
+   "faas-wilkesstraat-109-e",
+   "bottelarijstraat-255",
+   "andoornstraat-11",
+   "wingerdweg-93-1",
+   "jan-tooropstraat-3-x",
+   "wijnsilostraat-28",
+   "bottelarijstraat-201",
+   "spadinalaan-627",
+   "grasweg-128",
+   "vluchtladderstraat-36"
+  ],
+  "niet_gelukt": [
+   "Pararius: staat automatisch uitlezen niet toe",
+   "Heimstaden: toonde geen woningen in Amsterdam",
+   "Zes woningen van Ymere, FRIS en Amstelhoven zijn alleen via Funda bekeken"
+  ]
  }
 ]

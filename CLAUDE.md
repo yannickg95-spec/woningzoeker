@@ -5,25 +5,43 @@ Statische site met huurwoningen in Amsterdam. Wordt twee keer per dag bijgewerkt
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
 
+## Belangrijkste regel: kijk bij de verhuurder zelf
+Funda en andere verzamelsites zijn alleen een wegwijzer. Een woning kan daar open staan terwijl de verhuurder al gesloten is. Zoek daarom elke woning op bij de verhuurder of makelaar zelf, en controleer daar:
+1. de status (te huur, gereserveerd, onder optie, verhuurd onder voorbehoud);
+2. het aantal reacties, als dat er staat, en of reageren nog kan;
+3. de sluitingsdatum en hoe er gekozen wordt (loting of volgorde van binnenkomst);
+4. de inkomenseis, de voorrangsregels en voor wie de woning bedoeld is.
+
+Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat per verhuurder waar dit te vinden is.
+
 ## Bestanden
 - `data/woningen.json`: alle woningen die ooit zijn gevonden. Nooit verwijderen, wel `status` op `weg` zetten.
 - `data/updates.json`: het logboek, één item per update.
+- `data/projecten.json`: nieuwbouw en wachtlijsten.
 - `tools/controle.py`: altijd draaien voor een commit. Bij een fout: herstellen, niet pushen.
+- `BRONNEN.md`: aanvullen als een bron verandert of als er een nieuwe goede bron is.
 - `index.html`, `style.css`, `app.js`: niet aanpassen tijdens een gewone update.
 
 ## Velden van een woning
 - `id`: adres in kleine letters met streepjes, zoals `andoornstraat-11`. Een `id` verandert nooit.
 - `stadsdeel`: alleen invullen als de advertentie het noemt of het zeker is, anders `null`.
 - `huur`, `service`, `m2`, `slaapkamers`: getallen. `service` en `slaapkamers` zijn `null` als ze niet vermeld zijn.
-- `segment`: `middenhuur` (kale huur tot en met € 1.263,32 in 2027) of `vrije sector`.
-- `kans`: `goed`, `redelijk` of `klein`. Kijk naar de inkomenseis, voorrangsregels, concurrentie (aantal aanvragen, hoe lang de woning online staat) en onduidelijkheden.
+- `segment`: `middenhuur` (kale huur tot en met € 1.263,32 in 2027, of de verhuurder noemt het zelf middenhuur) of `vrije sector`.
+- `kans`: `goed`, `redelijk` of `klein`. `goed` mag alleen als de woning bij de verhuurder zelf is gecontroleerd en nog open staat.
 - `rang`: volgorde van slagingskans, 1 is de beste. Loopt zonder gaten door over alle beschikbare woningen en volgt `kans`. Bepaal de rang bij elke update opnieuw. Woningen die `weg` zijn, houden hun laatste rang.
-- `inkomenseis`: de eis van de verhuurder als tekst, of `null` als die niet vermeld is. Nooit iets over het inkomen van de zoekers.
+- `inkomenseis`: de eis van de verhuurder als tekst, of `null`. Nooit iets over het inkomen van de zoekers.
 - `reageren_via`: waar de reactie echt telt. Voor MVGM Wonen is dat `ikwilhuren.nu`, niet Funda.
-- `beschikbaar`, `sluit`: tekst zoals `1 februari 2027`, of `null`.
-- `notitie`: één of twee korte zinnen.
-- `status`: `beschikbaar` of `weg`. Alleen `weg` als de advertentie dat zegt of niet meer bestaat, niet omdat een site even niet te lezen was.
+- `link`: de pagina bij de verhuurder. Alleen Funda als er geen andere pagina is.
+- `beschikbaar`: tekst zoals `1 februari 2027`, of `null`.
+- `sluit`: uiterste moment om te reageren, `JJJJ-MM-DDTUU:MM` in Nederlandse tijd, of `null`. De site verbergt een woning vanzelf na dit moment.
+- `reacties`: aantal reacties of aanvragen als getal, of `null` als de verhuurder het niet toont.
+- `gecontroleerd`: laatste controle bij de verhuurder zelf, `JJJJ-MM-DDTUU:MM`, of `null` als alleen Funda is bekeken.
+- `notitie`: één of twee korte zinnen. Bij `weg`: de reden, die verschijnt in het logboek.
+- `status`: `beschikbaar` of `weg`. Alleen `weg` als de verhuurder dat zegt, reageren niet meer kan, de deadline voorbij is, de doelgroep niet past of de woning niet meer in een volledig gelezen lijst staat. Niet omdat een site even niet te lezen was.
 - `eerst_gezien`, `laatst_gezien`: Nederlandse tijd, `JJJJ-MM-DDTUU:MM`.
 
 ## Velden van een update
 `tijd`, `samenvatting` (één of twee zinnen, staat groot bovenaan de site), `nieuw` en `weg` (lijsten met id's), `niet_gelukt` (bronnen die niet te lezen waren). Voeg ook een item toe als er niets nieuws is.
+
+## Velden van een project
+`naam`, `huur`, `woningen`, `stand`, `doen` en `link`, allemaal korte tekst.

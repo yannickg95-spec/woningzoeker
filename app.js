@@ -7,7 +7,7 @@
   ];
   const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   const $ = (id) => document.getElementById(id);
-  let woningen = [], updates = [], filter = "alles";
+  let woningen = [], updates = [], projecten = [], filter = "alles";
 
   const lees = () => { try { return new Set(JSON.parse(localStorage.getItem(OPSLAG)) || []); } catch { return new Set(); } };
   const gereageerd = lees();
@@ -19,6 +19,10 @@
     const dag = new Intl.DateTimeFormat("nl-NL", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z"));
     return u ? `${dag} om ${u.slice(0, 5)}` : dag;
   };
+
+  const nuTekst = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", dateStyle: "short", timeStyle: "short" }).format(new Date()).replace(" ", "T");
+  const verlopen = (w) => Boolean(w.sluit) && w.sluit < nuTekst;
+  const isOpen = (w) => w.status !== "weg" && !verlopen(w);
 
   // Alles gaat als tekst de pagina in, nooit als HTML.
   const el = (tag, klasse, ...kinderen) => {
@@ -44,8 +48,11 @@
     const extra = [`Verhuurder: ${w.verhuurder}.`];
     if (w.inkomenseis) extra.push(`Inkomenseis: ${w.inkomenseis}.`);
     if (w.beschikbaar) extra.push(`Beschikbaar: ${w.beschikbaar.charAt(0).toLowerCase() + w.beschikbaar.slice(1)}.`);
-    if (w.sluit) extra.push(`Reageren kan tot ${w.sluit}.`);
     extra.push(`Reageren via ${w.reageren_via}.`);
+    const druk = [];
+    if (w.sluit) druk.push(verlopen(w) ? "De reactietijd is voorbij." : `Reageer uiterlijk ${datum(w.sluit)}.`);
+    if (w.reacties != null) druk.push(`Al ${w.reacties} aanvragen.`);
+    const bron = w.gecontroleerd ? `Gecontroleerd bij de verhuurder op ${datum(w.gecontroleerd)}.` : "Nog niet bij de verhuurder zelf gecontroleerd, alleen op Funda.";
 
     const vak = document.createElement("input");
     vak.type = "checkbox"; vak.checked = gereageerd.has(w.id);
@@ -56,14 +63,20 @@
     });
     const acties = el("div", "acties", link(w.link, "Bekijk de advertentie", "knop"), el("label", "vink", vak, "Gereageerd"));
     return el("article", w.status === "weg" ? "woning weg" : "woning", bord,
-      el("div", "", feiten, el("p", "notitie", w.status === "weg" ? "Niet meer beschikbaar." : w.notitie), el("p", "extra", extra.join(" ").replaceAll("€ ", "€\u00a0")), acties));
+      el("div", "", feiten, druk.length ? el("p", "druk", druk.join(" ")) : null, el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "extra", extra.join(" ").replaceAll("€ ", "€\u00a0")), el("p", w.gecontroleerd ? "extra" : "extra let-op", bron), acties));
   }
 
   function toon() {
     const zichtbaar = woningen.filter((w) =>
-      filter === "gereageerd" ? gereageerd.has(w.id) : w.status !== "weg" && (filter === "alles" || w.segment === filter));
+      filter === "gereageerd" ? gereageerd.has(w.id) : isOpen(w) && (filter === "alles" || w.segment === filter));
     const doel = $("woningen");
     doel.replaceChildren();
+    if (filter === "nieuwbouw") {
+      doel.append(el("section", "groep", el("h2", "", "Nieuwbouw en wachtlijsten"),
+        el("p", "", "Projecten om nu al bij aan te melden, zodat je bericht krijgt als er iets vrijkomt."),
+        ...projecten.map((p) => el("article", "project", el("h3", "", p.naam), el("p", "", `${p.huur}. ${p.woningen}.`), el("p", "", p.stand), el("p", "extra", p.doen), el("div", "acties", link(p.link, "Bekijk het project", "knop"))))));
+      return;
+    }
     for (const [sleutel, kop, uitleg] of GROEPEN) {
       const lijst = zichtbaar.filter((w) => w.kans === sleutel)
         .sort((a, b) => a.rang - b.rang);
@@ -80,12 +93,12 @@
     const opId = new Map(woningen.map((w) => [w.id, w]));
     const namen = (ids) => el("ul", "", ...ids.map((id) => {
       const w = opId.get(id);
-      return el("li", "", w ? (link(w.link, w.adres) || w.adres) : id, w ? `, ${euro.format(w.huur)}` : "");
+      return el("li", "", w ? (link(w.link, w.adres) || w.adres) : id, w ? (w.status === "weg" ? `: ${w.notitie}` : `, ${euro.format(w.huur)}`) : "");
     }));
     $("updates").replaceChildren(...updates.map((u, i) => {
       const inhoud = el("div", "inhoud", el("p", "", u.samenvatting));
       if (u.nieuw.length) inhoud.append(el("p", "", "Nieuw in deze update:"), namen(u.nieuw));
-      if (u.weg.length) inhoud.append(el("p", "", "Niet meer beschikbaar:"), namen(u.weg));
+      if (u.weg.length) inhoud.append(el("p", "", "Afgevallen:"), namen(u.weg));
       if (u.niet_gelukt.length) inhoud.append(el("p", "", "Niet kunnen lezen:"), el("ul", "", ...u.niet_gelukt.map((t) => el("li", "", t))));
       const n = u.nieuw.length;
       const d = el("details", "", el("summary", "", `${datum(u.tijd)}: ${n ? `${n} nieuwe woning${n === 1 ? "" : "en"}` : "niets nieuws"}`), inhoud);
@@ -101,10 +114,11 @@
   }));
 
   const haal = (pad) => fetch(pad, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(pad); return r.json(); });
-  Promise.all([haal("data/woningen.json"), haal("data/updates.json")]).then(([w, u]) => {
+  Promise.all([haal("data/woningen.json"), haal("data/updates.json"), haal("data/projecten.json")]).then(([w, u, p]) => {
     woningen = w;
+    projecten = p;
     updates = u.sort((a, b) => b.tijd.localeCompare(a.tijd));
-    const open = woningen.filter((x) => x.status !== "weg").length;
+    const open = woningen.filter(isOpen).length;
     $("titel").textContent = `${open} huurwoning${open === 1 ? "" : "en"} in Amsterdam ${open === 1 ? "staat" : "staan"} open`;
     if (updates[0]) {
       $("advies").textContent = updates[0].samenvatting;
