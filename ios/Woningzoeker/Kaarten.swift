@@ -80,6 +80,35 @@ private struct Acties<W: Woning>: View {
     }
 }
 
+/// Hoeveel keer de huur er wordt gevraagd, en of het ingevulde inkomen genoeg is.
+private struct HuureisTekst: View {
+    let woning: Huurwoning
+    @Environment(Winkel.self) private var winkel
+
+    var body: some View {
+        if let eis = Huureis(woning) {
+            Text(opgemaakt(eis.tekst))
+            if let oordeel = eis.toets(winkel.inkomen) {
+                Text("\(Text(oordeel.kop).bold().foregroundStyle(kleur(oordeel.uitkomst))) \(oordeel.uitleg)")
+            }
+        } else if let eis = woning.inkomenseis {
+            Text("Huureis: \(eis).".replacingOccurrences(of: "€ ", with: "€\u{00A0}"))
+        }
+    }
+
+    private func opgemaakt(_ tekst: String) -> AttributedString {
+        (try? AttributedString(markdown: tekst)) ?? AttributedString(tekst)
+    }
+
+    private func kleur(_ uitkomst: Huureis.Uitkomst) -> Color {
+        switch uitkomst {
+        case .ja: .green
+        case .misschien: .primary
+        case .nee: .red
+        }
+    }
+}
+
 struct HuurKaart: View {
     let woning: Huurwoning
     @Environment(Winkel.self) private var winkel
@@ -99,6 +128,7 @@ struct HuurKaart: View {
             if let aantal = woning.reacties {
                 Text("Al \(aantal) aanvragen.").bold().foregroundStyle(.red)
             }
+            HuureisTekst(woning: woning)
             Text(woning.notitie)
             Text(details).foregroundStyle(.secondary)
             Acties(woning: woning)
@@ -107,7 +137,6 @@ struct HuurKaart: View {
 
     private var details: String {
         var delen = ["Verhuurder: \(woning.verhuurder)."]
-        if let eis = woning.inkomenseis { delen.append("Inkomenseis: \(eis).") }
         if let vanaf = woning.beschikbaar { delen.append("Beschikbaar: \(vanaf).") }
         delen.append("Reageren via \(woning.reageren_via).")
         return delen.joined(separator: " ").replacingOccurrences(of: "€ ", with: "€\u{00A0}")

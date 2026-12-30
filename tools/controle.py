@@ -7,6 +7,7 @@ import sys
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 VELDEN = {"id", "adres", "plaats", "stadsdeel", "huur", "service", "m2", "slaapkamers", "segment", "kans", "rang", "inkomenseis",
+          "factor", "factor_bron", "tweede_inkomen",
           "verhuurder", "reageren_via", "link", "beschikbaar", "sluit", "reacties", "gecontroleerd", "notitie", "status",
           "eerst_gezien", "laatst_gezien"}
 TIJD = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d")
@@ -49,6 +50,15 @@ for w in woningen:
         fouten.append(f"{n}: tijd moet JJJJ-MM-DDTUU:MM zijn")
     if any(w[v] is not None and not TIJD.fullmatch(w[v]) for v in ("sluit", "gecontroleerd")):
         fouten.append(f"{n}: sluit en gecontroleerd moeten JJJJ-MM-DDTUU:MM of null zijn")
+    f = w["factor"]
+    if f is not None and not (isinstance(f, list) and len(f) == 2 and all(isinstance(x, (int, float)) for x in f) and 2 <= f[0] <= f[1] <= 6):
+        fouten.append(f"{n}: factor moet [laagste, hoogste] of null zijn")
+    if (f is None) != (w["factor_bron"] is None) or w["factor_bron"] not in (None, "verhuurder", "gebruikelijk"):
+        fouten.append(f"{n}: factor_bron moet verhuurder of gebruikelijk zijn, en null als factor null is")
+    if w["tweede_inkomen"] not in (None, 50, 100):
+        fouten.append(f"{n}: tweede_inkomen moet 100, 50 of null zijn")
+    if w["status"] == "beschikbaar" and f is None and not w["inkomenseis"]:
+        fouten.append(f"{n}: vul factor in, zo nodig de gebruikelijke eis van de verhuurder")
     if w["status"] == "beschikbaar" and w["stadsdeel"] == "Zuidoost":
         fouten.append(f"{n}: Zuidoost valt buiten het zoekgebied")
     if w["status"] == "beschikbaar":

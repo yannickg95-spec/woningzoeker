@@ -38,6 +38,42 @@
     return a;
   };
 
+  // Inkomen van de gebruiker: alleen in de opslag van deze browser.
+  const INKOMEN = "woningzoeker-inkomen";
+  const leesInkomen = () => { try { return JSON.parse(localStorage.getItem(INKOMEN)) || {}; } catch { return {}; } };
+  let inkomen = leesInkomen();
+  const keer = (f) => f.map((x) => x.toLocaleString("nl-NL")).filter((x, i, a) => a.indexOf(x) === i).join(" tot ");
+  const bedrag = (n) => euro.format(n).replace(/\s/, "\u00a0");
+
+  // Geeft [soort, kop, uitleg]. Dezelfde regels staan in ios/Woningzoeker/Modellen.swift.
+  function toets(w) {
+    const eerste = inkomen.eerste || 0, tweede = inkomen.tweede || 0;
+    if (!w.factor || eerste + tweede <= 0) return null;
+    const [laag, hoog] = w.factor.map((f) => Math.ceil(w.huur * f));
+    const spaar = (inkomen.spaar || 0) * 0.1 / 12;
+    const oordeel = (telt) => {
+      const los = Math.round(eerste + tweede * telt), met = Math.round(eerste + tweede * telt + spaar);
+      if (los >= hoog) return ["ja", "Ja, jullie voldoen.", `Jullie hebben ${bedrag(los)} per maand.`];
+      if (met >= hoog) return ["ja", "Ja, als jullie spaargeld meetelt.", `Jullie hebben ${bedrag(los)} per maand, met spaargeld ${bedrag(met)}.`];
+      if (los >= laag) return ["misschien", `Alleen als ${keer([w.factor[0]])} keer de huur geldt.`, `Jullie hebben ${bedrag(los)} per maand${spaar ? `, met spaargeld ${bedrag(met)}` : ""}.`];
+      if (met >= laag) return ["misschien", laag === hoog ? "Ja, als jullie spaargeld meetelt." : `Alleen als ${keer([w.factor[0]])} keer de huur geldt en jullie spaargeld meetelt.`, `Jullie hebben ${bedrag(los)} per maand, met spaargeld ${bedrag(met)}.`];
+      return ["nee", "Nee, jullie voldoen niet.", `Jullie hebben ${bedrag(met)} per maand${spaar ? ", met spaargeld erbij" : ""}. Dat is ${bedrag(laag - met)} te weinig.`];
+    };
+    if (w.tweede_inkomen) return oordeel(w.tweede_inkomen / 100);
+    const vol = oordeel(1), half = oordeel(0.5);
+    if (tweede > 0 && vol[0] !== "nee" && half[1] !== vol[1]) return [half[0] === "nee" ? "misschien" : vol[0], vol[1], `${vol[2]} Vraag of het tweede inkomen helemaal meetelt.`];
+    return vol;
+  }
+
+  function huureis(w) {
+    if (!w.factor) return w.inkomenseis ? el("p", "eis", `Huureis: ${w.inkomenseis}.`.replaceAll("€ ", "€\u00a0")) : null;
+    const bedragen = [...new Set(w.factor.map((f) => bedrag(Math.ceil(w.huur * f))))].join(" tot ");
+    const p = el("p", "eis", el("b", "", `Huureis: ${keer(w.factor)} keer de huur.`), ` Dat is ${bedragen} bruto per maand.`);
+    if (w.factor_bron === "gebruikelijk") p.append(" De advertentie noemt geen eis, dit is bij deze verhuurder gebruikelijk.");
+    const t = toets(w);
+    return t ? el("div", "", p, el("p", "eis", el("b", t[0], t[1]), ` ${t[2]}`)) : p;
+  }
+
   const maakBord = (w) => el("div", "bord", el("h3", "", w.adres), el("p", "", w.stadsdeel ? `${w.plaats} ${w.stadsdeel}` : w.plaats));
 
   function maakActies(w) {
@@ -72,7 +108,6 @@
     const feiten = el("p", "feiten", huur, el("span", "", `${w.m2} m²`), el("span", "", slk), el("span", "", w.segment === "middenhuur" ? "Middenhuur" : "Vrije sector"), nieuw ? el("span", "nieuw", "Nieuw") : null);
 
     const extra = [`Verhuurder: ${w.verhuurder}.`];
-    if (w.inkomenseis) extra.push(`Inkomenseis: ${w.inkomenseis}.`);
     if (w.beschikbaar) extra.push(`Beschikbaar: ${w.beschikbaar.charAt(0).toLowerCase() + w.beschikbaar.slice(1)}.`);
     extra.push(`Reageren via ${w.reageren_via}.`);
     const druk = [];
@@ -82,7 +117,7 @@
 
     const acties = maakActies(w);
     return el("article", w.status === "weg" ? "woning weg" : "woning", bord,
-      el("div", "", feiten, druk.length ? el("p", "druk", druk.join(" ")) : null, el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "extra", extra.join(" ").replaceAll("€ ", "€\u00a0")), el("p", w.gecontroleerd ? "extra" : "extra let-op", bron), acties));
+      el("div", "", feiten, druk.length ? el("p", "druk", druk.join(" ")) : null, w.status === "weg" ? null : huureis(w), el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "extra", extra.join(" ").replaceAll("€ ", "€\u00a0")), el("p", w.gecontroleerd ? "extra" : "extra let-op", bron), acties));
   }
 
   function toon() {
@@ -135,6 +170,23 @@
     document.querySelectorAll("[data-filter]").forEach((k) => k.setAttribute("aria-pressed", String(k === knop)));
     toon();
   }));
+
+  const formulier = $("inkomen-form");
+  const vulIn = () => { for (const v of ["eerste", "tweede", "spaar"]) formulier.elements[v].value = inkomen[v] || ""; };
+  vulIn();
+  const bewaarInkomen = () => { try { localStorage.setItem(INKOMEN, JSON.stringify(inkomen)); } catch { /* opslag niet beschikbaar */ } };
+  formulier.addEventListener("submit", (e) => e.preventDefault());
+  formulier.addEventListener("input", () => {
+    inkomen = Object.fromEntries(["eerste", "tweede", "spaar"].map((v) => [v, Math.max(0, formulier.elements[v].valueAsNumber || 0)]));
+    bewaarInkomen();
+    toon();
+  });
+  $("wis").addEventListener("click", () => {
+    inkomen = {};
+    try { localStorage.removeItem(INKOMEN); } catch { /* opslag niet beschikbaar */ }
+    vulIn();
+    toon();
+  });
 
   const haal = (pad) => fetch(pad, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(pad); return r.json(); });
   Promise.all([haal("data/woningen.json"), haal("data/updates.json"), haal("data/projecten.json"), haal("data/koop.json")]).then(([w, u, p, k]) => {

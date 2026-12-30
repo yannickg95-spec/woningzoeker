@@ -28,6 +28,9 @@ struct Huurwoning: Woning, Codable {
     let kans: String
     let rang: Int
     let inkomenseis: String?
+    let factor: [Double]?
+    let factor_bron: String?
+    let tweede_inkomen: Double?
     let verhuurder: String
     let reageren_via: String
     let link: String
@@ -102,7 +105,76 @@ enum Tijd {
 }
 
 extension Double {
+    var keer: String { formatted(.number.precision(.fractionLength(0...2)).locale(Locale(identifier: "nl_NL"))) }
     var euro: String {
         formatted(.currency(code: "EUR").precision(.fractionLength(0)).locale(Locale(identifier: "nl_NL")))
+    }
+}
+
+/// Bruto bedragen die de gebruiker zelf invult. Ze blijven op dit toestel.
+struct Inkomen: Codable, Equatable, Sendable {
+    var eerste: Double?
+    var tweede: Double?
+    var spaargeld: Double?
+
+    var isIngevuld: Bool { (eerste ?? 0) + (tweede ?? 0) > 0 }
+}
+
+/// De huureis van een woning, en of iemand eraan voldoet. Dezelfde regels staan in app.js.
+struct Huureis {
+    enum Uitkomst { case ja, misschien, nee }
+    struct Oordeel: Equatable {
+        let uitkomst: Uitkomst
+        let kop: String
+        var uitleg: String
+    }
+
+    let tekst: String
+    private let laagsteFactor: Double
+    private let laag: Double
+    private let hoog: Double
+    private let teltTweede: Double?
+
+    init?(_ woning: Huurwoning) {
+        guard let factor = woning.factor, let eerste = factor.first, let laatste = factor.last else { return nil }
+        laagsteFactor = eerste
+        laag = (woning.huur * eerste).rounded(.up)
+        hoog = (woning.huur * laatste).rounded(.up)
+        teltTweede = woning.tweede_inkomen.map { $0 / 100 }
+        let keer = eerste == laatste ? eerste.keer : "\(eerste.keer) tot \(laatste.keer)"
+        let bedrag = laag == hoog ? laag.euro : "\(laag.euro) tot \(hoog.euro)"
+        var zin = "**Huureis: \(keer) keer de huur.** Dat is \(bedrag) bruto per maand."
+        if woning.factor_bron == "gebruikelijk" { zin += " De advertentie noemt geen eis, dit is bij deze verhuurder gebruikelijk." }
+        tekst = zin
+    }
+
+    func toets(_ inkomen: Inkomen) -> Oordeel? {
+        guard inkomen.isIngevuld else { return nil }
+        if let teltTweede { return oordeel(inkomen, teltTweede) }
+        var vol = oordeel(inkomen, 1)
+        let half = oordeel(inkomen, 0.5)
+        if (inkomen.tweede ?? 0) > 0, vol.uitkomst != .nee, half.kop != vol.kop {
+            vol = Oordeel(uitkomst: half.uitkomst == .nee ? .misschien : vol.uitkomst, kop: vol.kop,
+                          uitleg: vol.uitleg + " Vraag of het tweede inkomen helemaal meetelt.")
+        }
+        return vol
+    }
+
+    private func oordeel(_ inkomen: Inkomen, _ telt: Double) -> Oordeel {
+        let basis = (inkomen.eerste ?? 0) + (inkomen.tweede ?? 0) * telt
+        let spaar = (inkomen.spaargeld ?? 0) * 0.1 / 12
+        let los = basis.rounded(), met = (basis + spaar).rounded()
+        let metSpaargeld = "Jullie hebben \(los.euro) per maand, met spaargeld \(met.euro)."
+        if los >= hoog { return Oordeel(uitkomst: .ja, kop: "Ja, jullie voldoen.", uitleg: "Jullie hebben \(los.euro) per maand.") }
+        if met >= hoog { return Oordeel(uitkomst: .ja, kop: "Ja, als jullie spaargeld meetelt.", uitleg: metSpaargeld) }
+        if los >= laag {
+            return Oordeel(uitkomst: .misschien, kop: "Alleen als \(laagsteFactor.keer) keer de huur geldt.",
+                           uitleg: spaar > 0 ? metSpaargeld : "Jullie hebben \(los.euro) per maand.")
+        }
+        if met >= laag {
+            return Oordeel(uitkomst: .misschien, kop: "Alleen als \(laagsteFactor.keer) keer de huur geldt en jullie spaargeld meetelt.", uitleg: metSpaargeld)
+        }
+        return Oordeel(uitkomst: .nee, kop: "Nee, jullie voldoen niet.",
+                       uitleg: "Jullie hebben \(met.euro) per maand\(spaar > 0 ? ", met spaargeld erbij" : ""). Dat is \((laag - met).euro) te weinig.")
     }
 }

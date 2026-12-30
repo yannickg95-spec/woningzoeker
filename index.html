@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Woningen in Amsterdam en Amstelveen</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23143f8c'/%3E%3Cpath d='M8 25V13l4-3V7h8v3l4 3v12z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="kop">
@@ -23,6 +23,19 @@
     <button type="button" data-filter="nieuwbouw" aria-pressed="false">Nieuwbouw</button>
     <button type="button" data-filter="gereageerd" aria-pressed="false">Gereageerd</button>
   </div>
+  <details class="inkomen" id="inkomen">
+    <summary>Voldoen wij aan de huureis?</summary>
+    <form id="inkomen-form" autocomplete="off">
+      <p>Vul jullie bruto bedragen in. Ze blijven op dit apparaat en worden nergens naartoe gestuurd.</p>
+      <div class="velden">
+        <label>Hoogste inkomen per maand <input name="eerste" type="number" inputmode="decimal" min="0" step="any"></label>
+        <label>Tweede inkomen per maand <input name="tweede" type="number" inputmode="decimal" min="0" step="any"></label>
+        <label>Spaargeld samen <input name="spaar" type="number" inputmode="decimal" min="0" step="any"></label>
+      </div>
+      <p>Van spaargeld telt 10 procent per jaar mee. Niet elke verhuurder doet dat, dus vraag het na.</p>
+      <button type="button" id="wis" class="wis">Wis de bedragen</button>
+    </form>
+  </details>
   <div id="woningen" aria-live="polite"><p class="leeg">Woningen laden</p></div>
 
   <section class="logboek" aria-labelledby="logboek-kop">
@@ -32,9 +45,9 @@
 </main>
 
 <footer>
-  <p>De prijs, voorwaarden en beschikbaarheid komen uit de advertenties en kunnen veranderen. Je vinkjes bij “Gereageerd” worden alleen op dit apparaat bewaard.</p>
+  <p>De prijs, voorwaarden en beschikbaarheid komen uit de advertenties en kunnen veranderen. Je vinkjes bij “Gereageerd” en je inkomen worden alleen op dit apparaat bewaard.</p>
 </footer>
 <noscript><p class="leeg">Zet JavaScript aan om de woningen te zien.</p></noscript>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

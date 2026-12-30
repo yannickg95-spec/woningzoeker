@@ -6,7 +6,7 @@ Leest dezelfde gegevens als de site. GitHub stuurt na elke update een melding, d
 1. Open `ios/Woningzoeker.xcodeproj` in Xcode 16 of nieuwer.
 2. Kies bij Signing & Capabilities je eigen team. Is de bundle identifier `nl.woningzoeker.app` al bezet, kies dan een andere.
 3. Kies je iPhone en druk op Run.
-4. Zet in de app bij Meldingen de meldingen aan en kopieer de toestelcode.
+4. Zet in de app bij Instellingen de meldingen aan en kopieer de toestelcode.
 
 ## 2. Sleutel van Apple
 Maak op developer.apple.com onder Certificates, Identifiers & Profiles, Keys een sleutel met Apple Push Notifications service (APNs), voor Sandbox & Production. Download het `.p8`-bestand en bewaar het goed, want dat kan maar één keer. Zet het nooit in deze repo.

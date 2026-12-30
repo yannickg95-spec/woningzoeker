@@ -5,6 +5,8 @@ Statische site met huur- en koopwoningen in Amsterdam en Amstelveen. Wordt twee 
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
 
+De site en de app laten zien of iemand aan de huureis voldoet. Dat rekenen ze uit op het apparaat zelf, met bedragen die de gebruiker daar invult. Zet die bedragen of de uitkomst nooit in deze repo.
+
 ## Zoekgebied
 Geldt voor huren en kopen. Heel Amstelveen en heel Amsterdam, behalve:
 - stadsdeel Zuidoost: postcodes 1101 tot en met 1108, ook de Bijlmer, Amstel III en Gaasperdam;
@@ -52,6 +54,9 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `kans`: `goed`, `redelijk` of `klein`. `goed` mag alleen als de woning bij de verhuurder zelf is gecontroleerd en nog open staat.
 - `rang`: volgorde van slagingskans, 1 is de beste. Loopt zonder gaten door over alle beschikbare woningen en volgt `kans`. Bepaal de rang bij elke update opnieuw. Woningen die `weg` zijn, houden hun laatste rang.
 - `inkomenseis`: de eis van de verhuurder als tekst, of `null`. Nooit iets over het inkomen van de zoekers.
+- `factor`: hoeveel keer de kale huur per maand de verhuurder als bruto maandinkomen vraagt, als `[laagste, hoogste]`. Dus `[4, 4]`, of `[3.5, 4]` bij een marge. Reken een eis per jaar om: 36 keer per jaar is `[3, 3]`, 45 keer is `[3.75, 3.75]`, 48 keer is `[4, 4]`. Bij een vast bedrag dat niet van de huur afhangt: `null`, en het bedrag in `inkomenseis`. Verplicht bij een beschikbare woning zonder vast bedrag. Moet kloppen met `inkomenseis`.
+- `factor_bron`: `verhuurder` als de verhuurder de eis zelf noemt, `gebruikelijk` als het de vaste eis uit `BRONNEN.md` is. `null` als `factor` `null` is.
+- `tweede_inkomen`: `100` als het tweede inkomen helemaal meetelt, `50` als het half meetelt, `null` als het niet bekend is.
 - `reageren_via`: waar de reactie echt telt. Voor MVGM Wonen is dat `ikwilhuren.nu`, niet Funda.
 - `link`: de pagina bij de verhuurder. Alleen Funda als er geen andere pagina is.
 - `beschikbaar`: tekst zoals `1 februari 2027`, of `null`.

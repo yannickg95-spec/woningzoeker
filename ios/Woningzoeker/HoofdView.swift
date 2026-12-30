@@ -37,7 +37,7 @@ struct HoofdView: View {
                 .tag(Tab.updates)
 
             InstellingenView()
-                .tabItem { Label("Meldingen", systemImage: "bell") }
+                .tabItem { Label("Instellingen", systemImage: "gearshape") }
                 .tag(Tab.instellingen)
         }
         .onChange(of: meldingen.geopend, initial: true) { _, id in

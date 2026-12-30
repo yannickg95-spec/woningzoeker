@@ -11,12 +11,19 @@ final class Winkel {
     private(set) var fout: String?
     private(set) var isGeladen = false
     private(set) var gereageerd: Set<String>
+    /// Wordt alleen op dit toestel bewaard.
+    var inkomen: Inkomen {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(inkomen), forKey: Self.inkomenSleutel) }
+    }
 
     private nonisolated static let bron = URL(string: "https://yannickg95-spec.github.io/woningzoeker/data/")!
     private static let sleutel = "gereageerd"
+    private static let inkomenSleutel = "inkomen"
 
     init() {
         gereageerd = Set(UserDefaults.standard.stringArray(forKey: Self.sleutel) ?? [])
+        inkomen = UserDefaults.standard.data(forKey: Self.inkomenSleutel)
+            .flatMap { try? JSONDecoder().decode(Inkomen.self, from: $0) } ?? Inkomen()
         // Toon meteen de laatst bewaarde woningen, ook zonder internet.
         if let h: [Huurwoning] = Self.bewaard("woningen"),
            let k: [Koopwoning] = Self.bewaard("koop"),
