@@ -4,7 +4,7 @@ on:
     paths: ["ios/**", ".github/workflows/app.yml"]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   bouw:
     runs-on: macos-latest
@@ -31,13 +31,8 @@ jobs:
             sleep 12
             xcrun simctl io "$toestel" screenshot "/tmp/schermen/$tab.png"
           done
-          xcrun simctl ui "$toestel" appearance dark; sleep 3
-          xcrun simctl terminate "$toestel" nl.woningzoeker.app; xcrun simctl launch "$toestel" nl.woningzoeker.app -tab kopen; sleep 8
-          xcrun simctl io "$toestel" screenshot /tmp/schermen/donker.png
-          xcrun simctl ui "$toestel" content_size accessibility-large; sleep 6
-          xcrun simctl io "$toestel" screenshot /tmp/schermen/groot.png
           xcrun simctl spawn "$toestel" launchctl list | grep -q woningzoeker
-      - name: Zet de schermen op een testbranch
-        run: |
-          git checkout -q --orphan testschermen && git rm -rfq . && cp /tmp/schermen/*.png . && git add ./*.png
-          git -c user.name=bouw -c user.email=bouw@users.noreply.github.com commit -qm Schermen && git push -qf origin testschermen
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schermen
+          path: /tmp/schermen

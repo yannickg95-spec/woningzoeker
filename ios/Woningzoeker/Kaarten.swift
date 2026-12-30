@@ -38,7 +38,7 @@ private struct Kop: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(bedrag).font(.title2.bold()).monospacedDigit()
+                Text(bedrag).font(.title2.bold()).monospacedDigit().fixedSize()
                 Text(toelichting).foregroundStyle(.secondary)
                 Spacer(minLength: 0)
                 if isNieuw { Text("Nieuw").bold().foregroundStyle(.red) }
@@ -110,7 +110,7 @@ struct HuurKaart: View {
         if let eis = woning.inkomenseis { delen.append("Inkomenseis: \(eis).") }
         if let vanaf = woning.beschikbaar { delen.append("Beschikbaar: \(vanaf).") }
         delen.append("Reageren via \(woning.reageren_via).")
-        return delen.joined(separator: " ")
+        return delen.joined(separator: " ").replacingOccurrences(of: "€ ", with: "€\u{00A0}")
     }
 }
 
@@ -139,6 +139,7 @@ struct KoopKaart: View {
             if let stook = woning.stookkosten { vve += ", plus \(stook.euro) stookkosten" }
             vve += "."
         }
-        return "\(vve) Erfpacht: \(woning.erfpacht ?? "niet vermeld")."
+        let pacht = woning.erfpacht.map { $0.prefix(1).lowercased() + $0.dropFirst() } ?? "niet vermeld"
+        return "\(vve) Erfpacht: \(pacht)."
     }
 }
