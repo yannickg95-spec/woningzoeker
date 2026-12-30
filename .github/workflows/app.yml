@@ -1,0 +1,38 @@
+name: App bouwen
+on:
+  push:
+    paths: ["ios/**", ".github/workflows/app.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bouw:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bouw
+        working-directory: ios
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -project Woningzoeker.xcodeproj -scheme Woningzoeker -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build 2>&1 | tee /tmp/bouw.log | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" /tmp/bouw.log
+      - name: Bekijk in de simulator
+        run: |
+          toestel=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r,l in sorted(json.load(sys.stdin)['devices'].items(), reverse=True) if 'iOS' in r for d in l if d['name'].startswith('iPhone 16')))")
+          xcrun simctl boot "$toestel"; xcrun simctl bootstatus "$toestel" -b
+          xcrun simctl install "$toestel" /tmp/dd/Build/Products/Debug-iphonesimulator/Woningzoeker.app
+          mkdir -p /tmp/schermen
+          for tab in huren kopen updates instellingen; do
+            xcrun simctl terminate "$toestel" nl.woningzoeker.app || true
+            xcrun simctl launch "$toestel" nl.woningzoeker.app -tab "$tab"
+            sleep 12
+            xcrun simctl io "$toestel" screenshot "/tmp/schermen/$tab.png"
+          done
+          xcrun simctl spawn "$toestel" launchctl list | grep -q woningzoeker
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schermen
+          path: /tmp/schermen
