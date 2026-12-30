@@ -1,0 +1,29 @@
+name: Melding naar iPhone
+on:
+  push:
+    branches: [main]
+    paths: [data/updates.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  melding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install --quiet "httpx[http2]==0.28.1" "PyJWT[crypto]==2.10.1"
+      - name: Verstuur
+        env:
+          APNS_KEY: ${{ secrets.APNS_KEY }}
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_TEAM_ID: ${{ secrets.APNS_TEAM_ID }}
+          DEVICE_TOKENS: ${{ secrets.DEVICE_TOKENS }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID || 'nl.woningzoeker.app' }}
+          VOOR: ${{ github.event.before }}
+          SOORT: ${{ github.event_name }}
+        run: |
+          if [ "$SOORT" = "workflow_dispatch" ]; then python3 tools/melding.py --test
+          else python3 tools/melding.py --voor "$VOOR"; fi

@@ -39,7 +39,9 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `data/projecten.json`: nieuwbouw en wachtlijsten.
 - `tools/controle.py`: altijd draaien voor een commit. Bij een fout: herstellen, niet pushen.
 - `BRONNEN.md`: aanvullen als een bron verandert of als er een nieuwe goede bron is.
-- `index.html`, `style.css`, `app.js`: niet aanpassen tijdens een gewone update.
+- `index.html`, `style.css`, `app.js`, `ios/`, `.github/`, `tools/`: niet aanpassen tijdens een gewone update.
+- `ios/`: de iPhone-app, die dezelfde bestanden in `data/` leest. Verandert er een veld in `data/`, pas dan ook `ios/Woningzoeker/Modellen.swift` aan.
+- `tools/melding.py`: stuurt via `.github/workflows/melding.yml` een pushmelding zodra `data/updates.json` op `main` verandert.
 
 ## Velden van een woning
 - `id`: adres in kleine letters met streepjes, zoals `andoornstraat-11`. Een `id` verandert nooit.
