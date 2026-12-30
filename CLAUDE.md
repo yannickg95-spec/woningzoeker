@@ -15,6 +15,9 @@ Zeeburgereiland (postcode 1095) hoort er wel bij. De buurt rond Spaklerweg (Amst
 ## Geen voorrang voor doorstromers
 Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning van een corporatie achterlaat. Dat geldt ook als die voorrang alleen voor huurders van één corporatie is, zoals Ymere of Eigen Haard, en als hij pas lager in de spelregels staat. Lees op Mijn DAK altijd de "Spelregels" en bij andere advertenties de voorwaarden. Blijkt later dat een woning deze voorrang heeft, zet hem dan op `weg`. Staat er niets over voorrang, dan mag de woning blijven.
 
+## Bovengrens voor de inkomenseis
+Er geldt een bovengrens voor de inkomenseis van een woning. Die staat bewust niet in deze repo, want de repo is openbaar: hij staat in de opdracht van de update. Zet een woning daarboven niet op de site. Staat er al een, zet hem dan op `weg` met als notitie `Past niet meer bij de zoekopdracht.`. Schrijf nergens dat een eis te hoog is of waar de grens ligt.
+
 ## Belangrijkste regel: kijk bij de verhuurder zelf
 Funda en andere verzamelsites zijn alleen een wegwijzer. Een woning kan daar open staan terwijl de verhuurder al gesloten is. Zoek daarom elke woning op bij de verhuurder of makelaar zelf, en controleer daar:
 1. de status (te huur, gereserveerd, onder optie, verhuurd onder voorbehoud);
