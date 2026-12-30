@@ -12,7 +12,7 @@ final class Winkel {
     private(set) var isGeladen = false
     private(set) var gereageerd: Set<String>
 
-    private static let bron = URL(string: "https://yannickg95-spec.github.io/woningzoeker/data/")!
+    private nonisolated static let bron = URL(string: "https://yannickg95-spec.github.io/woningzoeker/data/")!
     private static let sleutel = "gereageerd"
 
     init() {
