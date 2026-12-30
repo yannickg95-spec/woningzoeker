@@ -12,6 +12,9 @@ Heel Amsterdam, behalve:
 
 Zeeburgereiland (postcode 1095) hoort er wel bij. De buurt rond Spaklerweg (Amstelkwartier, Overamstel, Bajeskwartier, postcode 1096) is juist gewenst. Voeg woningen en projecten buiten het zoekgebied niet toe. Controleer de postcode als de buurt niet vermeld is.
 
+## Geen voorrang voor doorstromers
+Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning van een corporatie achterlaat. Dat geldt ook als die voorrang alleen voor huurders van één corporatie is, zoals Ymere of Eigen Haard, en als hij pas lager in de spelregels staat. Lees op Mijn DAK altijd de "Spelregels" en bij andere advertenties de voorwaarden. Blijkt later dat een woning deze voorrang heeft, zet hem dan op `weg`. Staat er niets over voorrang, dan mag de woning blijven.
+
 ## Belangrijkste regel: kijk bij de verhuurder zelf
 Funda en andere verzamelsites zijn alleen een wegwijzer. Een woning kan daar open staan terwijl de verhuurder al gesloten is. Zoek daarom elke woning op bij de verhuurder of makelaar zelf, en controleer daar:
 1. de status (te huur, gereserveerd, onder optie, verhuurd onder voorbehoud);

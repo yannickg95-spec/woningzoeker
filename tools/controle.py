@@ -50,6 +50,8 @@ for w in woningen:
             fouten.append(f"{n}: postcode in de link valt buiten het zoekgebied")
         if re.match(r"(bert-haanstrakade|krijn-taconiskade|pieter-holmplein)-", w["id"]):
             fouten.append(f"{n}: IJburg valt buiten het zoekgebied")
+        if re.search(r"corporatie|doorstro|huurders van (ymere|eigen haard|stadgenoot|de key|lieven de key|rochdale|de alliantie)", w["notitie"], re.I):
+            fouten.append(f"{n}: voorrang voor doorstromers, hoort niet op de site")
     if w["kans"] == "goed" and w["status"] == "beschikbaar" and (not w["gecontroleerd"] or "funda.nl" in w["link"]):
         fouten.append(f"{n}: goede kans mag alleen na controle op en met een link naar de site van de verhuurder")
 open_ = sorted((w for w in woningen if w.get("status") == "beschikbaar" and "rang" in w), key=lambda w: w["rang"])
