@@ -36,5 +36,4 @@ Kijk hier elke update extra goed naar:
 ## Nieuwbouw en wachtlijsten
 - https://www.nieuwbouw-in-amsterdam.nl/projecten/
 - Belangstellendenlijsten bij Van der Linden: New West, Timberhouse en Berghaus
-- https://tuinkwartier.nl/nl/
 - https://apartmentfinder.hureninmix.nl/ (browser)

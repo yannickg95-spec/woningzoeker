@@ -6,7 +6,11 @@ Statische site met huurwoningen in Amsterdam. Wordt twee keer per dag bijgewerkt
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
 
 ## Zoekgebied
-Heel Amsterdam, behalve stadsdeel Zuidoost (postcodes 1101 tot en met 1108, ook de Bijlmer, Amstel III en Gaasperdam). De buurt rond Spaklerweg (Amstelkwartier, Overamstel, Bajeskwartier, postcode 1096) hoort er juist wel bij. Voeg woningen in Zuidoost niet toe. Controleer de postcode als het stadsdeel niet vermeld is.
+Heel Amsterdam, behalve:
+- stadsdeel Zuidoost: postcodes 1101 tot en met 1108, ook de Bijlmer, Amstel III en Gaasperdam;
+- IJburg: postcodes 1086 en 1087, dus Steigereiland, Haveneiland, Rieteilanden, Centrumeiland en Strandeiland.
+
+Zeeburgereiland (postcode 1095) hoort er wel bij. De buurt rond Spaklerweg (Amstelkwartier, Overamstel, Bajeskwartier, postcode 1096) is juist gewenst. Voeg woningen en projecten buiten het zoekgebied niet toe. Controleer de postcode als de buurt niet vermeld is.
 
 ## Belangrijkste regel: kijk bij de verhuurder zelf
 Funda en andere verzamelsites zijn alleen een wegwijzer. Een woning kan daar open staan terwijl de verhuurder al gesloten is. Zoek daarom elke woning op bij de verhuurder of makelaar zelf, en controleer daar:

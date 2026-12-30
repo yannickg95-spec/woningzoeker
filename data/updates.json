@@ -122,5 +122,19 @@
    "MVGM: alleen de 30 nieuwste woningen bekeken",
    "Van der Linden: een deel van de lijst is van gisteren"
   ]
+ },
+ {
+  "tijd": "2026-12-30T11:45",
+  "samenvatting": "IJburg valt voortaan af. Reageer eerst op Dirk Sonoystraat 31-2, dat kan tot en met 31 december, en daarna op Kerkstraat 388 C.",
+  "nieuw": [],
+  "weg": [
+   "bert-haanstrakade-880",
+   "krijn-taconiskade-86",
+   "bert-haanstrakade-552",
+   "bert-haanstrakade-778",
+   "bert-haanstrakade-784",
+   "pieter-holmplein-43"
+  ],
+  "niet_gelukt": []
  }
 ]
