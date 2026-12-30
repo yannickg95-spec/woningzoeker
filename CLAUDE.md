@@ -1,22 +1,27 @@
 # Woningzoeker
 
-Statische site met huurwoningen in Amsterdam. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
+Statische site met huur- en koopwoningen in Amsterdam en Amstelveen. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
 
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
 
 ## Zoekgebied
-Heel Amsterdam, behalve:
+Geldt voor huren en kopen. Heel Amstelveen en heel Amsterdam, behalve:
 - stadsdeel Zuidoost: postcodes 1101 tot en met 1108, ook de Bijlmer, Amstel III en Gaasperdam;
 - IJburg: postcodes 1086 en 1087, dus Steigereiland, Haveneiland, Rieteilanden, Centrumeiland en Strandeiland.
 
 Zeeburgereiland (postcode 1095) hoort er wel bij. De buurt rond Spaklerweg (Amstelkwartier, Overamstel, Bajeskwartier, postcode 1096) is juist gewenst. Voeg woningen en projecten buiten het zoekgebied niet toe. Controleer de postcode als de buurt niet vermeld is.
 
 ## Geen voorrang voor doorstromers
-Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning van een corporatie achterlaat. Dat geldt ook als die voorrang alleen voor huurders van één corporatie is, zoals Ymere of Eigen Haard, en als hij pas lager in de spelregels staat. Lees op Mijn DAK altijd de "Spelregels" en bij andere advertenties de voorwaarden. Blijkt later dat een woning deze voorrang heeft, zet hem dan op `weg`. Staat er niets over voorrang, dan mag de woning blijven.
+Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning van een corporatie achterlaat. Dat geldt ook als die voorrang alleen voor huurders van één corporatie is, zoals Ymere of Eigen Haard, en als hij pas lager in de spelregels staat. Lees op Mijn DAK altijd de "Spelregels" en bij andere advertenties de voorwaarden. Blijkt later dat een woning deze voorrang heeft, zet hem dan op `weg`. Staat er niets over voorrang, dan mag de woning blijven. Dezelfde regel geldt voor koopwoningen met voorrang voor sociale huurders, zoals bij de Alliantie.
 
 ## Bovengrens voor de inkomenseis
 Er geldt een bovengrens voor de inkomenseis van een woning. Die staat bewust niet in deze repo, want de repo is openbaar: hij staat in de opdracht van de update. Zet een woning daarboven niet op de site. Staat er al een, zet hem dan op `weg` met als notitie `Past niet meer bij de zoekopdracht.`. Schrijf nergens dat een eis te hoog is of waar de grens ligt.
+
+## Koopwoningen
+Zelfde zoekgebied en ruimte-eisen als bij huren: meer dan 40 m² en minimaal 2 slaapkamers. De hoogste vraagprijs staat in de opdracht van de update. Neem ze over van Funda, want daar houdt de verkopende makelaar de status zelf bij. Niet toevoegen: verhuurde woningen, 55+-woningen en veilingen. Zet een woning op `weg` als er staat: onder bod, onder optie, verkocht onder voorbehoud of verkocht, of als hij niet meer in een volledig gelezen lijst staat.
+
+Zoek bij elke koopwoning uit en zet in de notitie wat opvalt: appartementsrecht of lidmaatschap van een coöperatie (dan zijn er minder banken), kluswoning, reservefonds en onderhoudsplan van de VvE, en wat er na het einde van het erfpachttijdvak gebeurt.
 
 ## Belangrijkste regel: kijk bij de verhuurder zelf
 Funda en andere verzamelsites zijn alleen een wegwijzer. Een woning kan daar open staan terwijl de verhuurder al gesloten is. Zoek daarom elke woning op bij de verhuurder of makelaar zelf, en controleer daar:
@@ -29,6 +34,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 
 ## Bestanden
 - `data/woningen.json`: alle woningen die ooit zijn gevonden. Nooit verwijderen, wel `status` op `weg` zetten.
+- `data/koop.json`: alle koopwoningen die ooit zijn gevonden. Ook nooit verwijderen.
 - `data/updates.json`: het logboek, één item per update.
 - `data/projecten.json`: nieuwbouw en wachtlijsten.
 - `tools/controle.py`: altijd draaien voor een commit. Bij een fout: herstellen, niet pushen.
@@ -37,6 +43,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 
 ## Velden van een woning
 - `id`: adres in kleine letters met streepjes, zoals `andoornstraat-11`. Een `id` verandert nooit.
+- `plaats`: `Amsterdam` of `Amstelveen`.
 - `stadsdeel`: alleen invullen als de advertentie het noemt of het zeker is, anders `null`.
 - `huur`, `service`, `m2`, `slaapkamers`: getallen. `service` en `slaapkamers` zijn `null` als ze niet vermeld zijn.
 - `segment`: `middenhuur` (kale huur tot en met € 1.263,32 in 2027, of de verhuurder noemt het zelf middenhuur) of `vrije sector`.
@@ -53,8 +60,11 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `status`: `beschikbaar` of `weg`. Alleen `weg` als de verhuurder dat zegt, reageren niet meer kan, de deadline voorbij is, de doelgroep niet past of de woning niet meer in een volledig gelezen lijst staat. Niet omdat een site even niet te lezen was.
 - `eerst_gezien`, `laatst_gezien`: Nederlandse tijd, `JJJJ-MM-DDTUU:MM`.
 
+## Velden van een koopwoning
+`id` (begint met `koop-`), `adres`, `plaats`, `stadsdeel`, `prijs` (vraagprijs als geheel getal), `m2`, `slaapkamers`, `vve` en `stookkosten` (per maand, of `null`), `erfpacht` (korte tekst of `null`), `energielabel`, `bouwjaar`, `makelaar`, `link`, `op_funda` (`JJJJ-MM-DD` of `null`), `rang` (1 = laagste en duidelijkste vaste kosten, zonder gaten), `gecontroleerd`, `notitie`, `status`, `eerst_gezien`, `laatst_gezien`.
+
 ## Velden van een update
-`tijd`, `samenvatting` (één of twee zinnen, staat groot bovenaan de site), `nieuw` en `weg` (lijsten met id's), `niet_gelukt` (bronnen die niet te lezen waren). Voeg ook een item toe als er niets nieuws is.
+`tijd`, `samenvatting` (één of twee zinnen, staat groot bovenaan de site), `nieuw` en `weg` (lijsten met id's van huur- en koopwoningen), `niet_gelukt` (bronnen die niet te lezen waren). Voeg ook een item toe als er niets nieuws is.
 
 ## Velden van een project
 `naam`, `huur`, `woningen`, `stand`, `doen` en `link`, allemaal korte tekst.

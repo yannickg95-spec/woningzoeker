@@ -6,7 +6,7 @@ import re
 import sys
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
-VELDEN = {"id", "adres", "stadsdeel", "huur", "service", "m2", "slaapkamers", "segment", "kans", "rang", "inkomenseis",
+VELDEN = {"id", "adres", "plaats", "stadsdeel", "huur", "service", "m2", "slaapkamers", "segment", "kans", "rang", "inkomenseis",
           "verhuurder", "reageren_via", "link", "beschikbaar", "sluit", "reacties", "gecontroleerd", "notitie", "status",
           "eerst_gezien", "laatst_gezien"}
 TIJD = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d")
@@ -17,14 +17,20 @@ fouten = []
 woningen = json.loads((DATA / "woningen.json").read_text())
 updates = json.loads((DATA / "updates.json").read_text())
 
-ids = [w.get("id") for w in woningen]
+koop = json.loads((DATA / "koop.json").read_text())
+KOOPVELDEN = {"id", "adres", "plaats", "stadsdeel", "prijs", "m2", "slaapkamers", "vve", "stookkosten", "erfpacht", "energielabel", "bouwjaar",
+              "makelaar", "link", "op_funda", "rang", "gecontroleerd", "notitie", "status", "eerst_gezien", "laatst_gezien"}
+
+ids = [w.get("id") for w in woningen + koop]
 if len(ids) != len(set(ids)):
-    fouten.append("dubbele id in woningen.json")
+    fouten.append("dubbele id in woningen.json of koop.json")
 for w in woningen:
     n = w.get("id", "?")
     if set(w) != VELDEN:
         fouten.append(f"{n}: velden wijken af: {set(w) ^ VELDEN}")
         continue
+    if w["plaats"] not in ("Amsterdam", "Amstelveen"):
+        fouten.append(f"{n}: alleen Amsterdam en Amstelveen")
     if w["segment"] not in ("middenhuur", "vrije sector"):
         fouten.append(f"{n}: onbekend segment")
     if w["kans"] not in ("goed", "redelijk", "klein"):
@@ -60,6 +66,25 @@ if [w["rang"] for w in open_] != list(range(1, len(open_) + 1)):
 volgorde = [("goed", "redelijk", "klein").index(w["kans"]) for w in open_ if w.get("kans") in ("goed", "redelijk", "klein")]
 if volgorde != sorted(volgorde):
     fouten.append("rang en kans spreken elkaar tegen: goed hoort boven redelijk, redelijk boven klein")
+for w in koop:
+    n = w.get("id", "?")
+    if set(w) != KOOPVELDEN:
+        fouten.append(f"{n}: velden wijken af: {set(w) ^ KOOPVELDEN}")
+        continue
+    if not n.startswith("koop-"):
+        fouten.append(f"{n}: id van een koopwoning begint met koop-")
+    if w["plaats"] not in ("Amsterdam", "Amstelveen") or w["stadsdeel"] == "Zuidoost":
+        fouten.append(f"{n}: buiten het zoekgebied")
+    if w["status"] not in ("beschikbaar", "weg") or not str(w["link"]).startswith("https://"):
+        fouten.append(f"{n}: status of link klopt niet")
+    if not isinstance(w["prijs"], int) or not 100000 <= w["prijs"] <= 1000000 or w["m2"] <= 40 or w["slaapkamers"] < 2:
+        fouten.append(f"{n}: prijs, oppervlakte of slaapkamers kloppen niet")
+    if any(not TIJD.fullmatch(w[v] or "") for v in ("gecontroleerd", "eerst_gezien", "laatst_gezien")):
+        fouten.append(f"{n}: tijd moet JJJJ-MM-DDTUU:MM zijn")
+    if w["op_funda"] and not re.fullmatch(r"\d{4}-\d\d-\d\d", w["op_funda"]):
+        fouten.append(f"{n}: op_funda moet JJJJ-MM-DD of null zijn")
+if sorted(w["rang"] for w in koop if w.get("status") == "beschikbaar") != list(range(1, sum(w.get("status") == "beschikbaar" for w in koop) + 1)):
+    fouten.append("rang in koop.json moet doorlopen van 1 tot en met het aantal")
 for u in updates:
     if set(u) != {"tijd", "samenvatting", "nieuw", "weg", "niet_gelukt"} or not TIJD.fullmatch(u["tijd"]):
         fouten.append(f"update {u.get('tijd')}: velden of tijd kloppen niet")
@@ -71,11 +96,11 @@ projecten = json.loads((DATA / "projecten.json").read_text())
 for p in projecten:
     if set(p) != {"naam", "huur", "woningen", "stand", "doen", "link"} or not p["link"].startswith("https://"):
         fouten.append(f"project {p.get('naam')}: velden of link kloppen niet")
-for bestand in ("woningen.json", "updates.json", "projecten.json"):
+for bestand in ("woningen.json", "updates.json", "projecten.json", "koop.json"):
     for treffer in PRIVE.finditer((DATA / bestand).read_text()):
         fouten.append(f"{bestand}: mogelijk privégegeven '{treffer.group()}'")
 
 if fouten:
     print("\n".join(fouten))
     sys.exit(1)
-print(f"In orde: {len(woningen)} woningen, {len(updates)} updates")
+print(f"In orde: {len(woningen)} huurwoningen, {len(koop)} koopwoningen, {len(updates)} updates")

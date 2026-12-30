@@ -21,7 +21,8 @@
   "notitie": "Ligt in Zuidoost, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "olga-de-haasstraat-365",
@@ -45,7 +46,8 @@
   "notitie": "Gereserveerd bij MVGM.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "olga-de-haasstraat-445",
@@ -69,7 +71,8 @@
   "notitie": "Gereserveerd bij MVGM.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bert-haanstrakade-880",
@@ -93,7 +96,8 @@
   "notitie": "Ligt op IJburg, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "krijn-taconiskade-86",
@@ -117,7 +121,8 @@
   "notitie": "Ligt op IJburg, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "dirk-sonoystraat-31-2",
@@ -141,7 +146,8 @@
   "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "carolina-macgillavrylaan-395",
@@ -165,7 +171,8 @@
   "notitie": "Gereserveerd bij MVGM.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "eef-kamerbeekstraat-206",
@@ -177,7 +184,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 1,
+  "rang": 2,
   "inkomenseis": "€ 5.476 bruto per maand (4 keer de huur)",
   "verhuurder": "BPD Woningfonds",
   "reageren_via": "hurenbij.bpdwoningfonds.nl",
@@ -189,7 +196,8 @@
   "notitie": "De kenmerken noemen 2 slaapkamers, de omschrijving maar 1. Vraag dit eerst na.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T11:45"
+  "laatst_gezien": "2026-12-30T11:45",
+  "plaats": "Amsterdam"
  },
  {
   "id": "rinus-michelslaan-61",
@@ -201,7 +209,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 2,
+  "rang": 3,
   "inkomenseis": "€ 5.792 bruto per maand (4 keer de huur)",
   "verhuurder": "BPD Woningfonds",
   "reageren_via": "hurenbij.bpdwoningfonds.nl",
@@ -213,7 +221,8 @@
   "notitie": "Status te huur, maar er is veel belangstelling.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T11:45"
+  "laatst_gezien": "2026-12-30T11:45",
+  "plaats": "Amsterdam"
  },
  {
   "id": "plesostraat-265",
@@ -225,7 +234,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 3,
+  "rang": 4,
   "inkomenseis": "€ 5.985 bruto per maand (3.5 keer de huur)",
   "verhuurder": "NMG Wonen",
   "reageren_via": "nmgwonen.nl",
@@ -237,7 +246,8 @@
   "notitie": "Status beschikbaar. Het inkomen van een partner telt volledig mee.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T16:42"
+  "laatst_gezien": "2026-12-29T16:42",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bert-haanstrakade-552",
@@ -261,7 +271,8 @@
   "notitie": "Ligt op IJburg, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "sumatrakade-1213",
@@ -273,7 +284,7 @@
   "slaapkamers": null,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 4,
+  "rang": 5,
   "inkomenseis": "€ 72.180 bruto per jaar (45 keer de huur)",
   "verhuurder": "MVGM Wonen",
   "reageren_via": "ikwilhuren.nu",
@@ -285,7 +296,8 @@
   "notitie": "Status te huur, loting onder de aanvragen. Vraag eerst naar het aantal slaapkamers, dat staat er niet bij.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T11:45"
+  "laatst_gezien": "2026-12-30T11:45",
+  "plaats": "Amsterdam"
  },
  {
   "id": "nedersticht-1",
@@ -309,7 +321,8 @@
   "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T11:50"
+  "laatst_gezien": "2026-12-30T11:50",
+  "plaats": "Amsterdam"
  },
  {
   "id": "meernhof-154",
@@ -333,7 +346,8 @@
   "notitie": "Ligt in Zuidoost, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "johannes-poststraat-9-2",
@@ -357,7 +371,8 @@
   "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T11:50"
+  "laatst_gezien": "2026-12-30T11:50",
+  "plaats": "Amsterdam"
  },
  {
   "id": "maasdrielhof-44",
@@ -381,7 +396,8 @@
   "notitie": "Ligt in Zuidoost, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "louise-marie-loeberplantsoen-133",
@@ -405,7 +421,8 @@
   "notitie": "De reactietermijn is voorbij.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "vianenstraat-152",
@@ -429,7 +446,8 @@
   "notitie": "Ligt in Zuidoost, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bert-haanstrakade-778",
@@ -453,7 +471,8 @@
   "notitie": "Ligt op IJburg, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "borgloonstraat-83",
@@ -477,7 +496,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "elzenhagensingel-1151",
@@ -501,7 +521,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bottelarijstraat-229",
@@ -525,7 +546,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "kraanspoor-3-b6",
@@ -549,7 +571,8 @@
   "notitie": "Gereserveerd bij MVGM.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "elzenhagensingel-295-a",
@@ -561,7 +584,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 5,
+  "rang": 6,
   "inkomenseis": "€ 5.870 tot € 6.708 bruto per maand (3,5 tot 4 keer de huur)",
   "verhuurder": "Schep Vastgoedmanagers",
   "reageren_via": "zoeken.schepvastgoedmanagers.nl",
@@ -573,7 +596,8 @@
   "notitie": "Status beschikbaar. Met buitenruimte. Vraag eerst of 3,5 of 4 keer de huur geldt.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T12:05"
+  "laatst_gezien": "2026-12-30T12:05",
+  "plaats": "Amsterdam"
  },
  {
   "id": "elzenhagensingel-1163",
@@ -597,7 +621,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bert-haanstrakade-784",
@@ -621,7 +646,8 @@
   "notitie": "Ligt op IJburg, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "carolina-macgillavrylaan-419",
@@ -645,7 +671,8 @@
   "notitie": "Gereserveerd bij MVGM.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "kraanspoor-3-t8",
@@ -657,7 +684,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 6,
+  "rang": 7,
   "inkomenseis": "€ 5.985 tot € 6.840 bruto per maand (3,5 tot 4 keer de huur)",
   "verhuurder": "MVGM Wonen",
   "reageren_via": "ikwilhuren.nu",
@@ -669,7 +696,8 @@
   "notitie": "Status te huur. Vraag eerst of 3,5 of 4 keer de huur geldt.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T12:05"
+  "laatst_gezien": "2026-12-30T12:05",
+  "plaats": "Amsterdam"
  },
  {
   "id": "plesostraat-217",
@@ -693,7 +721,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "solitudolaan-274",
@@ -717,7 +746,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T11:45"
+  "laatst_gezien": "2026-12-30T11:45",
+  "plaats": "Amsterdam"
  },
  {
   "id": "tt-vasumweg-32-r3",
@@ -741,7 +771,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "pietersbergweg-29-b",
@@ -765,7 +796,8 @@
   "notitie": "Ligt in Zuidoost, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "faas-wilkesstraat-131-b",
@@ -789,7 +821,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "mortelstraat-42",
@@ -813,7 +846,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T09:30"
+  "laatst_gezien": "2026-12-30T09:30",
+  "plaats": "Amsterdam"
  },
  {
   "id": "tt-vasumweg-40-d2",
@@ -837,7 +871,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T11:45"
+  "laatst_gezien": "2026-12-30T11:45",
+  "plaats": "Amsterdam"
  },
  {
   "id": "osdorper-ban-2093",
@@ -861,7 +896,8 @@
   "notitie": "Huurders van Ymere die een sociale huurwoning achterlaten, gaan voor.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "osdorper-ban-2043",
@@ -885,7 +921,8 @@
   "notitie": "Huurders van Ymere die een sociale huurwoning achterlaten, gaan voor.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "christiaan-de-wetstraat-59",
@@ -909,7 +946,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "pieter-holmplein-43",
@@ -933,7 +971,8 @@
   "notitie": "Ligt op IJburg, buiten het zoekgebied.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "willem-augustinstraat-118",
@@ -957,7 +996,8 @@
   "notitie": "Huurders van Ymere die een sociale huurwoning achterlaten, gaan voor.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "katrijpstraat-148",
@@ -981,7 +1021,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-29T14:48"
+  "laatst_gezien": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "hiraistraat-3-c32",
@@ -1005,7 +1046,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": 200,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "faas-wilkesstraat-109-e",
@@ -1029,7 +1071,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bottelarijstraat-255",
@@ -1053,7 +1096,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "andoornstraat-11",
@@ -1077,7 +1121,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "wingerdweg-93-1",
@@ -1101,7 +1146,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "jan-tooropstraat-3-x",
@@ -1125,7 +1171,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "wijnsilostraat-28",
@@ -1149,7 +1196,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "bottelarijstraat-201",
@@ -1173,7 +1221,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "spadinalaan-627",
@@ -1197,7 +1246,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "grasweg-128",
@@ -1221,7 +1271,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "vluchtladderstraat-36",
@@ -1245,7 +1296,8 @@
   "eerst_gezien": "2026-12-29T13:45",
   "laatst_gezien": "2026-12-29T14:48",
   "reacties": null,
-  "gecontroleerd": "2026-12-29T14:48"
+  "gecontroleerd": "2026-12-29T14:48",
+  "plaats": "Amsterdam"
  },
  {
   "id": "lorriestraat-28",
@@ -1269,7 +1321,8 @@
   "notitie": "Past niet meer bij de zoekopdracht.",
   "status": "weg",
   "eerst_gezien": "2026-12-29T14:59",
-  "laatst_gezien": "2026-12-29T14:59"
+  "laatst_gezien": "2026-12-29T14:59",
+  "plaats": "Amsterdam"
  },
  {
   "service": 11,
@@ -1293,7 +1346,8 @@
   "reageren_via": "Mijn DAK (WoningNet)",
   "link": "https://amsterdam.mijndak.nl/HuisDetails?PublicatieId=398105",
   "beschikbaar": "11 januari 2027",
-  "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor."
+  "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor.",
+  "plaats": "Amsterdam"
  },
  {
   "service": null,
@@ -1317,7 +1371,8 @@
   "reageren_via": "Mijn DAK (WoningNet)",
   "link": "https://amsterdam.mijndak.nl/HuisDetails?PublicatieId=397325",
   "beschikbaar": "4 januari 2027",
-  "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor."
+  "notitie": "Wie een sociale huurwoning van een corporatie achterlaat, gaat voor.",
+  "plaats": "Amsterdam"
  },
  {
   "service": 90,
@@ -1341,6 +1396,32 @@
   "reageren_via": "vbtverhuurmakelaars.nl",
   "link": "https://vbtverhuurmakelaars.nl/woning/amsterdam-spaklerweg-12-c134",
   "beschikbaar": "1 februari 2027",
-  "notitie": "Past niet meer bij de zoekopdracht."
+  "notitie": "Past niet meer bij de zoekopdracht.",
+  "plaats": "Amsterdam"
+ },
+ {
+  "id": "startbaan-478",
+  "adres": "Startbaan 478",
+  "plaats": "Amstelveen",
+  "stadsdeel": null,
+  "huur": 1383,
+  "service": 70,
+  "m2": 47,
+  "slaapkamers": 2,
+  "segment": "vrije sector",
+  "kans": "redelijk",
+  "rang": 1,
+  "inkomenseis": "€ 5.532 bruto per maand (4 keer de huur) bij twee inkomens",
+  "verhuurder": "Van der Linden",
+  "reageren_via": "vanderlinden.nl",
+  "link": "https://www.vanderlinden.nl/huurwoning/Startbaan-478-Amstelveen/318/",
+  "beschikbaar": "per direct",
+  "sluit": null,
+  "reacties": null,
+  "gecontroleerd": "2026-12-30T12:37",
+  "notitie": "Nieuw gebouw Athene in de wijk Olympiade. Beide inkomens tellen volledig mee. De tekst noemt nog 1 september, dus vraag eerst of de woning echt vrij is.",
+  "status": "beschikbaar",
+  "eerst_gezien": "2026-12-30T12:37",
+  "laatst_gezien": "2026-12-30T12:37"
  }
 ]
