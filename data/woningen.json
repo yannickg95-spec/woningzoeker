@@ -205,7 +205,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 3,
+  "rang": 2,
   "inkomenseis": "€ 5.476 bruto per maand (4 keer de huur)",
   "factor": [
    4,
@@ -236,7 +236,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 4,
+  "rang": 3,
   "inkomenseis": "€ 5.792 bruto per maand (4 keer de huur)",
   "factor": [
    4,
@@ -267,7 +267,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 5,
+  "rang": 4,
   "inkomenseis": "€ 5.985 bruto per maand (3.5 keer de huur)",
   "factor": [
    3.5,
@@ -326,7 +326,7 @@
   "slaapkamers": null,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 6,
+  "rang": 5,
   "inkomenseis": "€ 72.180 bruto per jaar (45 keer de huur)",
   "factor": [
    3.75,
@@ -668,7 +668,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 7,
+  "rang": 6,
   "inkomenseis": "€ 5.870 tot € 6.708 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -783,7 +783,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 8,
+  "rang": 7,
   "inkomenseis": "€ 5.985 tot € 6.840 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -1599,7 +1599,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 2,
+  "rang": 1,
   "inkomenseis": "€ 5.532 bruto per maand (4 keer de huur) bij twee inkomens",
   "factor": [
    4,
@@ -1644,8 +1644,8 @@
   "sluit": "2026-12-31T15:00",
   "reacties": null,
   "gecontroleerd": "2026-12-31T08:53",
-  "notitie": "Loting, reageren kan tot 31 december 15.00 uur. Het tweede inkomen telt helemaal mee en je moet zelf een huisvestingsvergunning aanvragen.",
-  "status": "beschikbaar",
+  "notitie": "De loting is gesloten op 31 december om 15.00 uur.",
+  "status": "weg",
   "eerst_gezien": "2026-12-30T17:24",
   "laatst_gezien": "2026-12-31T08:53",
   "plaats": "Amsterdam"

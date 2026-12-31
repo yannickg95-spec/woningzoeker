@@ -218,5 +218,17 @@
    "Lijst van Mijn DAK",
    "Laatste pagina's van vb&t"
   ]
+ },
+ {
+  "tijd": "2026-12-31T16:46",
+  "samenvatting": "De loting voor Heathrowstraat 282 is gesloten. Deze keer was geen enkele bron te lezen, dus kijk eerst bij de verhuurder of een woning nog vrij is.",
+  "nieuw": [],
+  "weg": [
+   "heathrowstraat-282"
+  ],
+  "niet_gelukt": [
+   "Alle bronnen voor huren: MVGM, vb&t, Van der Linden, BPD, Schep, Vesteda, NMG, Mijn DAK, Eigen Haard, de Alliantie en Funda",
+   "Funda en de Alliantie voor koopwoningen"
+  ]
  }
 ]
