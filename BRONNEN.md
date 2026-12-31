@@ -2,6 +2,11 @@
 
 Per verhuurder: waar het aanbod staat en hoe je ziet of een woning nog kans maakt. "Browser" betekent dat de pagina zonder JavaScript leeg blijft. Log nergens in en ga niet om een blokkade heen.
 
+## Als WebFetch toestemming vraagt
+Meldt WebFetch `PROVENANCE_REQUIRED`, zoek de pagina dan met WebSearch en open de link uit de zoekresultaten. Dat is de route die WebFetch zelf noemt, dus geen omweg. Lukt het zo ook niet, zet de bron dan onder `niet_gelukt`.
+
+Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Dat geeft links als https://www.vbtverhuurmakelaars.nl/en/woningen/3. Niet elke lijst staat in de zoekresultaten.
+
 ## Elke update
 | Verhuurder | Aanbod | Lezen | Waar op letten |
 |---|---|---|---|
