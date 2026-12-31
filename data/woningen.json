@@ -218,12 +218,12 @@
   "link": "https://hurenbij.bpdwoningfonds.nl/object/c6b96456c6f8cad17c9807f8a77f3df7/",
   "beschikbaar": "1 maart 2027",
   "sluit": null,
-  "reacties": 164,
-  "gecontroleerd": "2026-12-31T08:50",
+  "reacties": 167,
+  "gecontroleerd": "2026-12-31T17:19",
   "notitie": "De kenmerken noemen 2 slaapkamers, de omschrijving maar 1. Vraag dit eerst na.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-31T08:50",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  },
  {
@@ -250,11 +250,11 @@
   "beschikbaar": "1 januari 2027",
   "sluit": null,
   "reacties": 244,
-  "gecontroleerd": "2026-12-31T08:50",
+  "gecontroleerd": "2026-12-31T17:19",
   "notitie": "Status te huur, maar er is veel belangstelling.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-31T08:50",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  },
  {
@@ -281,11 +281,11 @@
   "beschikbaar": "1 februari 2027",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-30T17:24",
+  "gecontroleerd": "2026-12-31T17:19",
   "notitie": "Status beschikbaar. Het inkomen van een partner telt volledig mee.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  },
  {
@@ -340,11 +340,11 @@
   "beschikbaar": "1 januari 2027",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-30T17:24",
+  "gecontroleerd": "2026-12-31T17:19",
   "notitie": "Status te huur, loting onder de aanvragen. Vraag eerst naar het aantal slaapkamers, dat staat er niet bij.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  },
  {
@@ -682,11 +682,11 @@
   "beschikbaar": "22 januari 2027",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-30T17:24",
+  "gecontroleerd": "2026-12-31T17:19",
   "notitie": "Status beschikbaar. Met buitenruimte. Vraag eerst of 3,5 of 4 keer de huur geldt.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  },
  {
@@ -783,7 +783,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 7,
+  "rang": 9,
   "inkomenseis": "€ 5.985 tot € 6.840 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -797,11 +797,11 @@
   "beschikbaar": "Per direct",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-31T08:53",
+  "gecontroleerd": "2026-12-31T17:19",
   "notitie": "De kenmerken noemen 2 slaapkamers, de omschrijving maar 1. Vraag dit eerst na, en ook of 3,5 of 4 keer de huur geldt.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-31T08:53",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  },
  {
@@ -1613,11 +1613,11 @@
   "beschikbaar": "per direct",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-30T14:23",
+  "gecontroleerd": "2026-12-31T12:23",
   "notitie": "Nieuw gebouw Athene in de wijk Olympiade. Beide inkomens tellen volledig mee. De tekst noemt nog 1 september, dus vraag eerst of de woning echt vrij is.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-30T12:37",
-  "laatst_gezien": "2026-12-30T14:23"
+  "laatst_gezien": "2026-12-31T12:23"
  },
  {
   "id": "heathrowstraat-282",
@@ -1648,6 +1648,68 @@
   "status": "weg",
   "eerst_gezien": "2026-12-30T17:24",
   "laatst_gezien": "2026-12-31T08:53",
+  "plaats": "Amsterdam"
+ },
+ {
+  "id": "mt-lincolnweg-14-e6",
+  "adres": "Mt. Lincolnweg 14 E6",
+  "stadsdeel": "Noord",
+  "huur": 1718,
+  "service": 70,
+  "m2": 57,
+  "slaapkamers": 2,
+  "segment": "vrije sector",
+  "kans": "klein",
+  "rang": 7,
+  "inkomenseis": "€ 6.013 tot € 6.872 bruto per maand (3,5 tot 4 keer de huur)",
+  "factor": [
+   3.5,
+   4
+  ],
+  "factor_bron": "gebruikelijk",
+  "tweede_inkomen": null,
+  "verhuurder": "MVGM Wonen",
+  "reageren_via": "ikwilhuren.nu",
+  "link": "https://ikwilhuren.nu/object/amsterdam-1033sn-14-e6-mt-lincolnweg-cda0c6962ffb1d842f53e399fa35e958/",
+  "beschikbaar": "1 januari 2027",
+  "sluit": "2027-01-04T11:00",
+  "reacties": null,
+  "gecontroleerd": "2026-12-31T17:19",
+  "notitie": "Op de 6e verdieping, met balkon. Loting onder de aanvragen. Vraag eerst of 3,5 of 4 keer de huur geldt.",
+  "status": "beschikbaar",
+  "eerst_gezien": "2026-12-31T17:19",
+  "laatst_gezien": "2026-12-31T17:19",
+  "plaats": "Amsterdam"
+ },
+ {
+  "id": "mt-lincolnweg-14-k1",
+  "adres": "Mt. Lincolnweg 14 K1",
+  "stadsdeel": "Noord",
+  "huur": 1718,
+  "service": 68,
+  "m2": 57,
+  "slaapkamers": 2,
+  "segment": "vrije sector",
+  "kans": "klein",
+  "rang": 8,
+  "inkomenseis": "€ 6.013 tot € 6.872 bruto per maand (3,5 tot 4 keer de huur)",
+  "factor": [
+   3.5,
+   4
+  ],
+  "factor_bron": "gebruikelijk",
+  "tweede_inkomen": null,
+  "verhuurder": "MVGM Wonen",
+  "reageren_via": "ikwilhuren.nu",
+  "link": "https://ikwilhuren.nu/object/amsterdam-1033sn-14-k1-mt-lincolnweg-650535b16067cc296457322fbf0c1ba4/",
+  "beschikbaar": "1 januari 2027",
+  "sluit": "2027-01-04T11:00",
+  "reacties": null,
+  "gecontroleerd": "2026-12-31T17:19",
+  "notitie": "Op de 9e verdieping, met balkon. Loting onder de aanvragen. Vraag eerst of 3,5 of 4 keer de huur geldt.",
+  "status": "beschikbaar",
+  "eerst_gezien": "2026-12-31T17:19",
+  "laatst_gezien": "2026-12-31T17:19",
   "plaats": "Amsterdam"
  }
 ]

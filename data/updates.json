@@ -230,5 +230,20 @@
    "Alle bronnen voor huren: MVGM, vb&t, Van der Linden, BPD, Schep, Vesteda, NMG, Mijn DAK, Eigen Haard, de Alliantie en Funda",
    "Funda en de Alliantie voor koopwoningen"
   ]
+ },
+ {
+  "tijd": "2026-12-31T17:19",
+  "samenvatting": "Twee nieuwe woningen aan de Mt. Lincolnweg in Noord. Reageer voor maandag 4 januari 11.00 uur, dan sluit de loting.",
+  "nieuw": [
+   "mt-lincolnweg-14-e6",
+   "mt-lincolnweg-14-k1"
+  ],
+  "weg": [],
+  "niet_gelukt": [
+   "Funda, voor huren en kopen",
+   "vb&t vanaf pagina 2",
+   "Mijn DAK, Eigen Haard en de Alliantie",
+   "Lijsten voor Amstelveen van Schep, Vesteda en NMG"
+  ]
  }
 ]
