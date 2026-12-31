@@ -201,7 +201,7 @@
   "stadsdeel": "Oost",
   "huur": 1369,
   "service": 85,
-  "m2": 57,
+  "m2": 58,
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
@@ -218,12 +218,12 @@
   "link": "https://hurenbij.bpdwoningfonds.nl/object/c6b96456c6f8cad17c9807f8a77f3df7/",
   "beschikbaar": "1 maart 2027",
   "sluit": null,
-  "reacties": 158,
-  "gecontroleerd": "2026-12-30T17:24",
+  "reacties": 164,
+  "gecontroleerd": "2026-12-31T08:50",
   "notitie": "De kenmerken noemen 2 slaapkamers, de omschrijving maar 1. Vraag dit eerst na.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T08:50",
   "plaats": "Amsterdam"
  },
  {
@@ -249,12 +249,12 @@
   "link": "https://hurenbij.bpdwoningfonds.nl/object/81e1a8d80bf68bbddc5821cb0dda1db1/",
   "beschikbaar": "1 januari 2027",
   "sluit": null,
-  "reacties": 239,
-  "gecontroleerd": "2026-12-30T17:24",
+  "reacties": 244,
+  "gecontroleerd": "2026-12-31T08:50",
   "notitie": "Status te huur, maar er is veel belangstelling.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T13:45",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T08:50",
   "plaats": "Amsterdam"
  },
  {
@@ -651,11 +651,11 @@
   "beschikbaar": "Per direct",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-30T17:24",
-  "notitie": "Was gereserveerd, maar staat bij MVGM weer te huur. Vraag eerst of 3,5 of 4 keer de huur geldt.",
-  "status": "beschikbaar",
+  "gecontroleerd": "2026-12-31T08:53",
+  "notitie": "Gereserveerd bij MVGM.",
+  "status": "weg",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T08:53",
   "plaats": "Amsterdam"
  },
  {
@@ -668,7 +668,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 8,
+  "rang": 7,
   "inkomenseis": "€ 5.870 tot € 6.708 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -783,7 +783,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 9,
+  "rang": 8,
   "inkomenseis": "€ 5.985 tot € 6.840 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -797,11 +797,11 @@
   "beschikbaar": "Per direct",
   "sluit": null,
   "reacties": null,
-  "gecontroleerd": "2026-12-30T17:24",
+  "gecontroleerd": "2026-12-31T08:53",
   "notitie": "De kenmerken noemen 2 slaapkamers, de omschrijving maar 1. Vraag dit eerst na, en ook of 3,5 of 4 keer de huur geldt.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-29T14:48",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T08:53",
   "plaats": "Amsterdam"
  },
  {
@@ -1643,11 +1643,11 @@
   "beschikbaar": "1 februari 2027",
   "sluit": "2026-12-31T15:00",
   "reacties": null,
-  "gecontroleerd": "2026-12-30T17:24",
+  "gecontroleerd": "2026-12-31T08:53",
   "notitie": "Loting, reageren kan tot 31 december 15.00 uur. Het tweede inkomen telt helemaal mee en je moet zelf een huisvestingsvergunning aanvragen.",
   "status": "beschikbaar",
   "eerst_gezien": "2026-12-30T17:24",
-  "laatst_gezien": "2026-12-30T17:24",
+  "laatst_gezien": "2026-12-31T08:53",
   "plaats": "Amsterdam"
  }
 ]
