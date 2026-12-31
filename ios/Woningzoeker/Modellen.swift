@@ -130,14 +130,15 @@ struct Huureis {
     }
 
     let tekst: String
-    private let laagsteFactor: Double
+    private let factoren: [Double]
+    private var laagsteFactor: Double { factoren[0] }
     private let laag: Double
     private let hoog: Double
     private let teltTweede: Double?
 
     init?(_ woning: Huurwoning) {
         guard let factor = woning.factor, let eerste = factor.first, let laatste = factor.last else { return nil }
-        laagsteFactor = eerste
+        factoren = eerste == laatste ? [eerste] : [eerste, laatste]
         laag = (woning.huur * eerste).rounded(.up)
         hoog = (woning.huur * laatste).rounded(.up)
         teltTweede = woning.tweede_inkomen.map { $0 / 100 }
@@ -158,6 +159,21 @@ struct Huureis {
                           uitleg: vol.uitleg + " Vraag of het tweede inkomen helemaal meetelt.")
         }
         return vol
+    }
+
+    /// De hoogste kale huur die bij dit inkomen past, voor de factor van deze woning.
+    func maximaleHuur(_ inkomen: Inkomen) -> String? {
+        guard inkomen.isIngevuld else { return nil }
+        let los = ((inkomen.eerste ?? 0) + (inkomen.tweede ?? 0) * (teltTweede ?? 1)).rounded()
+        let spaar = (inkomen.spaargeld ?? 0) * 0.1 / 12
+        func per(_ som: Double) -> String {
+            factoren.map { f in
+                (som / f).rounded(.down).euro + (factoren.count > 1 ? " bij \(f.keer) keer" : "")
+            }.joined(separator: " en ")
+        }
+        let bij = factoren.count > 1 ? "" : " bij \(laagsteFactor.keer) keer"
+        let zin = "**Jullie maximale huur\(bij): \(per(los)).**"
+        return spaar > 0 ? zin + " Met spaargeld: \(per((los + spaar).rounded()))." : zin
     }
 
     private func oordeel(_ inkomen: Inkomen, _ telt: Double) -> Oordeel {

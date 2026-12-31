@@ -90,6 +90,11 @@ private struct HuureisTekst: View {
             Text(opgemaakt(eis.tekst))
             if let oordeel = eis.toets(winkel.inkomen) {
                 Text("\(Text(oordeel.kop).bold().foregroundStyle(kleur(oordeel.uitkomst))) \(oordeel.uitleg)")
+            } else {
+                Text("Vul bij Instellingen jullie inkomen in om te zien of jullie voldoen.").foregroundStyle(.secondary)
+            }
+            if let hoogste = eis.maximaleHuur(winkel.inkomen) {
+                Text(opgemaakt(hoogste))
             }
         } else if let eis = woning.inkomenseis {
             Text("Huureis: \(eis).".replacingOccurrences(of: "€ ", with: "€\u{00A0}"))
