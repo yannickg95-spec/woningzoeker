@@ -7,12 +7,22 @@ Meldt WebFetch `PROVENANCE_REQUIRED`, zoek de pagina dan met WebSearch en open d
 
 Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Dat geeft links als https://www.vbtverhuurmakelaars.nl/en/woningen/3. Niet elke lijst staat in de zoekresultaten.
 
+## Snelle controle: begin hier
+GitHub leest elk half uur tussen ongeveer 06:00 en 23:00 het aanbod van MVGM, vb&t, Van der Linden, BPD, NMG, Schep en Vesteda (`tools/snel.py`). Het resultaat staat op de branch `snel`:
+
+`git fetch origin snel && git show FETCH_HEAD:snel.json`
+
+- `bronnen`: per verhuurder wanneer de lijst voor het laatst is gelezen. Is dat minder dan 3 uur geleden, dan hoef je die lijst niet zelf te lezen.
+- `woningen`: alle woningen binnen het zoekgebied met prijs, oppervlakte, `status` (`open` of `bezet`), `stand` (de tekst van de verhuurder) en `reacties`. Van MVGM staan alleen de nieuwste drie pagina's erin, plus de woningen die al op de site staan.
+- `op_site: false` en `status: open`: nog niet nagekeken. Kijk deze woningen elke update als eerste na, en zet ze in `data/woningen.json`, ook als ze afvallen. Dan verdwijnen ze uit "Net gevonden".
+- `factor` is door een programma gelezen of is de gebruikelijke eis. Controleer hem op de woningpagina.
+
 ## Elke update
 | Verhuurder | Aanbod | Lezen | Waar op letten |
 |---|---|---|---|
 | vb&t | https://vbtverhuurmakelaars.nl/woningen en `/woningen/2` tot en met de laatste pagina | Gewoon | Toont het aantal reacties. Bij 200 of meer kan reageren niet meer. Eis 4 keer de huur, beide inkomens tellen mee. |
-| MVGM Wonen | https://ikwilhuren.nu/aanbod/amsterdam, dan `/aanbod/amsterdam/?page=2` en verder; nieuwste eerst. Filter met een browser op prijs en 2+ slaapkamers, dan staat het hele aanbod op 2 pagina's | Browser, want WebFetch geeft een oude kopie; woningpagina gewoon | Status op de woningpagina: Te huur, Gereserveerd, Verhuurd onder voorbehoud. Soms een sluitdatum voor de loting. Eis 3,5 tot 4 keer; het tweede inkomen telt vaak half, soms helemaal. |
-| Van der Linden | https://www.vanderlinden.nl/woning-huren/ | Gewoon | Status in de lijst: Binnenkort beschikbaar, Direct beschikbaar, Onder optie, Seniorenwoning. Volgorde van binnenkomst. Eis 3,5 keer de huur bij één inkomen en 4 keer bij twee inkomens, die dan allebei volledig meetellen. |
+| MVGM Wonen | https://ikwilhuren.nu/aanbod/amsterdam, dan `/aanbod/amsterdam/?page=2` en verder; nieuwste eerst. Filter met een browser op prijs en 2+ slaapkamers, dan staat het hele aanbod op 2 pagina's | Browser, want WebFetch geeft een oude kopie; woningpagina gewoon | Status op de woningpagina: Te huur, Gereserveerd, Verhuurd onder voorbehoud. Soms een sluitdatum voor de loting. Lees altijd de inkomenseis in de omschrijving en bekijk de plattegrond: het aantal slaapkamers klopt niet altijd. Zie ook "Regels van MVGM en Bouwinvest". |
+| Van der Linden | https://www.vanderlinden.nl/woning-huren/ | Gewoon | Het getal bij het bed-icoon in de lijst is het aantal kamers, niet slaapkamers. Status in de lijst: Binnenkort beschikbaar, Direct beschikbaar, Onder optie, Seniorenwoning. Volgorde van binnenkomst. Eis 3,5 keer de huur bij één inkomen en 4 keer bij twee inkomens, die dan allebei volledig meetellen. |
 | Schep | https://zoeken.schepvastgoedmanagers.nl/huur/woningen?order=-published_at&page=1&filter=stage:available\|area:cities/Amsterdam en `page=2` | Browser | Alleen woningen met status beschikbaar. Prijs is zonder servicekosten. Eis 3,5 tot 4 keer. |
 | Mijn DAK | https://amsterdam.mijndak.nl/Woningaanbod, tabs Middenhuur en Vrije sector; details op `/HuisDetails?PublicatieId=<nummer>` | Browser | "Reageren mogelijk tot", "Huishoudsamenstelling" en "Spelregels". Bijna alle middenhuur heeft hier voorrang voor doorstromers: die woningen overslaan. De tijd volgt de tijdzone van de browser: 22:59 in UTC is 23:59 in Nederland (winter). |
 | Eigen Haard | https://www.eigenhaard.nl/te-huur/middenhuur-en-vrije-sector/zoek/ | Gewoon | Het nummer in de link is het PublicatieId op Mijn DAK. Controleer daar of de woning alleen voor gezinnen is. |
@@ -20,6 +30,13 @@ Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Da
 | BPD Woningfonds | https://hurenbij.bpdwoningfonds.nl/aanbod/ | Gewoon | Toont het aantal aangevraagde bezichtigingen. Eis bij twee huurders 4 keer. |
 | Vesteda | https://www.vesteda.com/nl/woning-zoeken?placeType=1&radius=5&s=Amsterdam&sc=woning&latitude=52.3676&longitude=4.9041&priceFrom=500&priceTo=1800 | Browser | Labels Gereserveerd, Verhuurd onder voorbehoud, Woningdelen, Sleutelberoepen. Eis 4 keer. |
 | NMG Wonen | https://nmgwonen.nl/huur?plaats=amsterdam | Browser voor de lijst, details gewoon | Eis 3,5 tot 4 keer, partner telt mee. |
+
+## Regels van MVGM en Bouwinvest
+Gecontroleerd op 1 januari 2027.
+- MVGM algemeen: 3,5 tot 4 keer de huur, inclusief vakantiegeld. Het tweede inkomen telt meestal half. Van eigen vermogen telt 10% per jaar mee. Van ondernemers wordt 2 maanden waarborg gevraagd. De advertentie gaat voor.
+- MVGM: hoogstens 5 aanvragen tegelijk. Met een gratis account kun je pas 48 uur na plaatsing reageren, met een plus-account meteen.
+- Bouwinvest verhuurt sinds 2026 alleen nog via MVGM en vb&t. Volgens hun eigen pagina uit 2025 (https://www.wonenbijbouwinvest.nl/faq) vragen ze van twee personen 48 keer de kale huur per jaar en van één persoon 42 keer. Beide inkomens tellen helemaal mee, net als 10% van eigen vermogen. Bij ondernemers geldt het gemiddelde resultaat van 3 jaar.
+- Van Bouwinvest zijn onder andere de gebouwen van De Werf op NDSM: Kraanspoor 3 (Ceuta) en Mt. Lincolnweg 14 (Glenlyon). Verwijst een advertentie naar de huurcalculator van Bouwinvest, reken dan met factor `[4, 4]`.
 
 ## Koopwoningen
 - Funda (gewoon): https://www.funda.nl/zoeken/koop?selected_area=["amsterdam"]&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down" met de hoogste vraagprijs als `&price="-..."`. Lees zo ook de plaatsen eromheen, in groepjes, want een te lange link wordt geweigerd: `["zaandam","koog-aan-de-zaan","zaandijk"]`; `["wormerveer","krommenie","oostzaan"]`; `["purmerend","landsmeer","monnickendam"]`; `["broek-in-waterland","amstelveen","diemen"]`; `["duivendrecht","ouderkerk-aan-de-amstel"]`; `["weesp","abcoude","muiden"]`; `["haarlem","hoofddorp"]`; `["badhoevedorp","halfweg","zwanenburg"]`. In de cloudbrowser mogen ze in één link. Detailpagina's geven VvE, erfpacht en clausules.

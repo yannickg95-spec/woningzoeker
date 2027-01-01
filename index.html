@@ -6,13 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Woningen in en rond Amsterdam</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23143f8c'/%3E%3Cpath d='M8 25V13l4-3V7h8v3l4 3v12z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="kop">
   <h1 id="titel">Woningen in en rond Amsterdam</h1>
   <p id="advies" class="advies"></p>
   <p id="bijgewerkt" class="bijgewerkt"></p>
+  <p id="snel" class="bijgewerkt"></p>
 </header>
 
 <main>
@@ -36,6 +37,36 @@
       <button type="button" id="wis" class="wis">Wis de bedragen</button>
     </form>
   </details>
+  <details class="inkomen" id="koopfilter" hidden>
+    <summary id="koopfilter-kop">Filter en sorteer</summary>
+    <form id="koopfilter-form" autocomplete="off">
+      <div class="velden">
+        <label>Sorteer op
+          <select name="volgorde">
+            <option value="kosten">Laagste vaste kosten</option>
+            <option value="nieuwste">Nieuwste eerst</option>
+            <option value="prijs">Laagste prijs</option>
+            <option value="meter">Laagste prijs per m²</option>
+            <option value="grootste">Grootste eerst</option>
+            <option value="maandlast">Laagste maandlast</option>
+          </select>
+        </label>
+        <label>Plaats <select name="plaats"><option value="">Alle plaatsen</option></select></label>
+        <label>Hoogste prijs <input name="prijs" type="number" inputmode="numeric" min="0" step="5000"></label>
+        <label>Hoogste VvE per maand <input name="vve" type="number" inputmode="numeric" min="0" step="10"></label>
+        <label>Minimaal aantal m² <input name="m2" type="number" inputmode="numeric" min="0" step="5"></label>
+        <label>Slaapkamers <select name="slaapkamers"><option value="2">2 of meer</option><option value="3">3 of meer</option><option value="4">4 of meer</option></select></label>
+        <label>Type <select name="soort"><option value="">Alles</option><option value="appartement">Appartement</option><option value="huis">Huis</option></select></label>
+        <label>Kluswoning <select name="klus"><option value="">Maakt niet uit</option><option value="geen">Geen kluswoningen</option><option value="alleen">Alleen kluswoningen</option></select></label>
+        <label>Grond <select name="grond"><option value="">Maakt niet uit</option><option value="eigen">Alleen eigen grond</option><option value="vrij">Eigen grond of afgekocht</option></select></label>
+        <label>Energielabel <select name="label"><option value="">Maakt niet uit</option><option value="A">A</option><option value="B">B of beter</option><option value="C">C of beter</option><option value="D">D of beter</option></select></label>
+        <label>Rente in procenten <input name="rente" type="number" inputmode="decimal" min="0" max="15" step="0.05" value="4.25"></label>
+        <label>Eigen geld voor de koopsom <input name="eigen" type="number" inputmode="numeric" min="0" step="1000"></label>
+      </div>
+      <p>De maandlast is een ruwe schatting: bruto hypotheek over 30 jaar plus de VvE. De rente is een voorbeeld, vul zelf de actuele rente in. Erfpacht, verzekeringen, belastingen, onderhoud en energie komen er nog bij. Dit is geen hypotheekadvies.</p>
+      <button type="button" id="wis-filter" class="wis">Wis de filters</button>
+    </form>
+  </details>
   <div id="woningen" aria-live="polite"><p class="leeg">Woningen laden</p></div>
 
   <section class="logboek" aria-labelledby="logboek-kop">
@@ -45,9 +76,9 @@
 </main>
 
 <footer>
-  <p>De prijs, voorwaarden en beschikbaarheid komen uit de advertenties en kunnen veranderen. Je vinkjes bij “Gereageerd” en je inkomen worden alleen op dit apparaat bewaard.</p>
+  <p>De prijs, voorwaarden en beschikbaarheid komen uit de advertenties en kunnen veranderen. Je vinkjes, filters en inkomen worden alleen op dit apparaat bewaard.</p>
 </footer>
 <noscript><p class="leeg">Zet JavaScript aan om de woningen te zien.</p></noscript>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

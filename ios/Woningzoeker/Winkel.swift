@@ -10,7 +10,13 @@ final class Winkel {
     private(set) var updates: [Update] = []
     private(set) var fout: String?
     private(set) var isGeladen = false
-    private(set) var gereageerd: Set<String>
+    private(set) var snel: Snel?
+    /// Woningen waarop je hebt gereageerd, met hoe het ermee staat.
+    private(set) var voortgang: [String: Voortgang]
+    var gereageerd: Set<String> { Set(voortgang.keys) }
+    var filter: KoopFilter {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(filter), forKey: Self.filterSleutel) }
+    }
     /// Wordt alleen op dit toestel bewaard.
     var inkomen: Inkomen {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(inkomen), forKey: Self.inkomenSleutel) }
@@ -22,18 +28,28 @@ final class Winkel {
     private(set) var isBezigMetDelen = false
     private var sleutel: String?
     /// Vinkjes die nog gedeeld moeten worden, ook na een herstart.
-    private var wachtend: [String: Bool] {
+    private var wachtend: [String: String] {
         didSet { UserDefaults.standard.set(wachtend, forKey: Self.wachtendSleutel) }
     }
 
     private nonisolated static let bron = URL(string: "https://yannickg95-spec.github.io/woningzoeker/data/")!
+    private nonisolated static let snelBron = URL(string: "https://raw.githubusercontent.com/yannickg95-spec/woningzoeker/snel/")!
     private static let gereageerdSleutel = "gereageerd"
+    private static let voortgangSleutel = "voortgang"
     private static let wachtendSleutel = "wachtend"
+    private static let filterSleutel = "koopfilter"
     private static let inkomenSleutel = "inkomen"
 
     init() {
-        gereageerd = Set(UserDefaults.standard.stringArray(forKey: Self.gereageerdSleutel) ?? [])
-        wachtend = UserDefaults.standard.dictionary(forKey: Self.wachtendSleutel) as? [String: Bool] ?? [:]
+        // Eerdere versies bewaarden alleen een lijst met vinkjes.
+        let vinkjes = UserDefaults.standard.stringArray(forKey: Self.gereageerdSleutel) ?? []
+        let bewaardeVoortgang = UserDefaults.standard.dictionary(forKey: Self.voortgangSleutel) as? [String: String]
+        voortgang = bewaardeVoortgang?.compactMapValues(Voortgang.init) ?? Dictionary(vinkjes.map { ($0, .gereageerd) }) { eerste, _ in eerste }
+        wachtend = (UserDefaults.standard.dictionary(forKey: Self.wachtendSleutel) ?? [:]).compactMapValues {
+            $0 as? String ?? ($0 as? Bool).map { $0 ? Voortgang.gereageerd.rawValue : "" }
+        }
+        filter = UserDefaults.standard.data(forKey: Self.filterSleutel)
+            .flatMap { try? JSONDecoder().decode(KoopFilter.self, from: $0) } ?? KoopFilter()
         let bewaardeSleutel = Sleutelhanger.lees()
         sleutel = bewaardeSleutel
         isGekoppeld = bewaardeSleutel != nil
@@ -45,13 +61,33 @@ final class Winkel {
            let u: [Update] = Self.bewaard("updates") {
             vul(h, k, u)
         }
+        snel = Self.bewaard("snel")
     }
 
     /// Open woningen waarop je nog niet hebt gereageerd.
     var openHuur: [Huurwoning] { open(huur) }
     var openKoop: [Koopwoning] { open(koop) }
+    var gefilterdeKoop: [Koopwoning] { filter.pasToe(openKoop) }
+
+    /// Huurwoningen uit de snelle controle die nog niet zijn nagekeken.
+    private var vondsten: [Huurwoning] {
+        let bekend = Set(huur.filter(\.isOpen).map(\.id))
+        var gehad = Set<String>()
+        return (snel?.woningen ?? []).filter { $0.isBruikbaar && !bekend.contains($0.id) && gehad.insert($0.id).inserted }
+            .map(\.woning).filter(\.isOpen).sorted { ($0.online_sinds ?? $0.eerst_gezien, $0.id) > ($1.online_sinds ?? $1.eerst_gezien, $1.id) }
+    }
+    private func voldoet(_ woning: Huurwoning) -> Bool { Huureis(woning)?.toets(inkomen)?.uitkomst != .nee }
+    var nieuweVondsten: [Huurwoning] { vondsten.filter { !gereageerd.contains($0.id) && voldoet($0) } }
+    /// Gevonden woningen met een hogere huureis dan jullie inkomen.
+    var vondstenTeDuur: [Huurwoning] { vondsten.filter { !gereageerd.contains($0.id) && !voldoet($0) } }
+
+    /// Lopende aanvragen bij MVGM, dat er hoogstens vijf tegelijk toestaat.
+    var aanvragenMVGM: Int { gereageerdHuur.filter { $0.isOpen && $0.reageren_via == "ikwilhuren.nu" && voortgang[$0.id] != .afgewezen }.count }
     /// Woningen waarop je hebt gereageerd, ook als ze intussen weg zijn.
-    var gereageerdHuur: [Huurwoning] { gevolgd(huur) }
+    var gereageerdHuur: [Huurwoning] {
+        let bekend = Set(huur.map(\.id))
+        return gevolgd(huur + vondsten.filter { !bekend.contains($0.id) })
+    }
     var gereageerdKoop: [Koopwoning] { gevolgd(koop) }
 
     private func open<W: Woning>(_ lijst: [W]) -> [W] {
@@ -59,26 +95,40 @@ final class Winkel {
     }
 
     private func gevolgd<W: Woning>(_ lijst: [W]) -> [W] {
-        lijst.filter { gereageerd.contains($0.id) }.sorted { ($0.isOpen ? 0 : 1, $0.rang) < ($1.isOpen ? 0 : 1, $1.rang) }
+        lijst.filter { voortgang[$0.id] != nil }.sorted { (plek($0), $0.rang) < (plek($1), $1.rang) }
+    }
+
+    /// Uitnodigingen bovenaan, afgewezen en verdwenen woningen onderaan.
+    private func plek<W: Woning>(_ woning: W) -> Int {
+        switch voortgang[woning.id] {
+        case .afgewezen: 4
+        case .uitgenodigd: 0
+        case .bezichtigd: 1
+        default: woning.isOpen ? 2 : 3
+        }
     }
 
     func isNieuw(_ id: String) -> Bool { updates.first?.nieuw.contains(id) ?? false }
     func isKoop(_ id: String) -> Bool { id.hasPrefix("koop-") }
     func adres(_ id: String) -> String? {
-        huur.first { $0.id == id }?.adres ?? koop.first { $0.id == id }?.adres
+        huur.first { $0.id == id }?.adres ?? koop.first { $0.id == id }?.adres ?? snel?.woningen.first { $0.id == id }?.adres
     }
 
     func wisselGereageerd(_ id: String) {
-        let aan = !gereageerd.contains(id)
-        if aan { gereageerd.insert(id) } else { gereageerd.remove(id) }
-        bewaarGereageerd()
+        zet(id, voortgang[id] == nil ? .gereageerd : nil)
+    }
+
+    /// `nil` haalt de woning weg bij Gereageerd.
+    func zet(_ id: String, _ stand: Voortgang?) {
+        voortgang[id] = stand
+        bewaarVoortgang()
         guard sleutel != nil else { return }
-        wachtend[id] = aan
+        wachtend[id] = stand?.rawValue ?? ""
         Task { await deel() }
     }
 
-    private func bewaarGereageerd() {
-        UserDefaults.standard.set(gereageerd.sorted(), forKey: Self.gereageerdSleutel)
+    private func bewaarVoortgang() {
+        UserDefaults.standard.set(voortgang.mapValues(\.rawValue), forKey: Self.voortgangSleutel)
     }
 
     /// Koppelt met de privérepo. De vinkjes van dit toestel komen erbij.
@@ -86,7 +136,7 @@ final class Winkel {
         let nieuw = tekst.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !nieuw.isEmpty, !isBezigMetDelen else { return }
         sleutel = nieuw
-        wachtend = Dictionary(uniqueKeysWithValues: gereageerd.map { ($0, true) })
+        wachtend = voortgang.mapValues(\.rawValue)
         await deel()
         if koppelFout != nil {
             let fout = koppelFout
@@ -120,13 +170,11 @@ final class Winkel {
                 var lijst = try await Koppeling(sleutel: gebruikt).verwerk(wijzigingen)
                 guard sleutel == gebruikt else { return }
                 var rest = wachtend
-                for (id, aan) in wijzigingen where rest[id] == aan { rest[id] = nil }
+                for (id, stand) in wijzigingen where rest[id] == stand { rest[id] = nil }
                 wachtend = rest
-                for (id, aan) in rest {
-                    if aan { lijst.insert(id) } else { lijst.remove(id) }
-                }
-                gereageerd = lijst
-                bewaarGereageerd()
+                for (id, stand) in rest { lijst[id] = Voortgang(rawValue: stand) }
+                voortgang = lijst
+                bewaarVoortgang()
                 koppelFout = nil
             } catch is CancellationError {
                 return
@@ -142,6 +190,8 @@ final class Winkel {
 
     func ververs() async {
         if isGekoppeld { Task { await deel() } }
+        // De snelle controle is een extra: lukt die niet, dan blijft de rest gewoon werken.
+        if let nieuw: Snel = try? await Self.haal("snel", van: Self.snelBron) { snel = nieuw }
         do {
             async let h: [Huurwoning] = Self.haal("woningen")
             async let k: [Koopwoning] = Self.haal("koop")
@@ -169,8 +219,8 @@ final class Winkel {
         URL.applicationSupportDirectory.appending(path: "\(naam).json")
     }
 
-    private nonisolated static func haal<T: Decodable & Sendable>(_ naam: String) async throws -> T {
-        var vraag = URLRequest(url: bron.appending(path: "\(naam).json"))
+    private nonisolated static func haal<T: Decodable & Sendable>(_ naam: String, van plek: URL = bron) async throws -> T {
+        var vraag = URLRequest(url: plek.appending(path: "\(naam).json"))
         vraag.cachePolicy = .reloadIgnoringLocalCacheData
         let (data, antwoord) = try await URLSession.shared.data(for: vraag)
         guard (antwoord as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }

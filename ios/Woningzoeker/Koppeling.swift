@@ -17,7 +17,8 @@ struct Koppeling: Sendable {
         }
     }
 
-    private struct Inhoud: Codable { var woningen: [String] }
+    /// `woningen` is de volledige lijst. `voortgang` noemt alleen woningen die verder zijn dan "gereageerd".
+    private struct Inhoud: Codable { var woningen: [String]; var voortgang: [String: String]? }
     private struct Bestand: Decodable { let content: String; let sha: String }
     private struct Opdracht: Encodable { let message: String; let content: String; let sha: String? }
 
@@ -25,25 +26,23 @@ struct Koppeling: Sendable {
 
     let sleutel: String
 
-    /// Past de wijzigingen toe op de gedeelde lijst en geeft de nieuwe lijst terug.
-    func verwerk(_ wijzigingen: [String: Bool]) async throws -> Set<String> {
+    /// Past de wijzigingen toe op de gedeelde lijst en geeft de nieuwe lijst terug. Een lege tekst haalt een woning weg.
+    func verwerk(_ wijzigingen: [String: String]) async throws -> [String: Voortgang] {
         for _ in 0..<3 {
             let (oud, sha) = try await lees()
             var nieuw = oud
-            for (id, aan) in wijzigingen {
-                if aan { nieuw.insert(id) } else { nieuw.remove(id) }
-            }
+            for (id, stand) in wijzigingen { nieuw[id] = Voortgang(rawValue: stand) }
             if sha != nil, nieuw == oud { return nieuw }
             if try await schrijf(nieuw, sha: sha) { return nieuw }
         }
         throw Fout.server(409)
     }
 
-    private func lees() async throws -> (Set<String>, String?) {
+    private func lees() async throws -> ([String: Voortgang], String?) {
         let (data, code) = try await vraag("GET")
         switch code {
         case 200: break
-        case 404: return ([], nil)
+        case 404: return ([:], nil)
         case 401: throw Fout.sleutel
         case 403: throw Fout.geenToegang
         default: throw Fout.server(code)
@@ -51,14 +50,16 @@ struct Koppeling: Sendable {
         guard let bestand = try? JSONDecoder().decode(Bestand.self, from: data),
               let ruw = Data(base64Encoded: bestand.content, options: .ignoreUnknownCharacters),
               let inhoud = try? JSONDecoder().decode(Inhoud.self, from: ruw) else { throw Fout.onleesbaar }
-        return (Set(inhoud.woningen), bestand.sha)
+        let stand = inhoud.woningen.map { ($0, inhoud.voortgang?[$0].flatMap(Voortgang.init) ?? .gereageerd) }
+        return (Dictionary(stand) { _, laatste in laatste }, bestand.sha)
     }
 
     /// Geeft `false` als iemand anders het bestand net heeft veranderd.
-    private func schrijf(_ lijst: Set<String>, sha: String?) async throws -> Bool {
+    private func schrijf(_ lijst: [String: Voortgang], sha: String?) async throws -> Bool {
         let maker = JSONEncoder()
-        maker.outputFormatting = [.prettyPrinted]
-        let inhoud = try maker.encode(Inhoud(woningen: lijst.sorted()))
+        maker.outputFormatting = [.prettyPrinted, .sortedKeys]
+        let verder = lijst.filter { $0.value != .gereageerd }.mapValues(\.rawValue)
+        let inhoud = try maker.encode(Inhoud(woningen: lijst.keys.sorted(), voortgang: verder))
         let opdracht = Opdracht(message: "Vinkjes bijgewerkt", content: inhoud.base64EncodedString(), sha: sha)
         let (_, code) = try await vraag("PUT", body: JSONEncoder().encode(opdracht))
         switch code {

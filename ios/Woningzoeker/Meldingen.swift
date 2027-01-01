@@ -31,6 +31,28 @@ final class Meldingen {
         await werkBij()
     }
 
+    /// Herinnert je een dag en twee uur voor de sluitingstijd aan woningen waarop je nog niet hebt gereageerd.
+    func planHerinneringen(_ woningen: [Huurwoning]) async {
+        let centrum = UNUserNotificationCenter.current()
+        let oud = await centrum.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("sluit-") }
+        centrum.removePendingNotificationRequests(withIdentifiers: oud)
+        guard stand == .aan else { return }
+        for woning in woningen {
+            guard let tekst = woning.sluit, let sluit = Tijd.datum(tekst) else { continue }
+            for (uren, kop) in [(24, "Morgen sluit \(woning.adres)"), (2, "Nog 2 uur: \(woning.adres)")] {
+                let moment = sluit.addingTimeInterval(-Double(uren) * 3600)
+                guard moment > .now else { continue }
+                let inhoud = UNMutableNotificationContent()
+                inhoud.title = kop
+                inhoud.body = "Je hebt nog niet gereageerd. Dat kan tot \(Tijd.leesbaar(tekst))."
+                inhoud.sound = .default
+                inhoud.userInfo = ["woning": woning.id]
+                let wanneer = UNTimeIntervalNotificationTrigger(timeInterval: moment.timeIntervalSinceNow, repeats: false)
+                try? await centrum.add(UNNotificationRequest(identifier: "sluit-\(uren)-\(woning.id)", content: inhoud, trigger: wanneer))
+            }
+        }
+    }
+
     func geregistreerd(_ code: Data) {
         toestelcode = code.map { String(format: "%02x", $0) }.joined()
         fout = nil

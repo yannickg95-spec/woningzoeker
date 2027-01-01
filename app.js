@@ -1,15 +1,19 @@
 (() => {
   const OPSLAG = "woningzoeker-gereageerd";
+  const SNEL = "https://raw.githubusercontent.com/yannickg95-spec/woningzoeker/snel/snel.json";
   const GROEPEN = [
+    ["gevonden", "Net gevonden", "Automatisch gevonden bij de verhuurder en nog niet nagekeken. Lees zelf de voorwaarden."],
     ["goed", "Goede kans", "Hier eerst reageren."],
     ["redelijk", "Redelijke kans", "Haalbaar, met een kanttekening."],
     ["klein", "Kleine kans", "De inkomenseis is hoog, of anderen gaan voor."],
   ];
   const euro = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
   const $ = (id) => document.getElementById(id);
-  let woningen = [], koop = [], updates = [], projecten = [], filter = "alles";
+  let woningen = [], koop = [], updates = [], projecten = [], vondsten = [], filter = "alles";
 
-  const lees = () => { try { return new Set(JSON.parse(localStorage.getItem(OPSLAG)) || []); } catch { return new Set(); } };
+  // Per woning hoe het ermee staat. Eerder werden alleen id's bewaard, zonder stand.
+  const STANDEN = ["gereageerd", "uitgenodigd", "bezichtigd", "afgewezen"];
+  const lees = () => { try { return new Map((JSON.parse(localStorage.getItem(OPSLAG)) || []).map((x) => Array.isArray(x) ? x : [x, "gereageerd"])); } catch { return new Map(); } };
   const gereageerd = lees();
   const bewaar = () => { try { localStorage.setItem(OPSLAG, JSON.stringify([...gereageerd])); } catch { /* opslag niet beschikbaar */ } };
 
@@ -104,12 +108,81 @@
     const vak = document.createElement("input");
     vak.type = "checkbox"; vak.checked = gereageerd.has(w.id);
     vak.addEventListener("change", () => {
-      vak.checked ? gereageerd.add(w.id) : gereageerd.delete(w.id);
+      vak.checked ? gereageerd.set(w.id, "gereageerd") : gereageerd.delete(w.id);
       bewaar();
       toon();
     });
-    return el("div", "acties", link(w.link, "Bekijk de advertentie", "knop"), el("label", "vink", vak, "Gereageerd"));
+    const acties = el("div", "acties", link(w.link, "Bekijk de advertentie", "knop"), el("label", "vink", vak, "Gereageerd"));
+    const stand = gereageerd.get(w.id);
+    if (!stand) return acties;
+    const zet = (nieuw) => { gereageerd.set(w.id, nieuw); bewaar(); toon(); };
+    const nee = document.createElement("input");
+    nee.type = "checkbox"; nee.checked = stand === "afgewezen";
+    nee.addEventListener("change", () => zet(nee.checked ? "afgewezen" : "gereageerd"));
+    acties.append(el("label", "vink", nee, "Afgewezen"));
+    if (stand !== "afgewezen") {
+      const keuze = el("select", "", ...STANDEN.slice(0, 3).map((s) => new Option(s.charAt(0).toUpperCase() + s.slice(1), s, false, s === stand)));
+      keuze.addEventListener("change", () => zet(keuze.value));
+      acties.append(el("label", "stand", "Stand", keuze));
+    }
+    return acties;
   }
+
+  // Filters en maandlasten voor koopwoningen, alleen in deze browser bewaard.
+  const KOOPFILTER = "woningzoeker-koopfilter";
+  const koopForm = $("koopfilter-form");
+  const waarde = (naam) => koopForm.elements[naam].value;
+  const cijfer = (naam) => { const n = koopForm.elements[naam].valueAsNumber; return Number.isFinite(n) ? n : null; };
+  const isHuis = (w) => w.vve === 0;
+  const isKlus = (w) => w.notitie.startsWith("Kluswoning");
+
+  function hypotheek(w) {
+    const lening = Math.max(0, w.prijs - (cijfer("eigen") ?? 0)), r = (cijfer("rente") ?? 0) / 1200;
+    return r > 0 ? lening * r / (1 - (1 + r) ** -360) : lening / 360;
+  }
+  const maandlast = (w) => hypotheek(w) + (w.vve ?? 0);
+
+  function past(w) {
+    const pacht = (w.erfpacht || "").toLowerCase(), eigen = pacht.includes("eigen grond");
+    const label = waarde("label"), max = cijfer("prijs"), vve = cijfer("vve"), m2 = cijfer("m2");
+    return (!waarde("plaats") || w.plaats === waarde("plaats"))
+      && (max === null || w.prijs <= max)
+      && (vve === null || (w.vve !== null && w.vve <= vve))
+      && (m2 === null || w.m2 >= m2)
+      && w.slaapkamers >= Number(waarde("slaapkamers"))
+      && (!waarde("soort") || isHuis(w) === (waarde("soort") === "huis"))
+      && (!waarde("klus") || isKlus(w) === (waarde("klus") === "alleen"))
+      && (!waarde("grond") || eigen || (waarde("grond") === "vrij" && pacht.includes("afgekocht")))
+      && (!label || (Boolean(w.energielabel) && w.energielabel[0] <= label));
+  }
+
+  const VOLGORDE = {
+    kosten: (a, b) => a.rang - b.rang,
+    nieuwste: (a, b) => (b.op_funda || b.eerst_gezien).localeCompare(a.op_funda || a.eerst_gezien) || a.rang - b.rang,
+    prijs: (a, b) => a.prijs - b.prijs || a.rang - b.rang,
+    meter: (a, b) => a.prijs / a.m2 - b.prijs / b.m2,
+    grootste: (a, b) => b.m2 - a.m2 || a.rang - b.rang,
+    maandlast: (a, b) => maandlast(a) - maandlast(b),
+  };
+
+  function vulPlaatsen() {
+    const tel = new Map();
+    koop.filter(isOpen).forEach((w) => tel.set(w.plaats, (tel.get(w.plaats) || 0) + 1));
+    const keuze = koopForm.elements.plaats;
+    keuze.append(...[...tel].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([naam, n]) => new Option(`${naam} (${n})`, naam)));
+    try { for (const [naam, v] of Object.entries(JSON.parse(localStorage.getItem(KOOPFILTER)) || {})) if (koopForm.elements[naam]) koopForm.elements[naam].value = v; } catch { /* opslag niet beschikbaar */ }
+    if (keuze.selectedIndex < 0) keuze.value = ""; // de bewaarde plaats heeft geen woningen meer
+  }
+  const bewaarFilter = () => { try { localStorage.setItem(KOOPFILTER, JSON.stringify(Object.fromEntries(new FormData(koopForm)))); } catch { /* opslag niet beschikbaar */ } };
+  koopForm.addEventListener("submit", (e) => e.preventDefault());
+  koopForm.addEventListener("input", () => { bewaarFilter(); toon(); });
+  $("wis-filter").addEventListener("click", () => {
+    const { rente, eigen, volgorde } = Object.fromEntries(new FormData(koopForm));
+    koopForm.reset();
+    Object.entries({ rente, eigen, volgorde }).forEach(([naam, v]) => { koopForm.elements[naam].value = v; });
+    bewaarFilter();
+    toon();
+  });
 
   function koopKaart(w) {
     const nieuw = updates.length > 1 && updates[0].nieuw.includes(w.id);
@@ -121,7 +194,7 @@
     if (w.bouwjaar) extra.push(`Bouwjaar: ${w.bouwjaar}.`);
     extra.push(online(w.op_funda, w.eerst_gezien));
     return el("article", w.status === "weg" ? "woning weg" : "woning", maakBord(w),
-      el("div", "", feiten, el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "notitie", lasten.join(" ").replaceAll("€ ", "€\u00a0")), el("p", "extra", extra.join(" ")), el("p", "extra", `Gecontroleerd op Funda op ${datum(w.gecontroleerd)}.`), maakActies(w)));
+      el("div", "", feiten, el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "notitie", lasten.join(" ").replaceAll("€ ", "€\u00a0")), el("p", "extra", `Geschat ${bedrag(maandlast(w))} bruto per maand: hypotheek bij ${(cijfer("rente") ?? 0).toLocaleString("nl-NL")}% rente, ${w.vve === null ? "nog zonder VvE" : isHuis(w) ? "zonder onderhoud" : "met VvE"}.`), el("p", "extra", extra.join(" ")), el("p", "extra", `Gecontroleerd op Funda op ${datum(w.gecontroleerd)}.`), maakActies(w)));
   }
 
   function kaart(w) {
@@ -129,7 +202,7 @@
     const bord = maakBord(w);
     const huur = el("span", "huur", euro.format(w.huur), " ", el("small", "", w.service != null ? `+ ${euro.format(w.service)} service` : "service niet vermeld"));
     const slk = w.slaapkamers == null ? "slaapkamers niet vermeld" : `${w.slaapkamers} slaapkamer${w.slaapkamers === 1 ? "" : "s"}`;
-    const feiten = el("p", "feiten", huur, el("span", "", `${w.m2} m²`), el("span", "", slk), el("span", "", w.segment === "middenhuur" ? "Middenhuur" : "Vrije sector"), nieuw ? el("span", "nieuw", "Nieuw") : null);
+    const feiten = el("p", "feiten", huur, el("span", "", `${w.m2} m²`), el("span", "", slk), w.segment ? el("span", "", w.segment === "middenhuur" ? "Middenhuur" : "Vrije sector") : null, nieuw ? el("span", "nieuw", "Nieuw") : null);
 
     const extra = [`Verhuurder: ${w.verhuurder}.`];
     if (w.beschikbaar) extra.push(`Beschikbaar: ${w.beschikbaar.charAt(0).toLowerCase() + w.beschikbaar.slice(1)}.`);
@@ -138,25 +211,55 @@
     const druk = [];
     if (w.sluit) druk.push(verlopen(w) ? "De reactietijd is voorbij." : `Reageer uiterlijk ${datum(w.sluit)}.`);
     if (w.reacties != null) druk.push(`Al ${w.reacties} aanvragen.`);
-    const bron = w.gecontroleerd ? `Gecontroleerd bij de verhuurder op ${datum(w.gecontroleerd)}.` : "Nog niet bij de verhuurder zelf gecontroleerd, alleen op Funda.";
+    const bron = w.kans === "gevonden" ? null : w.gecontroleerd ? `Gecontroleerd bij de verhuurder op ${datum(w.gecontroleerd)}.` : "Nog niet bij de verhuurder zelf gecontroleerd, alleen op Funda.";
 
     const acties = maakActies(w);
     return el("article", w.status === "weg" ? "woning weg" : "woning", bord,
-      el("div", "", feiten, druk.length ? el("p", "druk", druk.join(" ")) : null, w.status === "weg" ? null : huureis(w), el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "extra", extra.join(" ").replaceAll("€ ", "€\u00a0")), el("p", w.gecontroleerd ? "extra" : "extra let-op", bron), acties));
+      el("div", "", feiten, druk.length ? el("p", "druk", druk.join(" ")) : null, w.status === "weg" ? null : huureis(w), el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "extra", extra.join(" ").replaceAll("€ ", "€\u00a0")), bron && el("p", w.gecontroleerd ? "extra" : "extra let-op", bron), acties));
+  }
+
+  // Woningen uit de snelle controle die nog niet op de lijst staan. Zelfde regels als in Modellen.swift en Winkel.swift.
+  function maakVondsten(snel) {
+    const bekend = new Set(woningen.filter(isOpen).map((w) => w.id));
+    return snel.woningen.filter((w, i, alle) => w.status === "open" && !w.op_site && !w.afgekeurd && !bekend.has(w.id) && alle.findIndex((x) => x.id === w.id) === i)
+      .map((w) => ({
+        ...w, kans: "gevonden", rang: 0, stadsdeel: null, service: null, segment: null, inkomenseis: null, beschikbaar: null, gecontroleerd: null, status: "beschikbaar",
+        reageren_via: w.verhuurder === "MVGM Wonen" ? "ikwilhuren.nu" : `de site van ${w.verhuurder}`, notitie: w.let_op || "",
+      }))
+      .filter(isOpen)
+      .sort((a, b) => (b.online_sinds || b.eerst_gezien).localeCompare(a.online_sinds || a.eerst_gezien));
   }
 
   function toon() {
     const metVink = filter === "gereageerd";
-    const zichtbaar = woningen.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "huren"].includes(filter));
-    const teKoop = koop.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "kopen"].includes(filter)).sort((a, b) => a.rang - b.rang);
+    const bekend = new Set(woningen.map((w) => w.id));
+    const huur = [...vondsten.filter((w) => !metVink || !bekend.has(w.id)), ...woningen];
+    const zichtbaar = huur.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "huren"].includes(filter) && !(w.kans === "gevonden" && toets(w)?.[0] === "nee"));
+    const openKoop = koop.filter((w) => isOpen(w) && !gereageerd.has(w.id));
+    const teKoop = metVink ? koop.filter((w) => gereageerd.has(w.id)).sort((a, b) => a.rang - b.rang)
+      : ["alles", "kopen"].includes(filter) ? openKoop.filter(past).sort(VOLGORDE[waarde("volgorde")] || VOLGORDE.kosten) : [];
+    $("koopfilter").hidden = filter !== "kopen";
+    $("koopfilter-kop").textContent = `Filter en sorteer: ${openKoop.filter(past).length} van ${openKoop.length}`;
     const doel = $("woningen");
     doel.replaceChildren();
-    const aantal = [...woningen, ...koop].filter((w) => gereageerd.has(w.id)).length;
+    const aantal = [...huur, ...koop].filter((w, i, alle) => alle.findIndex((x) => x.id === w.id) === i).filter((w) => gereageerd.has(w.id)).length;
     document.querySelector('[data-filter="gereageerd"]').textContent = aantal ? `Gereageerd (${aantal})` : "Gereageerd";
     if (filter === "nieuwbouw") {
       doel.append(el("section", "groep", el("h2", "", "Nieuwbouw en wachtlijsten"),
         el("p", "", "Projecten om nu al bij aan te melden, zodat je bericht krijgt als er iets vrijkomt."),
         ...projecten.map((p) => el("article", "project", el("h3", "", p.naam), el("p", "", `${p.huur}. ${p.woningen}.`), el("p", "", p.stand), el("p", "extra", p.doen), el("div", "acties", link(p.link, "Bekijk het project", "knop"))))));
+      return;
+    }
+    if (metVink) {
+      const alles = [...zichtbaar, ...teKoop];
+      const mvgm = zichtbaar.filter((w) => w.reageren_via === "ikwilhuren.nu" && isOpen(w) && gereageerd.get(w.id) !== "afgewezen").length;
+      for (const stand of ["uitgenodigd", "bezichtigd", "gereageerd", "afgewezen"]) {
+        const lijst = alles.filter((w) => gereageerd.get(w.id) === stand).sort((a, b) => isOpen(b) - isOpen(a));
+        if (!lijst.length) continue;
+        const uitleg = stand === "gereageerd" && mvgm ? `MVGM staat 5 aanvragen tegelijk toe. Je hebt er ${mvgm} openstaan.` : null;
+        doel.append(el("section", "groep", el("h2", "", stand.charAt(0).toUpperCase() + stand.slice(1)), uitleg && el("p", "", uitleg), ...lijst.map((w) => "prijs" in w ? koopKaart(w) : kaart(w))));
+      }
+      if (!alles.length) doel.append(el("p", "leeg", "Vink “Gereageerd” aan bij een woning. Hij verhuist dan naar dit tabblad."));
       return;
     }
     for (const [sleutel, kop, uitleg] of GROEPEN) {
@@ -165,11 +268,11 @@
       if (lijst.length) doel.append(el("section", "groep", el("h2", "", `Huren: ${kop.toLowerCase()}`), el("p", "", uitleg), ...lijst.map(kaart)));
     }
     if (teKoop.length) {
-      doel.append(el("section", "groep", el("h2", "", "Te koop"), el("p", "", "Bovenaan staan de woningen met de laagste en duidelijkste vaste kosten."), ...teKoop.map(koopKaart)));
+      doel.append(el("section", "groep", el("h2", "", "Te koop"), waarde("volgorde") === "kosten" ? el("p", "", "Bovenaan staan de woningen met de laagste en duidelijkste vaste kosten.") : null, ...teKoop.map(koopKaart)));
     }
     if (!zichtbaar.length && !teKoop.length) {
-      doel.append(el("p", "leeg", filter === "gereageerd"
-        ? "Vink “Gereageerd” aan bij een woning. Hij verhuist dan naar dit tabblad."
+      doel.append(el("p", "leeg", filter === "kopen" && openKoop.length
+        ? "Geen koopwoning past bij je filters."
         : "Er staan nu geen nieuwe passende woningen open. De volgende update komt om 08:40 of 16:40."));
     }
   }
@@ -227,8 +330,15 @@
       $("advies").textContent = updates[0].samenvatting;
       $("bijgewerkt").textContent = `Bijgewerkt op ${datum(updates[0].tijd)}`;
     }
+    vulPlaatsen();
     toon();
     toonUpdates();
+    // De snelle controle is een extra: lukt die niet, dan blijft de rest van de pagina gewoon werken.
+    haal(SNEL).then((snel) => {
+      vondsten = maakVondsten(snel);
+      $("snel").textContent = `Snelle controle bij verhuurders: ${datum(snel.tijd)}`;
+      toon();
+    }).catch(() => {});
   }).catch(() => {
     $("woningen").replaceChildren(el("p", "leeg", "De woningen konden niet worden geladen. Ververs de pagina om het opnieuw te proberen."));
   });

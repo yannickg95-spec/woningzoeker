@@ -48,7 +48,8 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `tools/controle.py`: altijd draaien voor een commit. Bij een fout: herstellen, niet pushen.
 - `BRONNEN.md`: aanvullen als een bron verandert of als er een nieuwe goede bron is.
 - `index.html`, `style.css`, `app.js`, `ios/`, `.github/`, `tools/`: niet aanpassen tijdens een gewone update.
-- `ios/`: de iPhone-app, die dezelfde bestanden in `data/` leest. Verandert er een veld in `data/`, pas dan ook `ios/Woningzoeker/Modellen.swift` aan.
+- `ios/`: de iPhone-app, die dezelfde bestanden in `data/` leest. Verandert er een veld in `data/` of in `snel.json`, pas dan ook `ios/Woningzoeker/Modellen.swift` aan. De filters en statussen staan dubbel: in `app.js` en in `ios/Woningzoeker/KoopFilter.swift` en `Winkel.swift`.
+- `tools/snel.py`: de snelle controle, draait elk half uur via `.github/workflows/snel.yml`. Leest alleen pagina's die dat in `robots.txt` toestaan, zonder in te loggen. Schrijft naar de branch `snel`, nooit naar `main`. Het logboek van GitHub is openbaar.
 - `tools/melding.py`: stuurt via `.github/workflows/melding.yml` een pushmelding zodra `data/updates.json` op `main` verandert.
 
 ## Velden van een woning

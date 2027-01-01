@@ -60,12 +60,40 @@ private struct Acties<W: Woning>: View {
     @Environment(Winkel.self) private var winkel
 
     var body: some View {
-        let klaar = winkel.gereageerd.contains(woning.id)
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 16) { knoppen(klaar) }
-            VStack(alignment: .leading, spacing: 12) { knoppen(klaar) }
+        let stand = winkel.voortgang[woning.id]
+        VStack(alignment: .leading, spacing: 8) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 16) { knoppen(stand != nil) }
+                VStack(alignment: .leading, spacing: 12) { knoppen(stand != nil) }
+            }
+            if let stand {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { voortgang(stand) }
+                    VStack(alignment: .leading, spacing: 12) { voortgang(stand) }
+                }
+            }
         }
         .padding(.top, 6)
+    }
+
+    @ViewBuilder private func voortgang(_ stand: Voortgang) -> some View {
+        let afgewezen = stand == .afgewezen
+        Button { winkel.zet(woning.id, afgewezen ? .gereageerd : .afgewezen) } label: {
+            Label("Afgewezen", systemImage: afgewezen ? "xmark.square.fill" : "square")
+        }
+        .tint(.red)
+        .frame(minHeight: 44)
+        .accessibilityAddTraits(afgewezen ? .isSelected : [])
+        if !afgewezen {
+            Menu {
+                Picker("Hoe staat het ervoor?", selection: Binding { stand } set: { winkel.zet(woning.id, $0) }) {
+                    ForEach(Voortgang.allCases.filter { $0 != .afgewezen }) { Text($0.naam).tag($0) }
+                }
+            } label: {
+                Label("Stand: \(stand.naam.lowercased())", systemImage: "chevron.up.chevron.down")
+            }
+            .frame(minHeight: 44)
+        }
     }
 
     @ViewBuilder private func knoppen(_ klaar: Bool) -> some View {
@@ -169,10 +197,18 @@ struct KoopKaart: View {
             }
             Text(woning.notitie)
             Text(lasten)
+            Text(maandlast).foregroundStyle(.secondary)
             Text("Makelaar: \(woning.makelaar).\(woning.bouwjaar.map { " Bouwjaar: \($0)." } ?? "")").foregroundStyle(.secondary)
             Text(Tijd.online(sinds: woning.op_funda, gevonden: woning.eerst_gezien)).foregroundStyle(.secondary)
             Acties(woning: woning)
         }
+    }
+
+    private var maandlast: String {
+        let filter = winkel.filter
+        let rente = filter.rente.formatted(.number.precision(.fractionLength(0...2)).locale(Locale(identifier: "nl_NL")))
+        let vve = woning.vve == nil ? "nog zonder VvE" : woning.isHuis ? "zonder onderhoud" : "met VvE"
+        return "Geschat \(filter.maandlast(woning).euro) bruto per maand: hypotheek bij \(rente)% rente, \(vve)."
     }
 
     private var lasten: String {

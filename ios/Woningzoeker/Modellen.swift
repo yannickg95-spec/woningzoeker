@@ -48,6 +48,7 @@ struct Huurwoning: Woning, Codable {
         switch kans {
         case "goed": "Goede kans"
         case "redelijk": "Redelijke kans"
+        case "gevonden": "Net gevonden"
         default: "Kleine kans"
         }
     }
@@ -76,6 +77,67 @@ struct Koopwoning: Woning, Codable {
     let status: String
 
     var isOpen: Bool { status == "beschikbaar" }
+    var isKlus: Bool { notitie.hasPrefix("Kluswoning") }
+    var isHuis: Bool { vve == 0 }
+    var prijsPerMeter: Double { prijs / m2 }
+}
+
+/// Hoe het staat met een woning waarop je hebt gereageerd.
+enum Voortgang: String, CaseIterable, Identifiable, Sendable {
+    case gereageerd, uitgenodigd, bezichtigd, afgewezen
+
+    var id: String { rawValue }
+    var naam: String {
+        switch self {
+        case .gereageerd: "Gereageerd"
+        case .uitgenodigd: "Uitgenodigd"
+        case .bezichtigd: "Bezichtigd"
+        case .afgewezen: "Afgewezen"
+        }
+    }
+}
+
+/// Het resultaat van de snelle controle, die elk half uur bij de verhuurders kijkt.
+struct Snel: Codable, Sendable {
+    struct Bron: Codable, Sendable { let gelezen: String? }
+
+    let tijd: String
+    let bronnen: [String: Bron]
+    let woningen: [Vondst]
+}
+
+/// Een huurwoning die automatisch is gevonden en nog niet is nagekeken.
+struct Vondst: Codable, Sendable {
+    let id: String
+    let adres: String
+    let plaats: String
+    let verhuurder: String
+    let huur: Double
+    let m2: Double
+    let slaapkamers: Int?
+    let status: String
+    let reacties: Int?
+    let online_sinds: String?
+    let sluit: String?
+    let link: String
+    let eerst_gezien: String
+    let op_site: Bool
+    let afgekeurd: Bool?
+    let let_op: String?
+    let factor: [Double]?
+    let factor_bron: String?
+    let tweede_inkomen: Double?
+
+    var isBruikbaar: Bool { status == "open" && !op_site && afgekeurd != true }
+
+    var woning: Huurwoning {
+        let uitleg = "Automatisch gevonden en nog niet nagekeken. Lees zelf de voorwaarden voordat je reageert."
+        return Huurwoning(id: id, adres: adres, plaats: plaats, stadsdeel: nil, huur: huur, service: nil, m2: m2, slaapkamers: slaapkamers,
+                          kans: "gevonden", rang: 0, inkomenseis: nil, factor: factor, factor_bron: factor_bron, tweede_inkomen: tweede_inkomen,
+                          verhuurder: verhuurder, reageren_via: verhuurder == "MVGM Wonen" ? "ikwilhuren.nu" : "de site van \(verhuurder)",
+                          link: link, beschikbaar: nil, sluit: sluit, reacties: reacties, gecontroleerd: nil, online_sinds: online_sinds,
+                          eerst_gezien: eerst_gezien, notitie: [uitleg, let_op].compactMap { $0 }.joined(separator: " "), status: "beschikbaar")
+    }
 }
 
 struct Update: Identifiable, Codable, Sendable {
@@ -101,6 +163,7 @@ enum Tijd {
     }
 
     static var nu: String { maker("yyyy-MM-dd'T'HH:mm").string(from: .now) }
+    static func datum(_ tekst: String) -> Date? { maker("yyyy-MM-dd'T'HH:mm").date(from: tekst) }
 
     /// Alleen de dag, zoals 18 december.
     static func dag(_ tekst: String) -> String {

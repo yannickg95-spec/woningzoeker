@@ -72,7 +72,7 @@ h1 {
 .inkomen p { margin: 0 0 .75rem; max-width: 65ch; color: var(--zacht); }
 .inkomen .velden { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem 1.25rem; margin-bottom: .75rem; }
 .inkomen label { display: grid; gap: .25rem; font-weight: 500; }
-.inkomen input { min-height: 2.75rem; padding: .4rem .7rem; border: 1.5px solid var(--lijn); border-radius: 3px; background: var(--papier); color: inherit; font: inherit; width: 100%; }
+.inkomen input, .inkomen select, .stand select { min-height: 2.75rem; padding: .4rem .7rem; border: 1.5px solid var(--lijn); border-radius: 3px; background: var(--papier); color: inherit; font: inherit; width: 100%; }
 .wis { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .eis { margin: .5rem 0 0; max-width: 58ch; }
 .eis b { font-weight: 700; }
@@ -132,6 +132,9 @@ h1 {
 .knop:hover { text-decoration: underline; text-underline-offset: 3px; }
 .vink { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; cursor: pointer; }
 .vink input { width: 1.25rem; height: 1.25rem; accent-color: var(--groen); }
+.stand { display: inline-flex; align-items: center; gap: .6rem; }
+.stand select { width: auto; }
+.groep h2 + .woning { margin-top: .75rem; }
 .woning.weg .bord { background: var(--zacht); box-shadow: none; }
 
 .logboek { margin-top: 3.5rem; }

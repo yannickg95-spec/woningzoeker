@@ -21,14 +21,19 @@ struct HoofdView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            WoningLijst(titel: "Huren", woningen: winkel.openHuur, leeg: "Er staan nu geen nieuwe passende huurwoningen open.", doel: $doel) {
+            WoningLijst(titel: "Huren", woningen: winkel.nieuweVondsten + winkel.openHuur, leeg: "Er staan nu geen nieuwe passende huurwoningen open.", doel: $doel) {
                 HuurKaart(woning: $0)
+            } boven: {
+                SnelleControle()
             }
             .tabItem { Label("Huren", systemImage: "key") }
             .tag(Tab.huren)
 
-            WoningLijst(titel: "Kopen", woningen: winkel.openKoop, leeg: "Er staan nu geen nieuwe passende koopwoningen open.", doel: $doel) {
+            WoningLijst(titel: "Kopen", woningen: winkel.gefilterdeKoop,
+                        leeg: winkel.openKoop.isEmpty ? "Er staan nu geen nieuwe passende koopwoningen open." : "Geen koopwoning past bij je filters.", doel: $doel) {
                 KoopKaart(woning: $0)
+            } boven: {
+                FilterKnop()
             }
             .tabItem { Label("Kopen", systemImage: "house") }
             .tag(Tab.kopen)
@@ -57,16 +62,40 @@ struct HoofdView: View {
 
     private func ga(_ id: String) {
         tab = winkel.gereageerd.contains(id) ? .gereageerd : winkel.isKoop(id) ? .kopen : .huren
+        if winkel.isKoop(id), !winkel.gefilterdeKoop.contains(where: { $0.id == id }) { winkel.filter.wis() }
         doel = id
     }
 }
 
-struct WoningLijst<W: Woning, Kaart: View>: View {
+/// Wanneer er voor het laatst bij de verhuurders is gekeken, en wat er is verborgen.
+struct SnelleControle: View {
+    @Environment(Winkel.self) private var winkel
+
+    var body: some View {
+        if let snel = winkel.snel {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Snelle controle bij verhuurders: \(Tijd.leesbaar(snel.tijd))").foregroundStyle(.secondary)
+                let teDuur = winkel.vondstenTeDuur
+                if !teDuur.isEmpty {
+                    DisclosureGroup("\(teDuur.count) gevonden, maar de huureis is te hoog") {
+                        VStack(alignment: .leading, spacing: 32) {
+                            ForEach(teDuur) { HuurKaart(woning: $0) }
+                        }
+                        .padding(.top, 12)
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct WoningLijst<W: Woning, Kaart: View, Boven: View>: View {
     let titel: String
     let woningen: [W]
     let leeg: String
     @Binding var doel: String?
     @ViewBuilder let kaart: (W) -> Kaart
+    @ViewBuilder let boven: () -> Boven
 
     @Environment(Winkel.self) private var winkel
 
@@ -81,6 +110,7 @@ struct WoningLijst<W: Woning, Kaart: View>: View {
                         if let laatste = winkel.updates.first {
                             Text("Bijgewerkt op \(Tijd.leesbaar(laatste.tijd))").foregroundStyle(.secondary)
                         }
+                        boven()
                         if woningen.isEmpty, winkel.isGeladen {
                             Text(leeg)
                         }
@@ -117,6 +147,10 @@ struct GereageerdView: View {
                     LazyVStack(alignment: .leading, spacing: 32) {
                         if huur.isEmpty, koop.isEmpty {
                             Text("Vink \u{201C}Gereageerd\u{201D} aan bij een woning. Hij verhuist dan naar dit tabblad.")
+                        }
+                        if winkel.aanvragenMVGM > 0 {
+                            Text("MVGM staat 5 aanvragen tegelijk toe. Je hebt er \(winkel.aanvragenMVGM) openstaan.")
+                                .foregroundStyle(winkel.aanvragenMVGM >= 5 ? .red : .secondary)
                         }
                         ForEach(huur) { HuurKaart(woning: $0).id($0.id) }
                         ForEach(koop) { KoopKaart(woning: $0).id($0.id) }

@@ -11,12 +11,16 @@ struct WoningzoekerApp: App {
             HoofdView()
                 .environment(winkel)
                 .environment(delegate.meldingen)
+                .onChange(of: winkel.gereageerd) {
+                    Task { await delegate.meldingen.planHerinneringen(winkel.nieuweVondsten + winkel.openHuur) }
+                }
         }
         .onChange(of: fase, initial: true) { _, nieuw in
             guard nieuw == .active else { return }
             Task {
                 await winkel.ververs()
                 await delegate.meldingen.werkBij()
+                await delegate.meldingen.planHerinneringen(winkel.nieuweVondsten + winkel.openHuur)
             }
         }
     }

@@ -45,7 +45,7 @@ struct InstellingenView: View {
                 } header: {
                     Text("Vinkjes delen")
                 } footer: {
-                    Text("Claude ziet dan op welke woningen je hebt gereageerd. Je vinkjes komen in een privérepo op GitHub en niet op de website. Je inkomen wordt niet gedeeld.")
+                    Text("Claude ziet dan op welke woningen je hebt gereageerd en hoe het ermee staat. Je vinkjes komen in een privérepo op GitHub en niet op de website. Je inkomen wordt niet gedeeld.")
                 }
 
                 Section {
@@ -65,7 +65,7 @@ struct InstellingenView: View {
                 } header: {
                     Text("Meldingen")
                 } footer: {
-                    Text("Je krijgt een melding na elke update. Zijn er geen nieuwe woningen, dan komt hij zonder geluid binnen.")
+                    Text("Je krijgt een melding zodra de snelle controle een huurwoning vindt, als een woning een andere status krijgt en na elke update. Je krijgt ook een herinnering een dag en twee uur voordat een woning sluit.")
                 }
 
                 if meldingen.stand == .aan {
