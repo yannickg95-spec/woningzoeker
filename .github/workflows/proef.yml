@@ -1,0 +1,13 @@
+name: Proef bronnen
+on:
+  push:
+    branches: [proef]
+permissions:
+  contents: read
+jobs:
+  proef:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/proef.py
