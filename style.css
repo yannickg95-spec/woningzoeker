@@ -72,7 +72,7 @@ h1 {
 .inkomen p { margin: 0 0 .75rem; max-width: 65ch; color: var(--zacht); }
 .inkomen .velden { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem 1.25rem; margin-bottom: .75rem; }
 .inkomen label { display: grid; gap: .25rem; font-weight: 500; }
-.inkomen input, .inkomen select, .stand select { min-height: 2.75rem; padding: .4rem .7rem; border: 1.5px solid var(--lijn); border-radius: 3px; background: var(--papier); color: inherit; font: inherit; width: 100%; }
+.inkomen input, .inkomen select, .stand select, .volgorde select { min-height: 2.75rem; padding: .4rem .7rem; border: 1.5px solid var(--lijn); border-radius: 3px; background: var(--papier); color: inherit; font: inherit; width: 100%; }
 .wis { min-height: 2.75rem; padding: .4rem 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .eis { margin: .5rem 0 0; max-width: 58ch; }
 .eis b { font-weight: 700; }
@@ -116,6 +116,11 @@ h1 {
 .project h3 { margin: 0 0 .25rem; font: 600 1.375rem/1.2 "Barlow Semi Condensed", sans-serif; }
 .project p { margin: 0 0 .25rem; max-width: 65ch; }
 .nieuw { color: var(--rood); font-weight: 700; }
+.leeftijd { margin: 0 0 .25rem; font-weight: 700; }
+.leeftijd.vers { color: var(--groen); }
+.volgorde { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin-top: 1.25rem; font-weight: 500; }
+.volgorde[hidden] { display: none; }
+.volgorde select { width: auto; }
 
 .acties { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1rem; }
 .knop {

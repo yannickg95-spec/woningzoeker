@@ -354,6 +354,8 @@ def vergelijk(oud, gevonden, bekend):
         w["eerst_gezien"] = vorige["eerst_gezien"] if vorige else tijd
         if vorige:
             w.update({v: vorige[v] for v in ("postcode", "slaapkamers", "sluit", "online_sinds", "factor", "factor_bron", "tweede_inkomen", "let_op", "afgekeurd") if w.get(v) is None and vorige.get(v) is not None})
+            # Stond hij eerder niet open en nu wel, dan telt dat als nieuw aanbod.
+            w["weer_open"] = vorige.get("weer_open") if w["status"] != "open" or vorige["status"] == "open" else tijd
         w["op_site"] = bool(site)
         if site and site["status"] == "beschikbaar":
             if vorige and vorige["status"] != w["status"]:

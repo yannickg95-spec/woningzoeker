@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Woningen in en rond Amsterdam</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23143f8c'/%3E%3Cpath d='M8 25V13l4-3V7h8v3l4 3v12z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="kop">
@@ -43,8 +43,8 @@
       <div class="velden">
         <label>Sorteer op
           <select name="volgorde">
-            <option value="kosten">Laagste vaste kosten</option>
             <option value="nieuwste">Nieuwste eerst</option>
+            <option value="kosten">Laagste vaste kosten</option>
             <option value="prijs">Laagste prijs</option>
             <option value="meter">Laagste prijs per m²</option>
             <option value="grootste">Grootste eerst</option>
@@ -67,6 +67,9 @@
       <button type="button" id="wis-filter" class="wis">Wis de filters</button>
     </form>
   </details>
+  <label class="volgorde">Huurwoningen sorteren
+    <select id="huurvolgorde"><option value="nieuwste">Nieuwste eerst</option><option value="kans">Beste kans eerst</option></select>
+  </label>
   <div id="woningen" aria-live="polite"><p class="leeg">Woningen laden</p></div>
 
   <section class="logboek" aria-labelledby="logboek-kop">
@@ -79,6 +82,6 @@
   <p>De prijs, voorwaarden en beschikbaarheid komen uit de advertenties en kunnen veranderen. Je vinkjes, filters en inkomen worden alleen op dit apparaat bewaard.</p>
 </footer>
 <noscript><p class="leeg">Zet JavaScript aan om de woningen te zien.</p></noscript>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

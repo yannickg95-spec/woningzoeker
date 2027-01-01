@@ -81,7 +81,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `notitie`: één of twee korte zinnen. Bij `weg`: de reden, die verschijnt in het logboek.
 - `status`: `beschikbaar` of `weg`. Alleen `weg` als de verhuurder dat zegt, reageren niet meer kan, de deadline voorbij is, de doelgroep niet past of de woning niet meer in een volledig gelezen lijst staat. Niet omdat een site even niet te lezen was.
 - `online_sinds`: de dag waarop de advertentie online kwam, `JJJJ-MM-DD`. Die staat bij de verhuurder of onderaan de detailpagina op Funda ("Op Funda"). Niet vermeld: `null`. Nooit schatten, en ook niet de dag invullen waarop wij hem vonden. Opnieuw te huur: de oude datum laten staan.
-- `eerst_gezien`, `laatst_gezien`: Nederlandse tijd, `JJJJ-MM-DDTUU:MM`.
+- `eerst_gezien`, `laatst_gezien`: Nederlandse tijd, `JJJJ-MM-DDTUU:MM`. Komt de woning uit de snelle controle, neem dan `eerst_gezien` uit `snel.json` over: de site en de app sorteren daarop en tonen hoe lang een woning al online is.
 
 ## Velden van een koopwoning
 `id` (begint met `koop-`), `adres`, `plaats`, `stadsdeel`, `prijs` (vraagprijs als geheel getal), `m2`, `slaapkamers`, `vve` en `stookkosten` (per maand, of `null` als het niet vermeld is; `vve` is `0` bij een huis zonder VvE), `erfpacht` (korte tekst of `null`), `energielabel`, `bouwjaar`, `makelaar`, `link`, `op_funda` (`JJJJ-MM-DD` of `null`), `rang` (1 = laagste en duidelijkste vaste kosten, zonder gaten; huizen met een onzekere fundering onderaan), `gecontroleerd`, `notitie`, `status`, `eerst_gezien`, `laatst_gezien`.

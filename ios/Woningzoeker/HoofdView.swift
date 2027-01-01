@@ -21,16 +21,19 @@ struct HoofdView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            WoningLijst(titel: "Huren", woningen: winkel.nieuweVondsten + winkel.openHuur, leeg: "Er staan nu geen nieuwe passende huurwoningen open.", doel: $doel) {
+            WoningLijst(titel: "Huren", woningen: winkel.huurLijst, leeg: "Er staan nu geen nieuwe passende huurwoningen open.",
+                        perPeriode: winkel.huurVolgorde == .nieuwste, doel: $doel) {
                 HuurKaart(woning: $0)
             } boven: {
                 SnelleControle()
+                VolgordeKeuze()
             }
             .tabItem { Label("Huren", systemImage: "key") }
             .tag(Tab.huren)
 
             WoningLijst(titel: "Kopen", woningen: winkel.gefilterdeKoop,
-                        leeg: winkel.openKoop.isEmpty ? "Er staan nu geen nieuwe passende koopwoningen open." : "Geen koopwoning past bij je filters.", doel: $doel) {
+                        leeg: winkel.openKoop.isEmpty ? "Er staan nu geen nieuwe passende koopwoningen open." : "Geen koopwoning past bij je filters.",
+                        perPeriode: winkel.filter.volgorde == .nieuwste, doel: $doel) {
                 KoopKaart(woning: $0)
             } boven: {
                 FilterKnop()
@@ -78,17 +81,45 @@ struct SnelleControle: View {
     }
 }
 
+struct VolgordeKeuze: View {
+    @Environment(Winkel.self) private var winkel
+
+    var body: some View {
+        @Bindable var winkel = winkel
+        Picker("Volgorde", selection: $winkel.huurVolgorde) {
+            ForEach(Winkel.HuurVolgorde.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
 struct WoningLijst<W: Woning, Kaart: View, Boven: View>: View {
     let titel: String
     let woningen: [W]
     let leeg: String
+    /// Of er koppen komen zoals "Deze week". De woningen staan dan al op volgorde van nieuwste.
+    let perPeriode: Bool
     @Binding var doel: String?
     @ViewBuilder let kaart: (W) -> Kaart
     @ViewBuilder let boven: () -> Boven
 
     @Environment(Winkel.self) private var winkel
 
+    /// De kop boven de eerste woning van elke groep.
+    private var koppen: [String: String] {
+        guard perPeriode else { return [:] }
+        var koppen: [String: String] = [:]
+        var vorige: String?
+        for woning in woningen {
+            let kop = woning.leeftijd.groep
+            if kop != vorige { koppen[woning.id] = kop }
+            vorige = kop
+        }
+        return koppen
+    }
+
     var body: some View {
+        let koppen = self.koppen
         NavigationStack {
             ScrollViewReader { lezer in
                 ScrollView {
@@ -103,7 +134,15 @@ struct WoningLijst<W: Woning, Kaart: View, Boven: View>: View {
                         if woningen.isEmpty, winkel.isGeladen {
                             Text(leeg)
                         }
-                        ForEach(woningen) { kaart($0).id($0.id) }
+                        ForEach(woningen) { woning in
+                            VStack(alignment: .leading, spacing: 14) {
+                                if let kop = koppen[woning.id] {
+                                    Text(kop).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                                }
+                                kaart(woning)
+                            }
+                            .id(woning.id)
+                        }
                     }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 32)

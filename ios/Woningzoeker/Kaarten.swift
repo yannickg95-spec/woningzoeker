@@ -29,6 +29,15 @@ struct Straatnaambord: View {
     }
 }
 
+/// Hoe lang de woning al online staat, direct onder het naambord.
+private struct LeeftijdTekst: View {
+    let leeftijd: Leeftijd
+
+    var body: some View {
+        Label(leeftijd.tekst, systemImage: "clock").bold().foregroundStyle(leeftijd.isVers ? Color.green : Color.primary)
+    }
+}
+
 private struct Kop: View {
     let bedrag: String
     let toelichting: String
@@ -144,17 +153,17 @@ private struct HuureisTekst: View {
 
 struct HuurKaart: View {
     let woning: Huurwoning
-    @Environment(Winkel.self) private var winkel
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Straatnaambord(adres: woning.adres, buurt: woning.buurt)
+            if woning.isOpen { LeeftijdTekst(leeftijd: woning.leeftijd) }
             Kop(bedrag: woning.huur.euro,
                 toelichting: woning.service.map { "+ \($0.euro) service" } ?? "service niet vermeld",
                 feiten: ["\(woning.m2.formatted()) m²",
                          woning.slaapkamers.map { "\($0) slaapkamers" } ?? "slaapkamers niet vermeld",
                          woning.kansTekst],
-                isNieuw: winkel.isNieuw(woning.id))
+                isNieuw: woning.isOpen && woning.leeftijd.isVers)
             if woning.isOpen {
                 if let sluit = woning.sluit {
                     Text("Reageer uiterlijk \(Tijd.leesbaar(sluit)).").bold().foregroundStyle(.red)
@@ -188,10 +197,11 @@ struct KoopKaart: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Straatnaambord(adres: woning.adres, buurt: woning.buurt)
+            if woning.isOpen { LeeftijdTekst(leeftijd: woning.leeftijd) }
             Kop(bedrag: woning.prijs.euro, toelichting: "kosten koper",
                 feiten: ["\(woning.m2.formatted()) m²", "\(woning.slaapkamers) slaapkamers"]
                     + (woning.energielabel.map { ["Label \($0)"] } ?? []),
-                isNieuw: winkel.isNieuw(woning.id))
+                isNieuw: woning.isOpen && woning.leeftijd.isVers)
             if !woning.isOpen {
                 Text("Niet meer beschikbaar.").bold().foregroundStyle(.red)
             }

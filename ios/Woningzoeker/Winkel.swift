@@ -14,6 +14,10 @@ final class Winkel {
     /// Woningen waarop je hebt gereageerd, met hoe het ermee staat.
     private(set) var voortgang: [String: Voortgang]
     var gereageerd: Set<String> { Set(voortgang.keys) }
+    enum HuurVolgorde: String, CaseIterable { case nieuwste = "Nieuwste eerst", kans = "Beste kans eerst" }
+    var huurVolgorde: HuurVolgorde {
+        didSet { UserDefaults.standard.set(huurVolgorde.rawValue, forKey: Self.huurVolgordeSleutel) }
+    }
     var filter: KoopFilter {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(filter), forKey: Self.filterSleutel) }
     }
@@ -39,6 +43,7 @@ final class Winkel {
     private static let wachtendSleutel = "wachtend"
     private static let filterSleutel = "koopfilter"
     private static let inkomenSleutel = "inkomen"
+    private static let huurVolgordeSleutel = "huurvolgorde"
 
     init() {
         // Eerdere versies bewaarden alleen een lijst met vinkjes.
@@ -51,6 +56,7 @@ final class Winkel {
             guard let aan = waarde as? Bool else { return nil }
             return aan ? Voortgang.gereageerd.rawValue : ""
         }
+        huurVolgorde = UserDefaults.standard.string(forKey: Self.huurVolgordeSleutel).flatMap { HuurVolgorde(rawValue: $0) } ?? .nieuwste
         filter = UserDefaults.standard.data(forKey: Self.filterSleutel)
             .flatMap { try? JSONDecoder().decode(KoopFilter.self, from: $0) } ?? KoopFilter()
         let bewaardeSleutel = Sleutelhanger.lees()
@@ -72,12 +78,14 @@ final class Winkel {
         guard let snel else { return gepubliceerd }
         let gezien = Dictionary(snel.woningen.map { ($0.id, $0) }) { eerste, _ in eerste }
         return gepubliceerd.map { woning in
-            guard woning.isOpen, let nu = gezien[woning.id], nu.status != "open",
-                  let gelezen = snel.bronnen[nu.verhuurder]?.gelezen, gelezen > woning.gecontroleerd ?? "" else { return woning }
-            var weg = woning
-            weg.status = "weg"
-            weg.notitie = "Status bij \(nu.verhuurder): \((nu.stand ?? "niet meer beschikbaar").lowercased())."
-            return weg
+            guard let nu = gezien[woning.id] else { return woning }
+            var nieuw = woning
+            nieuw.weer_open = nu.weer_open
+            guard woning.isOpen, nu.status != "open",
+                  let gelezen = snel.bronnen[nu.verhuurder]?.gelezen, gelezen > woning.gecontroleerd ?? "" else { return nieuw }
+            nieuw.status = "weg"
+            nieuw.notitie = "Status bij \(nu.verhuurder): \((nu.stand ?? "niet meer beschikbaar").lowercased())."
+            return nieuw
         }
     }
 
@@ -85,6 +93,13 @@ final class Winkel {
     var openHuur: [Huurwoning] { open(huur).filter(voldoet) }
     var openKoop: [Koopwoning] { open(koop) }
     var gefilterdeKoop: [Koopwoning] { filter.pasToe(openKoop) }
+
+    /// Alles wat er te huur staat, in de gekozen volgorde.
+    var huurLijst: [Huurwoning] {
+        let alles = nieuweVondsten + openHuur
+        guard huurVolgorde == .nieuwste else { return alles }
+        return alles.map { ($0.leeftijd.moment, $0) }.sorted { ($0.0, $1.1.rang) > ($1.0, $0.1.rang) }.map { $0.1 }
+    }
 
     /// Huurwoningen uit de snelle controle die nog niet zijn nagekeken.
     private var vondsten: [Huurwoning] {
@@ -123,7 +138,6 @@ final class Winkel {
         }
     }
 
-    func isNieuw(_ id: String) -> Bool { updates.first?.nieuw.contains(id) ?? false }
     func isKoop(_ id: String) -> Bool { id.hasPrefix("koop-") }
     func adres(_ id: String) -> String? {
         huur.first { $0.id == id }?.adres ?? koop.first { $0.id == id }?.adres ?? snel?.woningen.first { $0.id == id }?.adres

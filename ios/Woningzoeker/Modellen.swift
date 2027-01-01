@@ -9,6 +9,7 @@ protocol Woning: Identifiable, Sendable {
     var link: String { get }
     var rang: Int { get }
     var isOpen: Bool { get }
+    var leeftijd: Leeftijd { get }
 }
 
 extension Woning {
@@ -42,13 +43,16 @@ struct Huurwoning: Woning, Codable {
     let eerst_gezien: String
     var notitie: String
     var status: String
+    /// Komt uit de snelle controle: wanneer een bezette woning weer te huur kwam.
+    var weer_open: String? = nil
 
+    var leeftijd: Leeftijd { Leeftijd(online: online_sinds, gevonden: eerst_gezien, weerOpen: weer_open) }
     var isOpen: Bool { status == "beschikbaar" && !(sluit.map { $0 < Tijd.nu } ?? false) }
     var kansTekst: String {
         switch kans {
         case "goed": "Goede kans"
         case "redelijk": "Redelijke kans"
-        case "gevonden": "Net gevonden"
+        case "gevonden": "Nog niet nagekeken"
         default: "Kleine kans"
         }
     }
@@ -77,6 +81,7 @@ struct Koopwoning: Woning, Codable {
     let status: String
 
     var isOpen: Bool { status == "beschikbaar" }
+    var leeftijd: Leeftijd { Leeftijd(online: op_funda, gevonden: eerst_gezien) }
     var isKlus: Bool { notitie.hasPrefix("Kluswoning") }
     var isHuis: Bool { vve == 0 }
     var prijsPerMeter: Double { prijs / m2 }
@@ -128,6 +133,7 @@ struct Vondst: Codable, Sendable {
     let factor: [Double]?
     let factor_bron: String?
     let tweede_inkomen: Double?
+    let weer_open: String?
 
     var isBruikbaar: Bool { status == "open" && !op_site && afgekeurd != true }
 
@@ -137,7 +143,7 @@ struct Vondst: Codable, Sendable {
                           kans: "gevonden", rang: 0, inkomenseis: nil, factor: factor, factor_bron: factor_bron, tweede_inkomen: tweede_inkomen,
                           verhuurder: verhuurder, reageren_via: verhuurder == "MVGM Wonen" ? "ikwilhuren.nu" : "de site van \(verhuurder)",
                           link: link, beschikbaar: nil, sluit: sluit, reacties: reacties, gecontroleerd: nil, online_sinds: online_sinds,
-                          eerst_gezien: eerst_gezien, notitie: [uitleg, let_op].compactMap { $0 }.joined(separator: " "), status: "beschikbaar")
+                          eerst_gezien: eerst_gezien, notitie: [uitleg, let_op].compactMap { $0 }.joined(separator: " "), status: "beschikbaar", weer_open: weer_open)
     }
 }
 
@@ -151,6 +157,33 @@ struct Update: Identifiable, Codable, Sendable {
 }
 
 /// Tijden in de data zijn Nederlandse tijd zonder zone, zoals 2026-12-30T16:40.
+/// Hoe lang een woning al beschikbaar is. Dezelfde regels staan in `app.js`.
+struct Leeftijd {
+    /// Om op te sorteren: het vroegste moment waarvan we weten dat hij online stond.
+    let moment: String
+    let dagen: Int
+    let tekst: String
+
+    var isVers: Bool { dagen <= 1 }
+    var groep: String { dagen <= 1 ? "Vandaag en gisteren" : dagen <= 7 ? "Deze week" : "Langer dan een week" }
+
+    init(online: String?, gevonden: String, weerOpen: String? = nil) {
+        let begin = online.map { $0 < String(gevonden.prefix(10)) ? $0 : gevonden } ?? gevonden
+        moment = weerOpen ?? begin
+        dagen = Tijd.dagen(sinds: moment)
+        let aantal = dagen == 1 ? "1 dag" : "\(dagen) dagen"
+        let geleden = Tijd.geleden(weerOpen ?? gevonden)
+        if weerOpen != nil {
+            tekst = "Weer te huur, \(geleden ?? "\(aantal) geleden")"
+        } else if online != nil {
+            let basis = dagen == 0 ? "Vandaag online gekomen" : dagen == 1 ? "Gisteren online gekomen" : "\(aantal) online"
+            tekst = geleden.map { "\(basis), \($0) gevonden" } ?? basis
+        } else {
+            tekst = geleden.map { "\($0.prefix(1).uppercased())\($0.dropFirst()) gevonden" } ?? "Minstens \(aantal) online"
+        }
+    }
+}
+
 enum Tijd {
     private static let zone = TimeZone(identifier: "Europe/Amsterdam")!
     private static let nl = Locale(identifier: "nl_NL")
@@ -166,6 +199,22 @@ enum Tijd {
     static var nu: String { maker("yyyy-MM-dd'T'HH:mm").string(from: .now) }
     static func datum(_ tekst: String) -> Date? { maker("yyyy-MM-dd'T'HH:mm").date(from: tekst) }
 
+    static func dagen(sinds tekst: String) -> Int {
+        guard let begin = maker("yyyy-MM-dd").date(from: String(tekst.prefix(10))) else { return 0 }
+        var kalender = Calendar(identifier: .gregorian)
+        kalender.timeZone = zone
+        return max(0, kalender.dateComponents([.day], from: begin, to: .now).day ?? 0)
+    }
+
+    /// Zoals "3 uur geleden", of `nil` als het langer dan een dag geleden is.
+    static func geleden(_ tekst: String) -> String? {
+        guard let moment = datum(tekst) else { return nil }
+        let minuten = max(0, Int(Date.now.timeIntervalSince(moment) / 60))
+        if minuten < 2 { return "zojuist" }
+        if minuten < 60 { return "\(minuten) minuten geleden" }
+        return minuten < 24 * 60 ? "\(minuten / 60) uur geleden" : nil
+    }
+
     /// Alleen de dag, zoals 18 december.
     static func dag(_ tekst: String) -> String {
         guard let datum = maker("yyyy-MM-dd").date(from: String(tekst.prefix(10))) else { return tekst }
@@ -174,7 +223,7 @@ enum Tijd {
 
     /// Sinds wanneer een woning online staat en wanneer hij is gevonden.
     static func online(sinds: String?, gevonden: String) -> String {
-        "\(sinds.map { "Online sinds \(dag($0))." } ?? "Online sinds: niet vermeld.") Gevonden op \(dag(gevonden))."
+        "\(sinds.map { "Online sinds \(dag($0))." } ?? "Online sinds: niet vermeld.") Gevonden op \(leesbaar(gevonden))."
     }
 
     static func leesbaar(_ tekst: String) -> String {

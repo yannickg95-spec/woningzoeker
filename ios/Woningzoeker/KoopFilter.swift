@@ -7,7 +7,7 @@ struct KoopFilter: Codable, Equatable {
     enum Grond: String, Codable, CaseIterable { case alles = "Maakt niet uit", eigen = "Alleen eigen grond", vrij = "Eigen grond of afgekocht" }
     enum Label: String, Codable, CaseIterable { case alles = "Maakt niet uit", a = "A", b = "B of beter", c = "C of beter", d = "D of beter" }
     enum Volgorde: String, Codable, CaseIterable {
-        case vasteKosten = "Laagste vaste kosten", nieuwste = "Nieuwste eerst", prijs = "Laagste prijs", perMeter = "Laagste prijs per m²", grootste = "Grootste eerst", maandlast = "Laagste maandlast"
+        case nieuwste = "Nieuwste eerst", vasteKosten = "Laagste vaste kosten", prijs = "Laagste prijs", perMeter = "Laagste prijs per m²", grootste = "Grootste eerst", maandlast = "Laagste maandlast"
     }
 
     var plaatsen: Set<String> = []
@@ -19,7 +19,7 @@ struct KoopFilter: Codable, Equatable {
     var klus = Klus.alles
     var grond = Grond.alles
     var label = Label.alles
-    var volgorde = Volgorde.vasteKosten
+    var volgorde = Volgorde.nieuwste
     var rente = 4.25
     var eigenGeld: Double?
 
@@ -37,7 +37,7 @@ struct KoopFilter: Codable, Equatable {
         woningen.filter(past).sorted { a, b in
             switch volgorde {
             case .vasteKosten: a.rang < b.rang
-            case .nieuwste: (a.op_funda ?? a.eerst_gezien, b.rang) > (b.op_funda ?? b.eerst_gezien, a.rang)
+            case .nieuwste: (a.leeftijd.moment, b.rang) > (b.leeftijd.moment, a.rang)
             case .prijs: (a.prijs, a.rang) < (b.prijs, b.rang)
             case .perMeter: a.prijsPerMeter < b.prijsPerMeter
             case .grootste: (a.m2, b.rang) > (b.m2, a.rang)
