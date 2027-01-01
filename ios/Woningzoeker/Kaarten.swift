@@ -127,13 +127,17 @@ struct HuurKaart: View {
                          woning.slaapkamers.map { "\($0) slaapkamers" } ?? "slaapkamers niet vermeld",
                          woning.kansTekst],
                 isNieuw: winkel.isNieuw(woning.id))
-            if let sluit = woning.sluit {
-                Text("Reageer uiterlijk \(Tijd.leesbaar(sluit)).").bold().foregroundStyle(.red)
+            if woning.isOpen {
+                if let sluit = woning.sluit {
+                    Text("Reageer uiterlijk \(Tijd.leesbaar(sluit)).").bold().foregroundStyle(.red)
+                }
+                if let aantal = woning.reacties {
+                    Text("Al \(aantal) aanvragen.").bold().foregroundStyle(.red)
+                }
+                HuureisTekst(woning: woning)
+            } else {
+                Text(woning.status == "weg" ? "Niet meer beschikbaar." : "De reactietijd is voorbij.").bold().foregroundStyle(.red)
             }
-            if let aantal = woning.reacties {
-                Text("Al \(aantal) aanvragen.").bold().foregroundStyle(.red)
-            }
-            HuureisTekst(woning: woning)
             Text(woning.notitie)
             Text(details).foregroundStyle(.secondary)
             Acties(woning: woning)
@@ -159,6 +163,9 @@ struct KoopKaart: View {
                 feiten: ["\(woning.m2.formatted()) m²", "\(woning.slaapkamers) slaapkamers"]
                     + (woning.energielabel.map { ["Label \($0)"] } ?? []),
                 isNieuw: winkel.isNieuw(woning.id))
+            if !woning.isOpen {
+                Text("Niet meer beschikbaar.").bold().foregroundStyle(.red)
+            }
             Text(woning.notitie)
             Text(lasten)
             Text("Makelaar: \(woning.makelaar).\(woning.bouwjaar.map { " Bouwjaar: \($0)." } ?? "")").foregroundStyle(.secondary)

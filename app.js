@@ -103,7 +103,7 @@
     vak.addEventListener("change", () => {
       vak.checked ? gereageerd.add(w.id) : gereageerd.delete(w.id);
       bewaar();
-      if (filter === "gereageerd") toon();
+      toon();
     });
     return el("div", "acties", link(w.link, "Bekijk de advertentie", "knop"), el("label", "vink", vak, "Gereageerd"));
   }
@@ -143,10 +143,12 @@
 
   function toon() {
     const metVink = filter === "gereageerd";
-    const zichtbaar = woningen.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && ["alles", "huren"].includes(filter));
-    const teKoop = koop.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && ["alles", "kopen"].includes(filter)).sort((a, b) => a.rang - b.rang);
+    const zichtbaar = woningen.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "huren"].includes(filter));
+    const teKoop = koop.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "kopen"].includes(filter)).sort((a, b) => a.rang - b.rang);
     const doel = $("woningen");
     doel.replaceChildren();
+    const aantal = [...woningen, ...koop].filter((w) => gereageerd.has(w.id)).length;
+    document.querySelector('[data-filter="gereageerd"]').textContent = aantal ? `Gereageerd (${aantal})` : "Gereageerd";
     if (filter === "nieuwbouw") {
       doel.append(el("section", "groep", el("h2", "", "Nieuwbouw en wachtlijsten"),
         el("p", "", "Projecten om nu al bij aan te melden, zodat je bericht krijgt als er iets vrijkomt."),
@@ -163,8 +165,8 @@
     }
     if (!zichtbaar.length && !teKoop.length) {
       doel.append(el("p", "leeg", filter === "gereageerd"
-        ? "Je hebt nog geen woning afgevinkt. Vink “Gereageerd” aan bij een woning om hem hier terug te zien."
-        : "Er staan nu geen passende woningen open. De volgende update komt om 08:40 of 16:40."));
+        ? "Vink “Gereageerd” aan bij een woning. Hij verhuist dan naar dit tabblad."
+        : "Er staan nu geen nieuwe passende woningen open. De volgende update komt om 08:40 of 16:40."));
     }
   }
 

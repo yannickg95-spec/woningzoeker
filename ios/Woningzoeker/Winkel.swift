@@ -32,8 +32,20 @@ final class Winkel {
         }
     }
 
-    var openHuur: [Huurwoning] { huur.filter(\.isOpen).sorted { $0.rang < $1.rang } }
-    var openKoop: [Koopwoning] { koop.filter(\.isOpen).sorted { $0.rang < $1.rang } }
+    /// Open woningen waarop je nog niet hebt gereageerd.
+    var openHuur: [Huurwoning] { open(huur) }
+    var openKoop: [Koopwoning] { open(koop) }
+    /// Woningen waarop je hebt gereageerd, ook als ze intussen weg zijn.
+    var gereageerdHuur: [Huurwoning] { gevolgd(huur) }
+    var gereageerdKoop: [Koopwoning] { gevolgd(koop) }
+
+    private func open<W: Woning>(_ lijst: [W]) -> [W] {
+        lijst.filter { $0.isOpen && !gereageerd.contains($0.id) }.sorted { $0.rang < $1.rang }
+    }
+
+    private func gevolgd<W: Woning>(_ lijst: [W]) -> [W] {
+        lijst.filter { gereageerd.contains($0.id) }.sorted { ($0.isOpen ? 0 : 1, $0.rang) < ($1.isOpen ? 0 : 1, $1.rang) }
+    }
 
     func isNieuw(_ id: String) -> Bool { updates.first?.nieuw.contains(id) ?? false }
     func isKoop(_ id: String) -> Bool { id.hasPrefix("koop-") }
