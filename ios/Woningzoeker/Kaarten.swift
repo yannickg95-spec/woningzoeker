@@ -140,6 +140,7 @@ struct HuurKaart: View {
             }
             Text(woning.notitie)
             Text(details).foregroundStyle(.secondary)
+            Text(Tijd.online(sinds: woning.online_sinds, gevonden: woning.eerst_gezien)).foregroundStyle(.secondary)
             Acties(woning: woning)
         }
     }
@@ -169,6 +170,7 @@ struct KoopKaart: View {
             Text(woning.notitie)
             Text(lasten)
             Text("Makelaar: \(woning.makelaar).\(woning.bouwjaar.map { " Bouwjaar: \($0)." } ?? "")").foregroundStyle(.secondary)
+            Text(Tijd.online(sinds: woning.op_funda, gevonden: woning.eerst_gezien)).foregroundStyle(.secondary)
             Acties(woning: woning)
         }
     }

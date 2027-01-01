@@ -38,6 +38,8 @@ struct Huurwoning: Woning, Codable {
     let sluit: String?
     let reacties: Int?
     let gecontroleerd: String?
+    let online_sinds: String?
+    let eerst_gezien: String
     let notitie: String
     let status: String
 
@@ -68,6 +70,8 @@ struct Koopwoning: Woning, Codable {
     let link: String
     let rang: Int
     let gecontroleerd: String?
+    let op_funda: String?
+    let eerst_gezien: String
     let notitie: String
     let status: String
 
@@ -97,6 +101,17 @@ enum Tijd {
     }
 
     static var nu: String { maker("yyyy-MM-dd'T'HH:mm").string(from: .now) }
+
+    /// Alleen de dag, zoals 18 december.
+    static func dag(_ tekst: String) -> String {
+        guard let datum = maker("yyyy-MM-dd").date(from: String(tekst.prefix(10))) else { return tekst }
+        return maker("d MMMM", nl).string(from: datum)
+    }
+
+    /// Sinds wanneer een woning online staat en wanneer hij is gevonden.
+    static func online(sinds: String?, gevonden: String) -> String {
+        "\(sinds.map { "Online sinds \(dag($0))." } ?? "Online sinds: niet vermeld.") Gevonden op \(dag(gevonden))."
+    }
 
     static func leesbaar(_ tekst: String) -> String {
         guard let datum = maker("yyyy-MM-dd'T'HH:mm").date(from: tekst) else { return tekst }

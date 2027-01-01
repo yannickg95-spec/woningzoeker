@@ -5,6 +5,7 @@ struct InstellingenView: View {
     @Environment(Winkel.self) private var winkel
     @Environment(\.openURL) private var openURL
     @State private var gekopieerd = false
+    @State private var nieuweSleutel = ""
 
     @FocusState private var typt: Bool
 
@@ -20,6 +21,31 @@ struct InstellingenView: View {
                     Text("Voldoen wij aan de huureis?")
                 } footer: {
                     Text("Vul het inkomen bruto per maand in. De bedragen blijven op deze iPhone. Van spaargeld telt 10 procent per jaar mee. Niet elke verhuurder doet dat, dus vraag het na.")
+                }
+
+                Section {
+                    if winkel.isGekoppeld {
+                        Label("Je vinkjes worden gedeeld", systemImage: "checkmark.circle.fill")
+                        Button("Stop met delen", role: .destructive) { winkel.ontkoppel() }
+                    } else {
+                        SecureField("Sleutel van GitHub", text: $nieuweSleutel)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .focused($typt)
+                        Button("Koppel") {
+                            typt = false
+                            Task {
+                                await winkel.koppel(nieuweSleutel)
+                                if winkel.isGekoppeld { nieuweSleutel = "" }
+                            }
+                        }
+                        .disabled(nieuweSleutel.isEmpty || winkel.isBezigMetDelen)
+                    }
+                    if let fout = winkel.koppelFout { Text(fout).foregroundStyle(.red) }
+                } header: {
+                    Text("Vinkjes delen")
+                } footer: {
+                    Text("Claude ziet dan op welke woningen je hebt gereageerd. Je vinkjes komen in een privérepo op GitHub en niet op de website. Je inkomen wordt niet gedeeld.")
                 }
 
                 Section {

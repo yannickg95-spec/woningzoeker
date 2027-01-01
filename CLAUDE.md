@@ -65,6 +65,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `gecontroleerd`: laatste controle bij de verhuurder zelf, `JJJJ-MM-DDTUU:MM`, of `null` als alleen Funda is bekeken.
 - `notitie`: één of twee korte zinnen. Bij `weg`: de reden, die verschijnt in het logboek.
 - `status`: `beschikbaar` of `weg`. Alleen `weg` als de verhuurder dat zegt, reageren niet meer kan, de deadline voorbij is, de doelgroep niet past of de woning niet meer in een volledig gelezen lijst staat. Niet omdat een site even niet te lezen was.
+- `online_sinds`: de dag waarop de advertentie online kwam, `JJJJ-MM-DD`. Die staat bij de verhuurder of onderaan de detailpagina op Funda ("Op Funda"). Niet vermeld: `null`. Nooit schatten, en ook niet de dag invullen waarop wij hem vonden. Opnieuw te huur: de oude datum laten staan.
 - `eerst_gezien`, `laatst_gezien`: Nederlandse tijd, `JJJJ-MM-DDTUU:MM`.
 
 ## Velden van een koopwoning

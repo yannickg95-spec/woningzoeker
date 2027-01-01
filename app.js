@@ -20,6 +20,9 @@
     return u ? `${dag} om ${u.slice(0, 5)}` : dag;
   };
 
+  const dag = (t) => new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(t.slice(0, 10) + "T00:00:00Z"));
+  const online = (sinds, gevonden) => `${sinds ? `Online sinds ${dag(sinds)}.` : "Online sinds: niet vermeld."} Gevonden op ${dag(gevonden)}.`;
+
   const nuTekst = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Amsterdam", dateStyle: "short", timeStyle: "short" }).format(new Date()).replace(" ", "T");
   const verlopen = (w) => Boolean(w.sluit) && w.sluit < nuTekst;
   const isOpen = (w) => w.status !== "weg" && !verlopen(w);
@@ -116,7 +119,7 @@
     lasten.push(`Erfpacht: ${w.erfpacht ? w.erfpacht.charAt(0).toLowerCase() + w.erfpacht.slice(1) : "niet vermeld"}.`);
     const extra = [`Makelaar: ${w.makelaar}.`];
     if (w.bouwjaar) extra.push(`Bouwjaar: ${w.bouwjaar}.`);
-    if (w.op_funda) extra.push(`Op Funda sinds ${datum(w.op_funda)}.`);
+    extra.push(online(w.op_funda, w.eerst_gezien));
     return el("article", w.status === "weg" ? "woning weg" : "woning", maakBord(w),
       el("div", "", feiten, el("p", "notitie", w.status === "weg" ? `Afgevallen. ${w.notitie}` : w.notitie), el("p", "notitie", lasten.join(" ").replaceAll("€ ", "€\u00a0")), el("p", "extra", extra.join(" ")), el("p", "extra", `Gecontroleerd op Funda op ${datum(w.gecontroleerd)}.`), maakActies(w)));
   }
@@ -131,6 +134,7 @@
     const extra = [`Verhuurder: ${w.verhuurder}.`];
     if (w.beschikbaar) extra.push(`Beschikbaar: ${w.beschikbaar.charAt(0).toLowerCase() + w.beschikbaar.slice(1)}.`);
     extra.push(`Reageren via ${w.reageren_via}.`);
+    extra.push(online(w.online_sinds, w.eerst_gezien));
     const druk = [];
     if (w.sluit) druk.push(verlopen(w) ? "De reactietijd is voorbij." : `Reageer uiterlijk ${datum(w.sluit)}.`);
     if (w.reacties != null) druk.push(`Al ${w.reacties} aanvragen.`);

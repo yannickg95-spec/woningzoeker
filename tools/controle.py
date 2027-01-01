@@ -9,7 +9,7 @@ DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 VELDEN = {"id", "adres", "plaats", "stadsdeel", "huur", "service", "m2", "slaapkamers", "segment", "kans", "rang", "inkomenseis",
           "factor", "factor_bron", "tweede_inkomen",
           "verhuurder", "reageren_via", "link", "beschikbaar", "sluit", "reacties", "gecontroleerd", "notitie", "status",
-          "eerst_gezien", "laatst_gezien"}
+          "eerst_gezien", "laatst_gezien", "online_sinds"}
 TIJD = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d")
 # De site is openbaar: deze woorden horen er nooit in te staan.
 PRIVE = re.compile(r"spaargeld|jullie inkomen|jouw inkomen|zzp|loondienst|jaarloon|\bwinst\b|\bbsn\b|@", re.I)
@@ -52,6 +52,8 @@ for w in woningen:
         fouten.append(f"{n}: tijd moet JJJJ-MM-DDTUU:MM zijn")
     if any(w[v] is not None and not TIJD.fullmatch(w[v]) for v in ("sluit", "gecontroleerd")):
         fouten.append(f"{n}: sluit en gecontroleerd moeten JJJJ-MM-DDTUU:MM of null zijn")
+    if w["online_sinds"] is not None and not re.fullmatch(r"\d{4}-\d\d-\d\d", w["online_sinds"]):
+        fouten.append(f"{n}: online_sinds moet JJJJ-MM-DD of null zijn")
     f = w["factor"]
     if f is not None and not (isinstance(f, list) and len(f) == 2 and all(isinstance(x, (int, float)) for x in f) and 2 <= f[0] <= f[1] <= 6):
         fouten.append(f"{n}: factor moet [laagste, hoogste] of null zijn")

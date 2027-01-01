@@ -16,12 +16,27 @@ final class Winkel {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(inkomen), forKey: Self.inkomenSleutel) }
     }
 
+    /// Of de vinkjes worden gedeeld via de privérepo.
+    private(set) var isGekoppeld: Bool
+    private(set) var koppelFout: String?
+    private(set) var isBezigMetDelen = false
+    private var sleutel: String?
+    /// Vinkjes die nog gedeeld moeten worden, ook na een herstart.
+    private var wachtend: [String: Bool] {
+        didSet { UserDefaults.standard.set(wachtend, forKey: Self.wachtendSleutel) }
+    }
+
     private nonisolated static let bron = URL(string: "https://yannickg95-spec.github.io/woningzoeker/data/")!
-    private static let sleutel = "gereageerd"
+    private static let gereageerdSleutel = "gereageerd"
+    private static let wachtendSleutel = "wachtend"
     private static let inkomenSleutel = "inkomen"
 
     init() {
-        gereageerd = Set(UserDefaults.standard.stringArray(forKey: Self.sleutel) ?? [])
+        gereageerd = Set(UserDefaults.standard.stringArray(forKey: Self.gereageerdSleutel) ?? [])
+        wachtend = UserDefaults.standard.dictionary(forKey: Self.wachtendSleutel) as? [String: Bool] ?? [:]
+        let bewaardeSleutel = Sleutelhanger.lees()
+        sleutel = bewaardeSleutel
+        isGekoppeld = bewaardeSleutel != nil
         inkomen = UserDefaults.standard.data(forKey: Self.inkomenSleutel)
             .flatMap { try? JSONDecoder().decode(Inkomen.self, from: $0) } ?? Inkomen()
         // Toon meteen de laatst bewaarde woningen, ook zonder internet.
@@ -54,11 +69,79 @@ final class Winkel {
     }
 
     func wisselGereageerd(_ id: String) {
-        if gereageerd.remove(id) == nil { gereageerd.insert(id) }
-        UserDefaults.standard.set(gereageerd.sorted(), forKey: Self.sleutel)
+        let aan = !gereageerd.contains(id)
+        if aan { gereageerd.insert(id) } else { gereageerd.remove(id) }
+        bewaarGereageerd()
+        guard sleutel != nil else { return }
+        wachtend[id] = aan
+        Task { await deel() }
+    }
+
+    private func bewaarGereageerd() {
+        UserDefaults.standard.set(gereageerd.sorted(), forKey: Self.gereageerdSleutel)
+    }
+
+    /// Koppelt met de privérepo. De vinkjes van dit toestel komen erbij.
+    func koppel(_ tekst: String) async {
+        let nieuw = tekst.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !nieuw.isEmpty, !isBezigMetDelen else { return }
+        sleutel = nieuw
+        wachtend = Dictionary(uniqueKeysWithValues: gereageerd.map { ($0, true) })
+        await deel()
+        if koppelFout != nil {
+            let fout = koppelFout
+            ontkoppel()
+            koppelFout = fout
+        } else if Sleutelhanger.bewaar(nieuw) {
+            isGekoppeld = true
+        } else {
+            ontkoppel()
+            koppelFout = "De sleutel kon niet worden bewaard op dit toestel."
+        }
+    }
+
+    func ontkoppel() {
+        Sleutelhanger.wis()
+        sleutel = nil
+        isGekoppeld = false
+        koppelFout = nil
+        wachtend = [:]
+    }
+
+    /// Stuurt nieuwe vinkjes door en haalt die van een ander toestel op.
+    func deel() async {
+        guard !isBezigMetDelen else { return }
+        isBezigMetDelen = true
+        defer { isBezigMetDelen = false }
+        repeat {
+            guard let gebruikt = sleutel else { return }
+            let wijzigingen = wachtend
+            do {
+                var lijst = try await Koppeling(sleutel: gebruikt).verwerk(wijzigingen)
+                guard sleutel == gebruikt else { return }
+                var rest = wachtend
+                for (id, aan) in wijzigingen where rest[id] == aan { rest[id] = nil }
+                wachtend = rest
+                for (id, aan) in rest {
+                    if aan { lijst.insert(id) } else { lijst.remove(id) }
+                }
+                gereageerd = lijst
+                bewaarGereageerd()
+                koppelFout = nil
+            } catch is CancellationError {
+                return
+            } catch let e as URLError {
+                if e.code != .cancelled { koppelFout = "Geen verbinding met GitHub. Je vinkjes worden later gedeeld." }
+                return
+            } catch {
+                koppelFout = error.localizedDescription
+                return
+            }
+        } while !wachtend.isEmpty
     }
 
     func ververs() async {
+        if isGekoppeld { Task { await deel() } }
         do {
             async let h: [Huurwoning] = Self.haal("woningen")
             async let k: [Koopwoning] = Self.haal("koop")

@@ -28,6 +28,7 @@ Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Da
 - Langswater in Osdorp heeft vaak meerdere flats te koop. Een deel van de gebouwen is een coöperatie, kijk dat per woning na.
 
 ## Wegwijzer
+- Online sinds: staat onderaan de detailpagina van Funda bij "Populariteit" ("Op Funda"). MVGM en BPD tonen geen datum, alleen soms het label "Nieuw".
 - Funda: https://www.funda.nl/zoeken/huur?selected_area=["amsterdam"]&price="-1800"&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down", met `&search_result=2` voor de volgende pagina. Zoek elke woning daarna op bij de verhuurder zelf.
 - Pararius staat automatisch uitlezen niet toe.
 
