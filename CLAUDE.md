@@ -22,6 +22,11 @@ Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning
 ## Bovengrens voor de inkomenseis
 Er geldt een bovengrens voor de inkomenseis van een woning. Die staat bewust niet in deze repo, want de repo is openbaar: hij staat in de opdracht van de update. Zet een woning daarboven niet op de site. Staat er al een, zet hem dan op `weg` met als notitie `Past niet meer bij de zoekopdracht.`. Schrijf nergens dat een eis te hoog is of waar de grens ligt.
 
+### Bij twijfel de gunstigste eis
+Is de eis niet zeker, ga dan uit van de gunstigste: `factor` `[3.5, 4]`, `factor_bron` `gebruikelijk` en `tweede_inkomen` `null`, of `100` als bekend is dat het helemaal meetelt. Voor de bovengrens telt dan de laagste factor. Haal een woning nooit weg op een vermoeden. Schrijf in de notitie dat je moet vragen welke factor geldt.
+
+Zeker is een eis alleen als hij in de advertentie staat, of als de verhuurder op zijn eigen site één vaste eis noemt voor al zijn woningen. Dat geldt nu voor Vesteda en BPD Woningfonds.
+
 ## Koopwoningen
 Ruimte-eisen: meer dan 40 m² en minimaal 2 slaapkamers. De hoogste vraagprijs staat in de opdracht van de update. Neem ze over van Funda, want daar houdt de verkopende makelaar de status zelf bij. Niet toevoegen: verhuurde woningen, 55+-woningen en veilingen. Zet een woning op `weg` als er staat: onder bod, onder optie, verkocht onder voorbehoud of verkocht, of als hij niet meer in een volledig gelezen lijst staat.
 

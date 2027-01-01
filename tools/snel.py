@@ -260,8 +260,9 @@ def vesteda():
 
 BRONNEN = {"MVGM Wonen": mvgm, "vb&t": vbt, "Van der Linden": vanderlinden, "BPD Woningfonds": bpd, "NMG Wonen": nmg, "Schep": schep, "Vesteda": vesteda}
 
-# Gebruikelijke huureis per verhuurder, zie BRONNEN.md: (laagste factor, hoogste factor, deel van het tweede inkomen).
-EISEN = {"MVGM Wonen": (3.5, 4, None), "vb&t": (4, 4, 100), "Van der Linden": (4, 4, 100), "BPD Woningfonds": (4, 4, 100), "NMG Wonen": (3.5, 4, 100),
+# Huureis als de advertentie er geen noemt: (laagste factor, hoogste factor, deel van het tweede inkomen).
+# Is de eis niet zeker, dan begint de marge bij de gunstigste. Alleen Vesteda en BPD hebben een vaste eis, zie BRONNEN.md.
+EISEN = {"MVGM Wonen": (3.5, 4, None), "vb&t": (3.5, 4, 100), "Van der Linden": (3.5, 4, 100), "BPD Woningfonds": (4, 4, 100), "NMG Wonen": (3.5, 4, 100),
          "Schep": (3.5, 4, None), "Vesteda": (4, 4, 100)}
 
 
