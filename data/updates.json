@@ -1,249 +1,260 @@
 [
- {
-  "tijd": "2026-12-29T13:45",
-  "samenvatting": "Begin met Hiraistraat 3-C32: 78 m² voor € 1.303, per direct vrij en al sinds oktober online. Reageer daarna snel op Carolina MacGillavrylaan 395, die er net op staat.",
-  "nieuw": [
-   "hiraistraat-3-c32",
-   "carolina-macgillavrylaan-395",
-   "rinus-michelslaan-61",
-   "faas-wilkesstraat-109-e",
-   "plesostraat-265",
-   "bottelarijstraat-255",
-   "andoornstraat-11",
-   "wingerdweg-93-1",
-   "nedersticht-1",
-   "eef-kamerbeekstraat-206",
-   "louise-marie-loeberplantsoen-133",
-   "meernhof-154",
-   "johannes-poststraat-9-2",
-   "carolina-macgillavrylaan-419",
-   "bottelarijstraat-229",
-   "osdorper-ban-2093",
-   "osdorper-ban-2043",
-   "jan-tooropstraat-3-x",
-   "wijnsilostraat-28",
-   "plesostraat-217",
-   "christiaan-de-wetstraat-59",
-   "bottelarijstraat-201",
-   "spadinalaan-627",
-   "mortelstraat-42",
-   "grasweg-128",
-   "pieter-holmplein-43",
-   "willem-augustinstraat-118",
-   "katrijpstraat-148",
-   "vluchtladderstraat-36"
-  ],
-  "weg": [],
-  "niet_gelukt": [
-   "Mijn DAK (WoningNet): werkt alleen in een gewone browser",
-   "Pararius: staat automatisch uitlezen niet toe"
-  ]
- },
- {
-  "tijd": "2026-12-29T14:48",
-  "samenvatting": "Begin met Pietersbergweg 29 C: 72 m² voor € 1.250, per direct vrij. Reageer daarna op Olga de Haasstraat 365 en 445 en op de twee woningen van Van der Linden.",
-  "nieuw": [
-   "pietersbergweg-29-c",
-   "olga-de-haasstraat-365",
-   "olga-de-haasstraat-445",
-   "bert-haanstrakade-880",
-   "krijn-taconiskade-86",
-   "dirk-sonoystraat-31-2",
-   "bert-haanstrakade-552",
-   "sumatrakade-1213",
-   "maasdrielhof-44",
-   "vianenstraat-152",
-   "bert-haanstrakade-778",
-   "borgloonstraat-83",
-   "elzenhagensingel-1151",
-   "kraanspoor-3-b6",
-   "elzenhagensingel-295-a",
-   "elzenhagensingel-1163",
-   "bert-haanstrakade-784",
-   "kraanspoor-3-t8",
-   "solitudolaan-274",
-   "tt-vasumweg-32-r3",
-   "pietersbergweg-29-b",
-   "faas-wilkesstraat-131-b",
-   "tt-vasumweg-40-d2"
-  ],
-  "weg": [
-   "hiraistraat-3-c32",
-   "faas-wilkesstraat-109-e",
-   "bottelarijstraat-255",
-   "andoornstraat-11",
-   "wingerdweg-93-1",
-   "jan-tooropstraat-3-x",
-   "wijnsilostraat-28",
-   "bottelarijstraat-201",
-   "spadinalaan-627",
-   "grasweg-128",
-   "vluchtladderstraat-36"
-  ],
-  "niet_gelukt": [
-   "Pararius: staat automatisch uitlezen niet toe",
-   "Heimstaden: toonde geen woningen in Amsterdam",
-   "Zes woningen van Ymere, FRIS en Amstelhoven zijn alleen via Funda bekeken"
-  ]
- },
- {
-  "tijd": "2026-12-29T14:59",
-  "samenvatting": "Zuidoost valt voortaan af. Begin met Olga de Haasstraat 365 en 445, en reageer daarna op Bert Haanstrakade 880 en Krijn Taconiskade 86.",
-  "nieuw": [
-   "lorriestraat-28"
-  ],
-  "weg": [
-   "pietersbergweg-29-c",
-   "meernhof-154",
-   "maasdrielhof-44",
-   "vianenstraat-152",
-   "pietersbergweg-29-b"
-  ],
-  "niet_gelukt": []
- },
- {
-  "tijd": "2026-12-30T09:30",
-  "samenvatting": "Begin met Bert Haanstrakade 880 en Krijn Taconiskade 86. Reageer daarna op Kerkstraat 388 C in het centrum en Dirk Sonoystraat 31-2.",
-  "nieuw": [
-   "kerkstraat-388-c",
-   "andoornstraat-18-1",
-   "spaklerweg-12-c134"
-  ],
-  "weg": [
-   "olga-de-haasstraat-365",
-   "olga-de-haasstraat-445",
-   "carolina-macgillavrylaan-395",
-   "carolina-macgillavrylaan-419",
-   "kraanspoor-3-b6",
-   "louise-marie-loeberplantsoen-133"
-  ],
-  "niet_gelukt": [
-   "de Alliantie: deze keer niet bekeken",
-   "MVGM: alleen de 30 nieuwste woningen bekeken",
-   "Van der Linden: een deel van de lijst is van gisteren"
-  ]
- },
- {
-  "tijd": "2026-12-30T11:45",
-  "samenvatting": "IJburg valt voortaan af. Reageer eerst op Dirk Sonoystraat 31-2, dat kan tot en met 31 december, en daarna op Kerkstraat 388 C.",
-  "nieuw": [],
-  "weg": [
-   "bert-haanstrakade-880",
-   "krijn-taconiskade-86",
-   "bert-haanstrakade-552",
-   "bert-haanstrakade-778",
-   "bert-haanstrakade-784",
-   "pieter-holmplein-43"
-  ],
-  "niet_gelukt": []
- },
- {
-  "tijd": "2026-12-30T11:50",
-  "samenvatting": "Woningen met voorrang voor wie een corporatiewoning achterlaat, vallen voortaan af. Eef Kamerbeekstraat 206 staat nu bovenaan. Vraag daar eerst na of er echt 2 slaapkamers zijn.",
-  "nieuw": [],
-  "weg": [
-   "dirk-sonoystraat-31-2",
-   "kerkstraat-388-c",
-   "andoornstraat-18-1",
-   "nedersticht-1",
-   "johannes-poststraat-9-2",
-   "osdorper-ban-2093",
-   "osdorper-ban-2043",
-   "willem-augustinstraat-118"
-  ],
-  "niet_gelukt": []
- },
- {
-  "tijd": "2026-12-30T12:05",
-  "samenvatting": "De zoekopdracht is strenger, daarom zijn er 14 woningen afgevallen. Eef Kamerbeekstraat 206 staat bovenaan. Vraag daar eerst na of er echt 2 slaapkamers zijn.",
-  "nieuw": [],
-  "weg": [
-   "spaklerweg-12-c134",
-   "solitudolaan-274",
-   "borgloonstraat-83",
-   "elzenhagensingel-1151",
-   "bottelarijstraat-229",
-   "elzenhagensingel-1163",
-   "plesostraat-217",
-   "tt-vasumweg-32-r3",
-   "faas-wilkesstraat-131-b",
-   "lorriestraat-28",
-   "mortelstraat-42",
-   "tt-vasumweg-40-d2",
-   "christiaan-de-wetstraat-59",
-   "katrijpstraat-148"
-  ],
-  "niet_gelukt": []
- },
- {
-  "tijd": "2026-12-30T12:37",
-  "samenvatting": "Nieuw: koopwoningen en Amstelveen. Reageer bij huren eerst op Startbaan 478 in Amstelveen. Bij kopen heeft Langswater 17 de duidelijkste kosten.",
-  "nieuw": [
-   "startbaan-478",
-   "koop-langswater-17",
-   "koop-lomondlaan-76-b",
-   "koop-langswater-809",
-   "koop-langswater-301",
-   "koop-cornelis-van-vollenhovenstraat-182",
-   "koop-langswater-440"
-  ],
-  "weg": [],
-  "niet_gelukt": []
- },
- {
-  "tijd": "2026-12-30T17:24",
-  "samenvatting": "Reageer eerst op Heathrowstraat 282: de loting sluit op 31 december om 15.00 uur. Kraanspoor 3 B6 staat weer te huur.",
-  "nieuw": [
-   "heathrowstraat-282",
-   "kraanspoor-3-b6"
-  ],
-  "weg": [],
-  "niet_gelukt": [
-   "Funda",
-   "vb&t vanaf pagina 2",
-   "Mijn DAK",
-   "Lijsten voor Amstelveen van Schep, Vesteda en NMG"
-  ]
- },
- {
-  "tijd": "2026-12-31T08:53",
-  "samenvatting": "Reageer vandaag voor 15.00 uur op Heathrowstraat 282, dan sluit de loting. Kraanspoor 3 B6 is gereserveerd.",
-  "nieuw": [],
-  "weg": [
-   "kraanspoor-3-b6"
-  ],
-  "niet_gelukt": [
-   "Vesteda",
-   "Lijst van Schep",
-   "Lijst van Mijn DAK",
-   "Laatste pagina's van vb&t"
-  ]
- },
- {
-  "tijd": "2026-12-31T16:46",
-  "samenvatting": "De loting voor Heathrowstraat 282 is gesloten. Deze keer was geen enkele bron te lezen, dus kijk eerst bij de verhuurder of een woning nog vrij is.",
-  "nieuw": [],
-  "weg": [
-   "heathrowstraat-282"
-  ],
-  "niet_gelukt": [
-   "Alle bronnen voor huren: MVGM, vb&t, Van der Linden, BPD, Schep, Vesteda, NMG, Mijn DAK, Eigen Haard, de Alliantie en Funda",
-   "Funda en de Alliantie voor koopwoningen"
-  ]
- },
- {
-  "tijd": "2026-12-31T17:19",
-  "samenvatting": "Twee nieuwe woningen aan de Mt. Lincolnweg in Noord. Reageer voor maandag 4 januari 11.00 uur, dan sluit de loting.",
-  "nieuw": [
-   "mt-lincolnweg-14-e6",
-   "mt-lincolnweg-14-k1"
-  ],
-  "weg": [],
-  "niet_gelukt": [
-   "Funda, voor huren en kopen",
-   "vb&t vanaf pagina 2",
-   "Mijn DAK, Eigen Haard en de Alliantie",
-   "Lijsten voor Amstelveen van Schep, Vesteda en NMG"
-  ]
- }
+  {
+    "tijd": "2026-12-29T13:45",
+    "samenvatting": "Begin met Hiraistraat 3-C32: 78 m² voor € 1.303, per direct vrij en al sinds oktober online. Reageer daarna snel op Carolina MacGillavrylaan 395, die er net op staat.",
+    "nieuw": [
+      "hiraistraat-3-c32",
+      "carolina-macgillavrylaan-395",
+      "rinus-michelslaan-61",
+      "faas-wilkesstraat-109-e",
+      "plesostraat-265",
+      "bottelarijstraat-255",
+      "andoornstraat-11",
+      "wingerdweg-93-1",
+      "nedersticht-1",
+      "eef-kamerbeekstraat-206",
+      "louise-marie-loeberplantsoen-133",
+      "meernhof-154",
+      "johannes-poststraat-9-2",
+      "carolina-macgillavrylaan-419",
+      "bottelarijstraat-229",
+      "osdorper-ban-2093",
+      "osdorper-ban-2043",
+      "jan-tooropstraat-3-x",
+      "wijnsilostraat-28",
+      "plesostraat-217",
+      "christiaan-de-wetstraat-59",
+      "bottelarijstraat-201",
+      "spadinalaan-627",
+      "mortelstraat-42",
+      "grasweg-128",
+      "pieter-holmplein-43",
+      "willem-augustinstraat-118",
+      "katrijpstraat-148",
+      "vluchtladderstraat-36"
+    ],
+    "weg": [],
+    "niet_gelukt": [
+      "Mijn DAK (WoningNet): werkt alleen in een gewone browser",
+      "Pararius: staat automatisch uitlezen niet toe"
+    ]
+  },
+  {
+    "tijd": "2026-12-29T14:48",
+    "samenvatting": "Begin met Pietersbergweg 29 C: 72 m² voor € 1.250, per direct vrij. Reageer daarna op Olga de Haasstraat 365 en 445 en op de twee woningen van Van der Linden.",
+    "nieuw": [
+      "pietersbergweg-29-c",
+      "olga-de-haasstraat-365",
+      "olga-de-haasstraat-445",
+      "bert-haanstrakade-880",
+      "krijn-taconiskade-86",
+      "dirk-sonoystraat-31-2",
+      "bert-haanstrakade-552",
+      "sumatrakade-1213",
+      "maasdrielhof-44",
+      "vianenstraat-152",
+      "bert-haanstrakade-778",
+      "borgloonstraat-83",
+      "elzenhagensingel-1151",
+      "kraanspoor-3-b6",
+      "elzenhagensingel-295-a",
+      "elzenhagensingel-1163",
+      "bert-haanstrakade-784",
+      "kraanspoor-3-t8",
+      "solitudolaan-274",
+      "tt-vasumweg-32-r3",
+      "pietersbergweg-29-b",
+      "faas-wilkesstraat-131-b",
+      "tt-vasumweg-40-d2"
+    ],
+    "weg": [
+      "hiraistraat-3-c32",
+      "faas-wilkesstraat-109-e",
+      "bottelarijstraat-255",
+      "andoornstraat-11",
+      "wingerdweg-93-1",
+      "jan-tooropstraat-3-x",
+      "wijnsilostraat-28",
+      "bottelarijstraat-201",
+      "spadinalaan-627",
+      "grasweg-128",
+      "vluchtladderstraat-36"
+    ],
+    "niet_gelukt": [
+      "Pararius: staat automatisch uitlezen niet toe",
+      "Heimstaden: toonde geen woningen in Amsterdam",
+      "Zes woningen van Ymere, FRIS en Amstelhoven zijn alleen via Funda bekeken"
+    ]
+  },
+  {
+    "tijd": "2026-12-29T14:59",
+    "samenvatting": "Zuidoost valt voortaan af. Begin met Olga de Haasstraat 365 en 445, en reageer daarna op Bert Haanstrakade 880 en Krijn Taconiskade 86.",
+    "nieuw": [
+      "lorriestraat-28"
+    ],
+    "weg": [
+      "pietersbergweg-29-c",
+      "meernhof-154",
+      "maasdrielhof-44",
+      "vianenstraat-152",
+      "pietersbergweg-29-b"
+    ],
+    "niet_gelukt": []
+  },
+  {
+    "tijd": "2026-12-30T09:30",
+    "samenvatting": "Begin met Bert Haanstrakade 880 en Krijn Taconiskade 86. Reageer daarna op Kerkstraat 388 C in het centrum en Dirk Sonoystraat 31-2.",
+    "nieuw": [
+      "kerkstraat-388-c",
+      "andoornstraat-18-1",
+      "spaklerweg-12-c134"
+    ],
+    "weg": [
+      "olga-de-haasstraat-365",
+      "olga-de-haasstraat-445",
+      "carolina-macgillavrylaan-395",
+      "carolina-macgillavrylaan-419",
+      "kraanspoor-3-b6",
+      "louise-marie-loeberplantsoen-133"
+    ],
+    "niet_gelukt": [
+      "de Alliantie: deze keer niet bekeken",
+      "MVGM: alleen de 30 nieuwste woningen bekeken",
+      "Van der Linden: een deel van de lijst is van gisteren"
+    ]
+  },
+  {
+    "tijd": "2026-12-30T11:45",
+    "samenvatting": "IJburg valt voortaan af. Reageer eerst op Dirk Sonoystraat 31-2, dat kan tot en met 31 december, en daarna op Kerkstraat 388 C.",
+    "nieuw": [],
+    "weg": [
+      "bert-haanstrakade-880",
+      "krijn-taconiskade-86",
+      "bert-haanstrakade-552",
+      "bert-haanstrakade-778",
+      "bert-haanstrakade-784",
+      "pieter-holmplein-43"
+    ],
+    "niet_gelukt": []
+  },
+  {
+    "tijd": "2026-12-30T11:50",
+    "samenvatting": "Woningen met voorrang voor wie een corporatiewoning achterlaat, vallen voortaan af. Eef Kamerbeekstraat 206 staat nu bovenaan. Vraag daar eerst na of er echt 2 slaapkamers zijn.",
+    "nieuw": [],
+    "weg": [
+      "dirk-sonoystraat-31-2",
+      "kerkstraat-388-c",
+      "andoornstraat-18-1",
+      "nedersticht-1",
+      "johannes-poststraat-9-2",
+      "osdorper-ban-2093",
+      "osdorper-ban-2043",
+      "willem-augustinstraat-118"
+    ],
+    "niet_gelukt": []
+  },
+  {
+    "tijd": "2026-12-30T12:05",
+    "samenvatting": "De zoekopdracht is strenger, daarom zijn er 14 woningen afgevallen. Eef Kamerbeekstraat 206 staat bovenaan. Vraag daar eerst na of er echt 2 slaapkamers zijn.",
+    "nieuw": [],
+    "weg": [
+      "spaklerweg-12-c134",
+      "solitudolaan-274",
+      "borgloonstraat-83",
+      "elzenhagensingel-1151",
+      "bottelarijstraat-229",
+      "elzenhagensingel-1163",
+      "plesostraat-217",
+      "tt-vasumweg-32-r3",
+      "faas-wilkesstraat-131-b",
+      "lorriestraat-28",
+      "mortelstraat-42",
+      "tt-vasumweg-40-d2",
+      "christiaan-de-wetstraat-59",
+      "katrijpstraat-148"
+    ],
+    "niet_gelukt": []
+  },
+  {
+    "tijd": "2026-12-30T12:37",
+    "samenvatting": "Nieuw: koopwoningen en Amstelveen. Reageer bij huren eerst op Startbaan 478 in Amstelveen. Bij kopen heeft Langswater 17 de duidelijkste kosten.",
+    "nieuw": [
+      "startbaan-478",
+      "koop-langswater-17",
+      "koop-lomondlaan-76-b",
+      "koop-langswater-809",
+      "koop-langswater-301",
+      "koop-cornelis-van-vollenhovenstraat-182",
+      "koop-langswater-440"
+    ],
+    "weg": [],
+    "niet_gelukt": []
+  },
+  {
+    "tijd": "2026-12-30T17:24",
+    "samenvatting": "Reageer eerst op Heathrowstraat 282: de loting sluit op 31 december om 15.00 uur. Kraanspoor 3 B6 staat weer te huur.",
+    "nieuw": [
+      "heathrowstraat-282",
+      "kraanspoor-3-b6"
+    ],
+    "weg": [],
+    "niet_gelukt": [
+      "Funda",
+      "vb&t vanaf pagina 2",
+      "Mijn DAK",
+      "Lijsten voor Amstelveen van Schep, Vesteda en NMG"
+    ]
+  },
+  {
+    "tijd": "2026-12-31T08:53",
+    "samenvatting": "Reageer vandaag voor 15.00 uur op Heathrowstraat 282, dan sluit de loting. Kraanspoor 3 B6 is gereserveerd.",
+    "nieuw": [],
+    "weg": [
+      "kraanspoor-3-b6"
+    ],
+    "niet_gelukt": [
+      "Vesteda",
+      "Lijst van Schep",
+      "Lijst van Mijn DAK",
+      "Laatste pagina's van vb&t"
+    ]
+  },
+  {
+    "tijd": "2026-12-31T16:46",
+    "samenvatting": "De loting voor Heathrowstraat 282 is gesloten. Deze keer was geen enkele bron te lezen, dus kijk eerst bij de verhuurder of een woning nog vrij is.",
+    "nieuw": [],
+    "weg": [
+      "heathrowstraat-282"
+    ],
+    "niet_gelukt": [
+      "Alle bronnen voor huren: MVGM, vb&t, Van der Linden, BPD, Schep, Vesteda, NMG, Mijn DAK, Eigen Haard, de Alliantie en Funda",
+      "Funda en de Alliantie voor koopwoningen"
+    ]
+  },
+  {
+    "tijd": "2026-12-31T17:19",
+    "samenvatting": "Twee nieuwe woningen aan de Mt. Lincolnweg in Noord. Reageer voor maandag 4 januari 11.00 uur, dan sluit de loting.",
+    "nieuw": [
+      "mt-lincolnweg-14-e6",
+      "mt-lincolnweg-14-k1"
+    ],
+    "weg": [],
+    "niet_gelukt": [
+      "Funda, voor huren en kopen",
+      "vb&t vanaf pagina 2",
+      "Mijn DAK, Eigen Haard en de Alliantie",
+      "Lijsten voor Amstelveen van Schep, Vesteda en NMG"
+    ]
+  },
+  {
+    "tijd": "2027-01-01T08:46",
+    "samenvatting": "Geen enkele bron was te lezen, dus er is niets opnieuw gecontroleerd. De woningen hieronder zijn voor het laatst op 31 december bekeken: kijk bij de verhuurder of ze nog vrij zijn.",
+    "nieuw": [],
+    "weg": [],
+    "niet_gelukt": [
+      "Alle verhuurders: MVGM, vb&t, Van der Linden, BPD Woningfonds, Schep, Vesteda en NMG Wonen",
+      "Mijn DAK, Eigen Haard en de Alliantie",
+      "Funda, voor huren en kopen"
+    ]
+  }
 ]
