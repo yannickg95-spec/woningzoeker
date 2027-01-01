@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   bouw:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
