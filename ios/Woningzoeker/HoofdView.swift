@@ -67,24 +67,13 @@ struct HoofdView: View {
     }
 }
 
-/// Wanneer er voor het laatst bij de verhuurders is gekeken, en wat er is verborgen.
+/// Wanneer er voor het laatst bij de verhuurders is gekeken.
 struct SnelleControle: View {
     @Environment(Winkel.self) private var winkel
 
     var body: some View {
         if let snel = winkel.snel {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Snelle controle bij verhuurders: \(Tijd.leesbaar(snel.tijd))").foregroundStyle(.secondary)
-                let teDuur = winkel.vondstenTeDuur
-                if !teDuur.isEmpty {
-                    DisclosureGroup("\(teDuur.count) gevonden, maar de huureis is te hoog") {
-                        VStack(alignment: .leading, spacing: 32) {
-                            ForEach(teDuur) { HuurKaart(woning: $0) }
-                        }
-                        .padding(.top, 12)
-                    }
-                }
-            }
+            Text("Snelle controle bij verhuurders: \(Tijd.leesbaar(snel.tijd))").foregroundStyle(.secondary)
         }
     }
 }

@@ -230,11 +230,16 @@
       .sort((a, b) => (b.online_sinds || b.eerst_gezien).localeCompare(a.online_sinds || a.eerst_gezien));
   }
 
+  // Huurwoningen met een te hoge huureis komen nergens in beeld. Zonder ingevuld inkomen is dat bij een net gevonden woning niet te zeggen.
+  const mag = (w) => { const t = toets(w); return t ? t[0] !== "nee" : w.kans !== "gevonden"; };
+
   function toon() {
+    const tel = (n, een, meer) => `${n} ${n === 1 ? een : meer}`;
+    $("titel").textContent = `${tel(woningen.filter((w) => isOpen(w) && mag(w)).length, "huurwoning", "huurwoningen")} en ${tel(koop.filter(isOpen).length, "koopwoning", "koopwoningen")}`;
     const metVink = filter === "gereageerd";
     const bekend = new Set(woningen.map((w) => w.id));
     const huur = [...vondsten.filter((w) => !metVink || !bekend.has(w.id)), ...woningen];
-    const zichtbaar = huur.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "huren"].includes(filter) && !(w.kans === "gevonden" && toets(w)?.[0] === "nee"));
+    const zichtbaar = huur.filter((w) => metVink ? gereageerd.has(w.id) : isOpen(w) && !gereageerd.has(w.id) && ["alles", "huren"].includes(filter) && mag(w));
     const openKoop = koop.filter((w) => isOpen(w) && !gereageerd.has(w.id));
     const teKoop = metVink ? koop.filter((w) => gereageerd.has(w.id)).sort((a, b) => a.rang - b.rang)
       : ["alles", "kopen"].includes(filter) ? openKoop.filter(past).sort(VOLGORDE[waarde("volgorde")] || VOLGORDE.kosten) : [];
@@ -324,8 +329,6 @@
     koop = k;
     projecten = p;
     updates = u.sort((a, b) => b.tijd.localeCompare(a.tijd));
-    const tel = (lijst, een, meer) => { const n = lijst.filter(isOpen).length; return `${n} ${n === 1 ? een : meer}`; };
-    $("titel").textContent = `${tel(woningen, "huurwoning", "huurwoningen")} en ${tel(koop, "koopwoning", "koopwoningen")}`;
     if (updates[0]) {
       $("advies").textContent = updates[0].samenvatting;
       $("bijgewerkt").textContent = `Bijgewerkt op ${datum(updates[0].tijd)}`;

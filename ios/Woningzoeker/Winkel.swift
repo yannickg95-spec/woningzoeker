@@ -67,8 +67,8 @@ final class Winkel {
         snel = Self.bewaard("snel")
     }
 
-    /// Open woningen waarop je nog niet hebt gereageerd.
-    var openHuur: [Huurwoning] { open(huur) }
+    /// Open woningen waarop je nog niet hebt gereageerd. Huurwoningen met een te hoge huureis komen nergens in beeld.
+    var openHuur: [Huurwoning] { open(huur).filter(voldoet) }
     var openKoop: [Koopwoning] { open(koop) }
     var gefilterdeKoop: [Koopwoning] { filter.pasToe(openKoop) }
 
@@ -81,8 +81,6 @@ final class Winkel {
     }
     private func voldoet(_ woning: Huurwoning) -> Bool { Huureis(woning)?.toets(inkomen)?.uitkomst != .nee }
     var nieuweVondsten: [Huurwoning] { vondsten.filter { !gereageerd.contains($0.id) && voldoet($0) } }
-    /// Gevonden woningen met een hogere huureis dan jullie inkomen.
-    var vondstenTeDuur: [Huurwoning] { vondsten.filter { !gereageerd.contains($0.id) && !voldoet($0) } }
 
     /// Lopende aanvragen bij MVGM, dat er hoogstens vijf tegelijk toestaat.
     var aanvragenMVGM: Int { gereageerdHuur.filter { $0.isOpen && $0.reageren_via == "ikwilhuren.nu" && voortgang[$0.id] != .afgewezen }.count }
