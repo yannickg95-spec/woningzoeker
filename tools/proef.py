@@ -1,23 +1,24 @@
-"""Proef: mag en kan deze controle de aanbodpagina's lezen? Toont alleen kerngegevens."""
-import re, urllib.request, urllib.error, urllib.robotparser, urllib.parse
+import re, urllib.request
 UA = "Woningzoeker/1.0 (persoonlijke woningzoeker; +https://github.com/yannickg95-spec/woningzoeker)"
-URLS = ["https://ikwilhuren.nu/aanbod/amsterdam", "https://vbtverhuurmakelaars.nl/woningen", "https://www.vanderlinden.nl/woning-huren/",
-  "https://hurenbij.bpdwoningfonds.nl/aanbod/", "https://nmgwonen.nl/huur?plaats=amsterdam",
-  "https://zoeken.schepvastgoedmanagers.nl/huur/woningen?order=-published_at&page=1&filter=stage:available|area:cities/Amsterdam",
-  "https://www.vesteda.com/nl/woning-zoeken?placeType=1&radius=5&s=Amsterdam&sc=woning&latitude=52.3676&longitude=4.9041&priceFrom=500&priceTo=1800",
-  "https://www.rebogroep.nl/vestigingen/amsterdam-particulier", "https://heimstaden.com/nl/huurwoningen/?text=Amsterdam",
-  "https://www.hoen.nl/huurwoningen", "https://www.rappange.com/huurwoningen"]
 def haal(u):
     r = urllib.request.Request(u.replace("|", "%7C"), headers={"User-Agent": UA, "Accept-Language": "nl"})
-    try:
-        with urllib.request.urlopen(r, timeout=30) as a: return a.status, a.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e: return e.code, ""
-    except Exception as e: return type(e).__name__, ""
-for u in URLS:
-    p = urllib.parse.urlsplit(u)
-    rs, rt = haal(f"{p.scheme}://{p.netloc}/robots.txt")
-    rp = urllib.robotparser.RobotFileParser(); rp.parse(rt.splitlines() if rs == 200 else [])
-    mag = rp.can_fetch(UA, u) if rs == 200 else f"robots {rs}"
-    s, t = haal(u) if mag in (True, "robots 404") else ("overgeslagen", "")
-    titel = (re.search(r"<title[^>]*>(.*?)</title>", t, re.S) or [0, ""])[1].strip()[:60]
-    print(f"::notice title={p.netloc}::mag={mag} vertraging={rp.crawl_delay(UA) if rs==200 else None} status={s} lengte={len(t)} euro={t.count('€')+t.count('&euro;')} amsterdam={t.count('Amsterdam')} titel={titel}")
+    with urllib.request.urlopen(r, timeout=30) as a: return a.read().decode("utf-8", "replace")
+def toon(naam, t, patroon, voor, na, n=2):
+    t = re.sub(r"<(script|style|svg)\b.*?</\1>", "", t, flags=re.S) if naam[0] != "*" else t
+    t = re.sub(r"\s+", " ", t)
+    pos = [m.start() for m in re.finditer(patroon, t)]
+    print(f"=== {naam} treffers={len(pos)}")
+    for p in pos[:n]: print("---", t[max(0, p-voor):p+na])
+for naam, u, pat, v, a in [
+  ("mvgm", "https://ikwilhuren.nu/aanbod/amsterdam", r'href="/object/', 900, 1300),
+  ("vbt", "https://vbtverhuurmakelaars.nl/woningen", r'href="[^"]*/woning/', 300, 1500),
+  ("vdl", "https://www.vanderlinden.nl/woning-huren/", r'€ ?\d', 900, 500),
+  ("nmg", "https://nmgwonen.nl/huur?plaats=amsterdam", r'€ ?\d', 900, 500),
+  ("schep", "https://zoeken.schepvastgoedmanagers.nl/huur/woningen?order=-published_at&page=1&filter=stage:available|area:cities/Amsterdam", r'/huur/woningen/', 600, 900),
+  ("*schepjs", "https://zoeken.schepvastgoedmanagers.nl/huur/woningen?order=-published_at&page=1&filter=stage:available|area:cities/Amsterdam", r'Amsterdam|api', 200, 400),
+  ("*vesteda", "https://www.vesteda.com/nl/woning-zoeken?placeType=1&radius=5&s=Amsterdam&sc=woning&latitude=52.3676&longitude=4.9041&priceFrom=500&priceTo=1800", r'api/|endpoint|data-', 150, 300)]:
+    try: toon(naam, haal(u), pat, v, a, 3 if naam[0] != "*" else 6)
+    except Exception as e: print("===", naam, type(e).__name__, e)
+for u in ["https://hurenbij.bpdwoningfonds.nl/aanbod/", "https://hurenbij.bpdwoningfonds.nl/robots.txt"]:
+    try: toon("bpd", haal(u), r'/object/|llow', 600, 900)
+    except Exception as e: print("=== bpd", type(e).__name__, e)
