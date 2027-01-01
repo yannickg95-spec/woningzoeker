@@ -7,7 +7,10 @@ permissions:
 jobs:
   proef:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/proef.py
+      - uses: actions/checkout@v5
+      - run: |
+          echo "=== mvgm start"
+          python3 tools/snel.py --map /tmp/s --droog --toon
+          python3 tools/proef.py
