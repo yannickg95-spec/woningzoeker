@@ -177,7 +177,9 @@ struct KoopKaart: View {
 
     private var lasten: String {
         var vve = "Bijdrage VvE niet vermeld."
-        if let bedrag = woning.vve {
+        if woning.vve == 0 {
+            vve = "Geen VvE."
+        } else if let bedrag = woning.vve {
             vve = "Bijdrage VvE: \(bedrag.euro) per maand"
             if let stook = woning.stookkosten { vve += ", plus \(stook.euro) stookkosten" }
             vve += "."

@@ -1,6 +1,6 @@
 # Woningzoeker
 
-Statische site met huur- en koopwoningen in Amsterdam. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
+Statische site met huurwoningen in Amsterdam en koopwoningen in en rond Amsterdam. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
 
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
@@ -8,11 +8,13 @@ Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegeve
 De site en de app laten zien of iemand aan de huureis voldoet. Dat rekenen ze uit op het apparaat zelf, met bedragen die de gebruiker daar invult. Zet die bedragen of de uitkomst nooit in deze repo.
 
 ## Zoekgebied
-Geldt voor huren en kopen. Alleen de gemeente Amsterdam, dus niet Amstelveen of andere plaatsen. Heel Amsterdam, behalve:
+Huren: alleen Amsterdam, dus niet Amstelveen of andere plaatsen. Kopen: Amsterdam en de plaatsen eromheen, zie hieronder. In Amsterdam geldt voor allebei hetzelfde gebied: heel Amsterdam, behalve:
 - stadsdeel Zuidoost: postcodes 1101 tot en met 1108, ook de Bijlmer, Amstel III en Gaasperdam;
 - IJburg: postcodes 1086 en 1087, dus Steigereiland, Haveneiland, Rieteilanden, Centrumeiland en Strandeiland.
 
 Zeeburgereiland (postcode 1095) hoort er wel bij. De buurt rond Spaklerweg (Amstelkwartier, Overamstel, Bajeskwartier, postcode 1096) is juist gewenst. Voeg woningen en projecten buiten het zoekgebied niet toe. Controleer de postcode als de buurt niet vermeld is.
+
+Alleen voor kopen ook: Amstelveen, Diemen, Duivendrecht, Ouderkerk aan de Amstel, Weesp, Zaandam, Koog aan de Zaan, Zaandijk, Wormerveer, Krommenie, Oostzaan, Landsmeer, Purmerend, Monnickendam, Broek in Waterland, Badhoevedorp, Halfweg, Zwanenburg, Hoofddorp, Abcoude, Muiden en Haarlem. Dezelfde lijst staat in `tools/controle.py`.
 
 ## Geen voorrang voor doorstromers
 Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning van een corporatie achterlaat. Dat geldt ook als die voorrang alleen voor huurders van één corporatie is, zoals Ymere of Eigen Haard, en als hij pas lager in de spelregels staat. Lees op Mijn DAK altijd de "Spelregels" en bij andere advertenties de voorwaarden. Blijkt later dat een woning deze voorrang heeft, zet hem dan op `weg`. Staat er niets over voorrang, dan mag de woning blijven. Dezelfde regel geldt voor koopwoningen met voorrang voor sociale huurders, zoals bij de Alliantie.
@@ -21,9 +23,13 @@ Voeg geen woningen toe waarbij iemand voorrang krijgt die een sociale huurwoning
 Er geldt een bovengrens voor de inkomenseis van een woning. Die staat bewust niet in deze repo, want de repo is openbaar: hij staat in de opdracht van de update. Zet een woning daarboven niet op de site. Staat er al een, zet hem dan op `weg` met als notitie `Past niet meer bij de zoekopdracht.`. Schrijf nergens dat een eis te hoog is of waar de grens ligt.
 
 ## Koopwoningen
-Zelfde zoekgebied en ruimte-eisen als bij huren: meer dan 40 m² en minimaal 2 slaapkamers. De hoogste vraagprijs staat in de opdracht van de update. Neem ze over van Funda, want daar houdt de verkopende makelaar de status zelf bij. Niet toevoegen: verhuurde woningen, 55+-woningen en veilingen. Zet een woning op `weg` als er staat: onder bod, onder optie, verkocht onder voorbehoud of verkocht, of als hij niet meer in een volledig gelezen lijst staat.
+Ruimte-eisen: meer dan 40 m² en minimaal 2 slaapkamers. De hoogste vraagprijs staat in de opdracht van de update. Neem ze over van Funda, want daar houdt de verkopende makelaar de status zelf bij. Niet toevoegen: verhuurde woningen, 55+-woningen en veilingen. Zet een woning op `weg` als er staat: onder bod, onder optie, verkocht onder voorbehoud of verkocht, of als hij niet meer in een volledig gelezen lijst staat.
 
 Zoek bij elke koopwoning uit en zet in de notitie wat opvalt: appartementsrecht of lidmaatschap van een coöperatie (dan zijn er minder banken), kluswoning, reservefonds en onderhoudsplan van de VvE, en wat er na het einde van het erfpachttijdvak gebeurt.
+
+Kluswoningen zijn welkom: begin de notitie dan met "Kluswoning". Heeft een kluswoning vanaf 50 m² maar 1 slaapkamer, neem hem dan alleen mee als de advertentie of plattegrond laat zien dat er een tweede bij kan. Zet `slaapkamers` op 2 en schrijf in de notitie dat de tweede nog gemaakt moet worden.
+
+Let bij huizen van voor 1970 op de fundering, vooral in de Zaanstreek. Zet in de notitie wat de advertentie erover zegt, ook als er niets over staat.
 
 ## Belangrijkste regel: kijk bij de verhuurder zelf
 Funda en andere verzamelsites zijn alleen een wegwijzer. Een woning kan daar open staan terwijl de verhuurder al gesloten is. Zoek daarom elke woning op bij de verhuurder of makelaar zelf, en controleer daar:
@@ -69,7 +75,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 - `eerst_gezien`, `laatst_gezien`: Nederlandse tijd, `JJJJ-MM-DDTUU:MM`.
 
 ## Velden van een koopwoning
-`id` (begint met `koop-`), `adres`, `plaats`, `stadsdeel`, `prijs` (vraagprijs als geheel getal), `m2`, `slaapkamers`, `vve` en `stookkosten` (per maand, of `null`), `erfpacht` (korte tekst of `null`), `energielabel`, `bouwjaar`, `makelaar`, `link`, `op_funda` (`JJJJ-MM-DD` of `null`), `rang` (1 = laagste en duidelijkste vaste kosten, zonder gaten), `gecontroleerd`, `notitie`, `status`, `eerst_gezien`, `laatst_gezien`.
+`id` (begint met `koop-`), `adres`, `plaats`, `stadsdeel`, `prijs` (vraagprijs als geheel getal), `m2`, `slaapkamers`, `vve` en `stookkosten` (per maand, of `null` als het niet vermeld is; `vve` is `0` bij een huis zonder VvE), `erfpacht` (korte tekst of `null`), `energielabel`, `bouwjaar`, `makelaar`, `link`, `op_funda` (`JJJJ-MM-DD` of `null`), `rang` (1 = laagste en duidelijkste vaste kosten, zonder gaten; huizen met een onzekere fundering onderaan), `gecontroleerd`, `notitie`, `status`, `eerst_gezien`, `laatst_gezien`.
 
 ## Velden van een update
 `tijd`, `samenvatting` (één of twee zinnen, staat groot bovenaan de site), `nieuw` en `weg` (lijsten met id's van huur- en koopwoningen), `niet_gelukt` (bronnen die niet te lezen waren). Voeg ook een item toe als er niets nieuws is.

@@ -22,6 +22,10 @@ koop = json.loads((DATA / "koop.json").read_text())
 KOOPVELDEN = {"id", "adres", "plaats", "stadsdeel", "prijs", "m2", "slaapkamers", "vve", "stookkosten", "erfpacht", "energielabel", "bouwjaar",
               "makelaar", "link", "op_funda", "rang", "gecontroleerd", "notitie", "status", "eerst_gezien", "laatst_gezien"}
 
+KOOPPLAATSEN = {"Amsterdam", "Amstelveen", "Diemen", "Duivendrecht", "Ouderkerk aan de Amstel", "Weesp", "Zaandam", "Koog aan de Zaan", "Zaandijk",
+                "Wormerveer", "Krommenie", "Oostzaan", "Landsmeer", "Purmerend", "Monnickendam", "Broek in Waterland", "Badhoevedorp", "Halfweg",
+                "Zwanenburg", "Hoofddorp", "Abcoude", "Muiden", "Haarlem"}
+
 ids = [w.get("id") for w in woningen + koop]
 if len(ids) != len(set(ids)):
     fouten.append("dubbele id in woningen.json of koop.json")
@@ -87,7 +91,7 @@ for w in koop:
         continue
     if not n.startswith("koop-"):
         fouten.append(f"{n}: id van een koopwoning begint met koop-")
-    if w["plaats"] != "Amsterdam" or w["stadsdeel"] == "Zuidoost":
+    if w["plaats"] not in KOOPPLAATSEN or w["stadsdeel"] == "Zuidoost":
         fouten.append(f"{n}: buiten het zoekgebied")
     if w["status"] not in ("beschikbaar", "weg") or not str(w["link"]).startswith("https://"):
         fouten.append(f"{n}: status of link klopt niet")

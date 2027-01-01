@@ -22,7 +22,7 @@ Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Da
 | NMG Wonen | https://nmgwonen.nl/huur?plaats=amsterdam | Browser voor de lijst, details gewoon | Eis 3,5 tot 4 keer, partner telt mee. |
 
 ## Koopwoningen
-- Funda (gewoon): https://www.funda.nl/zoeken/koop?selected_area=["amsterdam"]&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down" met de hoogste vraagprijs als `&price="-..."`. Detailpagina's geven VvE, erfpacht en clausules.
+- Funda (gewoon): https://www.funda.nl/zoeken/koop?selected_area=["amsterdam"]&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down" met de hoogste vraagprijs als `&price="-..."`. Lees zo ook de plaatsen eromheen, in groepjes, want een te lange link wordt geweigerd: `["zaandam","koog-aan-de-zaan","zaandijk"]`; `["wormerveer","krommenie","oostzaan"]`; `["purmerend","landsmeer","monnickendam"]`; `["broek-in-waterland","amstelveen","diemen"]`; `["duivendrecht","ouderkerk-aan-de-amstel"]`; `["weesp","abcoude","muiden"]`; `["haarlem","hoofddorp"]`; `["badhoevedorp","halfweg","zwanenburg"]`. In de cloudbrowser mogen ze in één link. Detailpagina's geven VvE, erfpacht en clausules.
 - de Alliantie (gewoon): https://ik-zoek.de-alliantie.nl/aanbod, let op het label "Voorrang huurders".
 - Nieuwbouw: https://www.nieuwbouw-in-amsterdam.nl/projecten/ (Dijkers in Nieuw-West: wonenindijkers.nl)
 - Langswater in Osdorp heeft vaak meerdere flats te koop. Een deel van de gebouwen is een coöperatie, kijk dat per woning na.

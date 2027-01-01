@@ -115,7 +115,7 @@
     const nieuw = updates.length > 1 && updates[0].nieuw.includes(w.id);
     const prijs = el("span", "huur", euro.format(w.prijs), " ", el("small", "", "kosten koper"));
     const feiten = el("p", "feiten", prijs, el("span", "", `${w.m2} m²`), el("span", "", `${w.slaapkamers} slaapkamers`), w.energielabel ? el("span", "", `Energielabel ${w.energielabel}`) : null, nieuw ? el("span", "nieuw", "Nieuw") : null);
-    const lasten = [w.vve == null ? "Bijdrage VvE niet vermeld." : `Bijdrage VvE: ${euro.format(w.vve)} per maand${w.stookkosten == null ? "" : `, plus ${euro.format(w.stookkosten)} stookkosten`}.`];
+    const lasten = [w.vve === 0 ? "Geen VvE." : w.vve == null ? "Bijdrage VvE niet vermeld." : `Bijdrage VvE: ${euro.format(w.vve)} per maand${w.stookkosten == null ? "" : `, plus ${euro.format(w.stookkosten)} stookkosten`}.`];
     lasten.push(`Erfpacht: ${w.erfpacht ? w.erfpacht.charAt(0).toLowerCase() + w.erfpacht.slice(1) : "niet vermeld"}.`);
     const extra = [`Makelaar: ${w.makelaar}.`];
     if (w.bouwjaar) extra.push(`Bouwjaar: ${w.bouwjaar}.`);

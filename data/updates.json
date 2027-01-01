@@ -292,5 +292,31 @@
       "Van der Linden: alleen de lijst gelezen, de woningpagina's niet",
       "Funda (koop): maar een deel van de lijst gelezen, Cornelis van Vollenhovenstraat 182 is niet opnieuw gecontroleerd"
     ]
+  },
+  {
+    "tijd": "2027-01-01T18:19",
+    "samenvatting": "We zoeken nu ook koopwoningen rond Amsterdam, met 16 nieuwe in de Zaanstreek en Purmerend. Kijk eerst naar Oostervenne 383 in Purmerend, en vraag bij oudere huizen naar de fundering.",
+    "nieuw": [
+      "koop-van-ijsendijkstraat-49-a",
+      "koop-oostervenne-383",
+      "koop-oostervenne-312",
+      "koop-westerstraat-77",
+      "koop-de-zetter-54",
+      "koop-vinkenstraat-6-b",
+      "koop-fluitekruidweg-207",
+      "koop-fluitekruidweg-213",
+      "koop-thijssestraat-169",
+      "koop-fluitekruidweg-118",
+      "koop-karl-marxstraat-15",
+      "koop-vergiliusstraat-11",
+      "koop-klokbaai-62",
+      "koop-krugerstraat-50",
+      "koop-krugerstraat-54",
+      "koop-evenwichtstraat-39"
+    ],
+    "weg": [],
+    "niet_gelukt": [
+      "Funda (koop): van 7 woningen in de Zaanstreek en Purmerend is de advertentie nog niet gelezen, die volgen bij de volgende update"
+    ]
   }
 ]
