@@ -31,7 +31,9 @@ for w in woningen:
         fouten.append(f"{n}: velden wijken af: {set(w) ^ VELDEN}")
         continue
     if w["plaats"] not in ("Amsterdam", "Amstelveen"):
-        fouten.append(f"{n}: alleen Amsterdam en Amstelveen")
+        fouten.append(f"{n}: onbekende plaats")
+    if w["status"] == "beschikbaar" and w["plaats"] != "Amsterdam":
+        fouten.append(f"{n}: alleen Amsterdam hoort bij het zoekgebied")
     if w["segment"] not in ("middenhuur", "vrije sector"):
         fouten.append(f"{n}: onbekend segment")
     if w["kans"] not in ("goed", "redelijk", "klein"):
@@ -83,7 +85,7 @@ for w in koop:
         continue
     if not n.startswith("koop-"):
         fouten.append(f"{n}: id van een koopwoning begint met koop-")
-    if w["plaats"] not in ("Amsterdam", "Amstelveen") or w["stadsdeel"] == "Zuidoost":
+    if w["plaats"] != "Amsterdam" or w["stadsdeel"] == "Zuidoost":
         fouten.append(f"{n}: buiten het zoekgebied")
     if w["status"] not in ("beschikbaar", "weg") or not str(w["link"]).startswith("https://"):
         fouten.append(f"{n}: status of link klopt niet")

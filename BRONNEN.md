@@ -21,17 +21,8 @@ Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Da
 | Vesteda | https://www.vesteda.com/nl/woning-zoeken?placeType=1&radius=5&s=Amsterdam&sc=woning&latitude=52.3676&longitude=4.9041&priceFrom=500&priceTo=1800 | Browser | Labels Gereserveerd, Verhuurd onder voorbehoud, Woningdelen, Sleutelberoepen. Eis 4 keer. |
 | NMG Wonen | https://nmgwonen.nl/huur?plaats=amsterdam | Browser voor de lijst, details gewoon | Eis 3,5 tot 4 keer, partner telt mee. |
 
-### Amstelveen
-- Van der Linden: dezelfde lijst, zoek op Amstelveen (gebouw Athene aan de Startbaan).
-- vb&t: dezelfde lijst, zoek op Amstelveen (onder andere Niagara).
-- Schep (browser): https://zoeken.schepvastgoedmanagers.nl/huur/woningen?order=-published_at&page=1&filter=stage:available|area:cities/Amstelveen (Biesbosch)
-- Vesteda (browser): https://www.vesteda.com/nl/woning-zoeken?placeType=1&radius=5&s=Amstelveen&sc=woning&latitude=52.3114&longitude=4.8701&priceFrom=500&priceTo=1800 (Westwijkplein, Brink, Melkweg)
-- NMG Wonen: https://nmgwonen.nl/huur?plaats=amstelveen
-- MVGM: https://ikwilhuren.nu/aanbod/amstelveen toont ook woningen in de buurt; kijk naar de plaatsnaam.
-- Funda: dezelfde link als hieronder met `["amstelveen"]`.
-
 ## Koopwoningen
-- Funda (gewoon): https://www.funda.nl/zoeken/koop?selected_area=["amsterdam","amstelveen"]&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down" met de hoogste vraagprijs als `&price="-..."`. Detailpagina's geven VvE, erfpacht en clausules.
+- Funda (gewoon): https://www.funda.nl/zoeken/koop?selected_area=["amsterdam"]&bedrooms="2-"&floor_area="40-"&availability=["available"]&sort="date_down" met de hoogste vraagprijs als `&price="-..."`. Detailpagina's geven VvE, erfpacht en clausules.
 - de Alliantie (gewoon): https://ik-zoek.de-alliantie.nl/aanbod, let op het label "Voorrang huurders".
 - Nieuwbouw: https://www.nieuwbouw-in-amsterdam.nl/projecten/ (Dijkers in Nieuw-West: wonenindijkers.nl)
 - Langswater in Osdorp heeft vaak meerdere flats te koop. Een deel van de gebouwen is een coöperatie, kijk dat per woning na.

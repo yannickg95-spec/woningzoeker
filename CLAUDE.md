@@ -1,6 +1,6 @@
 # Woningzoeker
 
-Statische site met huur- en koopwoningen in Amsterdam en Amstelveen. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
+Statische site met huur- en koopwoningen in Amsterdam. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
 
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
@@ -8,7 +8,7 @@ Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegeve
 De site en de app laten zien of iemand aan de huureis voldoet. Dat rekenen ze uit op het apparaat zelf, met bedragen die de gebruiker daar invult. Zet die bedragen of de uitkomst nooit in deze repo.
 
 ## Zoekgebied
-Geldt voor huren en kopen. Heel Amstelveen en heel Amsterdam, behalve:
+Geldt voor huren en kopen. Alleen de gemeente Amsterdam, dus niet Amstelveen of andere plaatsen. Heel Amsterdam, behalve:
 - stadsdeel Zuidoost: postcodes 1101 tot en met 1108, ook de Bijlmer, Amstel III en Gaasperdam;
 - IJburg: postcodes 1086 en 1087, dus Steigereiland, Haveneiland, Rieteilanden, Centrumeiland en Strandeiland.
 
@@ -47,7 +47,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 
 ## Velden van een woning
 - `id`: adres in kleine letters met streepjes, zoals `andoornstraat-11`. Een `id` verandert nooit.
-- `plaats`: `Amsterdam` of `Amstelveen`.
+- `plaats`: `Amsterdam`. Oudere woningen die `weg` zijn, kunnen nog `Amstelveen` hebben.
 - `stadsdeel`: alleen invullen als de advertentie het noemt of het zeker is, anders `null`.
 - `huur`, `service`, `m2`, `slaapkamers`: getallen. `service` en `slaapkamers` zijn `null` als ze niet vermeld zijn.
 - `segment`: `middenhuur` (kale huur tot en met € 1.263,32 in 2027, of de verhuurder noemt het zelf middenhuur) of `vrije sector`.

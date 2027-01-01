@@ -205,7 +205,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 2,
+  "rang": 1,
   "inkomenseis": "€ 5.476 bruto per maand (4 keer de huur)",
   "factor": [
    4,
@@ -236,7 +236,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 3,
+  "rang": 2,
   "inkomenseis": "€ 5.792 bruto per maand (4 keer de huur)",
   "factor": [
    4,
@@ -267,7 +267,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 4,
+  "rang": 3,
   "inkomenseis": "€ 5.985 bruto per maand (3.5 keer de huur)",
   "factor": [
    3.5,
@@ -326,7 +326,7 @@
   "slaapkamers": null,
   "segment": "vrije sector",
   "kans": "redelijk",
-  "rang": 5,
+  "rang": 4,
   "inkomenseis": "€ 72.180 bruto per jaar (45 keer de huur)",
   "factor": [
    3.75,
@@ -637,7 +637,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 7,
+  "rang": 6,
   "inkomenseis": "€ 5.775 tot € 6.600 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -668,7 +668,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 6,
+  "rang": 5,
   "inkomenseis": "€ 5.870 tot € 6.708 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -783,7 +783,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 10,
+  "rang": 9,
   "inkomenseis": "€ 5.985 tot € 6.840 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -1614,8 +1614,8 @@
   "sluit": null,
   "reacties": null,
   "gecontroleerd": "2027-01-01T09:09",
-  "notitie": "Nieuw gebouw Athene in de wijk Olympiade. Beide inkomens tellen volledig mee. De tekst noemt nog 1 september, dus vraag eerst of de woning echt vrij is.",
-  "status": "beschikbaar",
+  "notitie": "Ligt in Amstelveen, buiten het zoekgebied.",
+  "status": "weg",
   "eerst_gezien": "2026-12-30T12:37",
   "laatst_gezien": "2027-01-01T09:09"
  },
@@ -1660,7 +1660,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 8,
+  "rang": 7,
   "inkomenseis": "€ 6.013 tot € 6.872 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
@@ -1691,7 +1691,7 @@
   "slaapkamers": 2,
   "segment": "vrije sector",
   "kans": "klein",
-  "rang": 9,
+  "rang": 8,
   "inkomenseis": "€ 6.013 tot € 6.872 bruto per maand (3,5 tot 4 keer de huur)",
   "factor": [
    3.5,
