@@ -5,7 +5,7 @@ import Observation
 @MainActor
 @Observable
 final class Winkel {
-    private(set) var huur: [Huurwoning] = []
+    private var gepubliceerd: [Huurwoning] = []
     private(set) var koop: [Koopwoning] = []
     private(set) var updates: [Update] = []
     private(set) var fout: String?
@@ -65,6 +65,20 @@ final class Winkel {
             vul(h, k, u)
         }
         snel = Self.bewaard("snel")
+    }
+
+    /// De woningen van de site. Zag de snelle controle later dat er een weg is, dan valt hij meteen af.
+    var huur: [Huurwoning] {
+        guard let snel else { return gepubliceerd }
+        let gezien = Dictionary(snel.woningen.map { ($0.id, $0) }) { eerste, _ in eerste }
+        return gepubliceerd.map { woning in
+            guard woning.isOpen, let nu = gezien[woning.id], nu.status != "open",
+                  let gelezen = snel.bronnen[nu.verhuurder]?.gelezen, gelezen > woning.gecontroleerd ?? "" else { return woning }
+            var weg = woning
+            weg.status = "weg"
+            weg.notitie = "Status bij \(nu.verhuurder): \((nu.stand ?? "niet meer beschikbaar").lowercased())."
+            return weg
+        }
     }
 
     /// Open woningen waarop je nog niet hebt gereageerd. Huurwoningen met een te hoge huureis komen nergens in beeld.
@@ -210,7 +224,7 @@ final class Winkel {
     }
 
     private func vul(_ h: [Huurwoning], _ k: [Koopwoning], _ u: [Update]) {
-        huur = h
+        gepubliceerd = h
         koop = k
         updates = u.sorted { $0.tijd > $1.tijd }
         isGeladen = true

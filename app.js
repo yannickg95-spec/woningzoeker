@@ -230,6 +230,16 @@
       .sort((a, b) => (b.online_sinds || b.eerst_gezien).localeCompare(a.online_sinds || a.eerst_gezien));
   }
 
+  // Zag de snelle controle na de laatste update dat een woning weg is, dan valt hij meteen af.
+  function verwerkStatus(snel) {
+    const gezien = new Map(snel.woningen.map((w) => [w.id, w]));
+    return woningen.map((w) => {
+      const nu = gezien.get(w.id);
+      if (!isOpen(w) || !nu || nu.status === "open" || !((snel.bronnen[nu.verhuurder]?.gelezen || "") > (w.gecontroleerd || ""))) return w;
+      return { ...w, status: "weg", notitie: `Status bij ${nu.verhuurder}: ${(nu.stand || "niet meer beschikbaar").toLowerCase()}.` };
+    });
+  }
+
   // Huurwoningen met een te hoge huureis komen nergens in beeld. Zonder ingevuld inkomen is dat bij een net gevonden woning niet te zeggen.
   const mag = (w) => { const t = toets(w); return t ? t[0] !== "nee" : w.kans !== "gevonden"; };
 
@@ -338,6 +348,7 @@
     toonUpdates();
     // De snelle controle is een extra: lukt die niet, dan blijft de rest van de pagina gewoon werken.
     haal(SNEL).then((snel) => {
+      woningen = verwerkStatus(snel);
       vondsten = maakVondsten(snel);
       $("snel").textContent = `Snelle controle bij verhuurders: ${datum(snel.tijd)}`;
       toon();

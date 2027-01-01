@@ -40,8 +40,8 @@ struct Huurwoning: Woning, Codable {
     let gecontroleerd: String?
     let online_sinds: String?
     let eerst_gezien: String
-    let notitie: String
-    let status: String
+    var notitie: String
+    var status: String
 
     var isOpen: Bool { status == "beschikbaar" && !(sluit.map { $0 < Tijd.nu } ?? false) }
     var kansTekst: String {
@@ -116,6 +116,7 @@ struct Vondst: Codable, Sendable {
     let m2: Double
     let slaapkamers: Int?
     let status: String
+    let stand: String?
     let reacties: Int?
     let online_sinds: String?
     let sluit: String?

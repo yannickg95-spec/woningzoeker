@@ -318,6 +318,19 @@ def verdiep(w):
     return past(w) and not VOORRANG.search(t) and not re.search(r"alleen voor (senioren|gezinnen|studenten)|55\s?\+|65\s?\+", t, re.I)
 
 
+def volg_verdwenen(eerder, lijst, op_site):
+    """Woningen van de site die niet meer in een volledig gelezen lijst staan. Pas na twee keer missen zijn ze echt weg."""
+    gezien, actief = {w["link"] for w in lijst}, {w["link"] for w in op_site}
+    uit = []
+    for w in eerder:
+        if w["link"] in actief and w["link"] not in gezien:
+            w = {**w, "gemist": w.get("gemist", 0) + 1}
+            if w["gemist"] >= 2:
+                w["status"], w["stand"] = "bezet", "Niet meer online"
+            uit.append(w)
+    return uit
+
+
 def heropend(oud):
     """Of een afgevallen woning alleen tijdelijk bezet was en dus weer interessant kan zijn."""
     n = oud["notitie"].lower()
@@ -398,6 +411,8 @@ def main():
             if naam == "MVGM Wonen":  # van MVGM lezen we alleen de nieuwste pagina's: oudere woningen blijven staan
                 gevonden += volg_mvgm([w for w in oud["woningen"] if w["verhuurder"] == naam and w["link"] not in passend],
                                       [w for w in bekend if w["status"] == "beschikbaar" and w["link"].startswith("https://ikwilhuren.nu/") and w["link"] not in passend])
+            else:  # van de andere verhuurders lezen we de hele lijst
+                gevonden += volg_verdwenen([w for w in oud["woningen"] if w["verhuurder"] == naam], lijst, [w for w in bekend if w["status"] == "beschikbaar"])
             print(f"{naam}: {len(lijst)} gelezen, {len(passend)} passend")
         except Exception as e:
             fout = f"{type(e).__name__}: {e}"[:120]
