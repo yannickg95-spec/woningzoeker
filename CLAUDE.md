@@ -27,6 +27,9 @@ Is de eis niet zeker, ga dan uit van de gunstigste: `factor` `[3.5, 4]`, `factor
 
 Zeker is een eis alleen als hij in de advertentie staat, of als de verhuurder op zijn eigen site één vaste eis noemt voor al zijn woningen. Dat geldt nu voor Vesteda en BPD Woningfonds.
 
+### Aantal slaapkamers
+Noemen de kenmerken 2 slaapkamers, maar de omschrijving of plattegrond maar 1, dan voldoet de woning niet: niet toevoegen, of op `weg` zetten. De regel van de gunstigste eis geldt alleen voor de huureis.
+
 ## Koopwoningen
 Ruimte-eisen: meer dan 40 m² en minimaal 2 slaapkamers. De hoogste vraagprijs staat in de opdracht van de update. Neem ze over van Funda, want daar houdt de verkopende makelaar de status zelf bij. Niet toevoegen: verhuurde woningen, 55+-woningen en veilingen. Zet een woning op `weg` als er staat: onder bod, onder optie, verkocht onder voorbehoud of verkocht, of als hij niet meer in een volledig gelezen lijst staat.
 
