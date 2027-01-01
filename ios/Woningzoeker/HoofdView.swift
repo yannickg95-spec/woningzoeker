@@ -150,7 +150,7 @@ struct GereageerdView: View {
                         }
                         if winkel.aanvragenMVGM > 0 {
                             Text("MVGM staat 5 aanvragen tegelijk toe. Je hebt er \(winkel.aanvragenMVGM) openstaan.")
-                                .foregroundStyle(winkel.aanvragenMVGM >= 5 ? .red : .secondary)
+                                .foregroundStyle(winkel.aanvragenMVGM >= 5 ? Color.red : Color.secondary)
                         }
                         ForEach(huur) { HuurKaart(woning: $0).id($0.id) }
                         ForEach(koop) { KoopKaart(woning: $0).id($0.id) }

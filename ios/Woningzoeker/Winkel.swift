@@ -44,9 +44,12 @@ final class Winkel {
         // Eerdere versies bewaarden alleen een lijst met vinkjes.
         let vinkjes = UserDefaults.standard.stringArray(forKey: Self.gereageerdSleutel) ?? []
         let bewaardeVoortgang = UserDefaults.standard.dictionary(forKey: Self.voortgangSleutel) as? [String: String]
-        voortgang = bewaardeVoortgang?.compactMapValues(Voortgang.init) ?? Dictionary(vinkjes.map { ($0, .gereageerd) }) { eerste, _ in eerste }
-        wachtend = (UserDefaults.standard.dictionary(forKey: Self.wachtendSleutel) ?? [:]).compactMapValues {
-            $0 as? String ?? ($0 as? Bool).map { $0 ? Voortgang.gereageerd.rawValue : "" }
+        let oudeVoortgang = Dictionary(vinkjes.map { ($0, Voortgang.gereageerd) }) { eerste, _ in eerste }
+        voortgang = bewaardeVoortgang?.compactMapValues { Voortgang(rawValue: $0) } ?? oudeVoortgang
+        wachtend = (UserDefaults.standard.dictionary(forKey: Self.wachtendSleutel) ?? [:]).compactMapValues { (waarde: Any) -> String? in
+            if let tekst = waarde as? String { return tekst }
+            guard let aan = waarde as? Bool else { return nil }
+            return aan ? Voortgang.gereageerd.rawValue : ""
         }
         filter = UserDefaults.standard.data(forKey: Self.filterSleutel)
             .flatMap { try? JSONDecoder().decode(KoopFilter.self, from: $0) } ?? KoopFilter()
