@@ -13,6 +13,7 @@ import json
 import os
 import pathlib
 import re
+import socket
 import subprocess
 import sys
 import time
@@ -27,6 +28,8 @@ WORTEL = pathlib.Path(__file__).resolve().parent.parent
 AGENT = "Woningzoeker/1.0 (persoonlijke woningzoeker; +https://github.com/yannickg95-spec/woningzoeker)"
 ZONE = zoneinfo.ZoneInfo("Europe/Amsterdam")
 HOOGSTE_HUUR = 1800
+# Woningen voor woningdelers, zie CLAUDE.md.
+DELEN = re.compile(r"^cruquiusweg (85|87)\b", re.I)
 IJBURG = re.compile(r"^(bert haanstrakade|krijn taconiskade|pieter holmplein|ijburglaan|haveneiland|eva besnyostraat|cas oorthuyskade)\b", re.I)
 DOELGROEP = re.compile(r"senior|55\s?\+|65\s?\+|student|zorgwoning|woningdelen|parkeer|garage", re.I)
 VOORRANG = re.compile(r"sociale (huur)?woning[^.]{0,60}(achterla|vrijkom|leeg)|doorstro(om|mer)", re.I)
@@ -35,6 +38,10 @@ VOORRANG = re.compile(r"sociale (huur)?woning[^.]{0,60}(achterla|vrijkom|leeg)|d
 def nu():
     return datetime.datetime.now(ZONE)
 
+
+# GitHub heeft geen IPv6, en een deel van de verhuurders biedt dat wel aan.
+_zoek_adres = socket.getaddrinfo
+socket.getaddrinfo = lambda host, poort, familie=0, *rest, **kw: _zoek_adres(host, poort, socket.AF_INET, *rest, **kw)
 
 _robots = {}
 
@@ -56,8 +63,16 @@ def mag(url):
 
 def _open(url):
     vraag = urllib.request.Request(url.replace("|", "%7C").replace(" ", "%20"), headers={"User-Agent": AGENT, "Accept-Language": "nl"})
-    with urllib.request.urlopen(vraag, timeout=40) as antwoord:
-        return antwoord.read().decode("utf-8", "replace")
+    for poging in (1, 2):
+        try:
+            with urllib.request.urlopen(vraag, timeout=40) as antwoord:
+                return antwoord.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError:
+            raise  # een weigering accepteren we meteen
+        except (urllib.error.URLError, TimeoutError):
+            if poging == 2:
+                raise
+            time.sleep(5)
 
 
 def pagina(url, browser=False):
@@ -160,10 +175,10 @@ def vanderlinden():
         kaart = kaart.split('class="woninginfo"')[0]
         stand = re.search(r'class="fotolabel">(.*?)</div>', kaart, re.S)
         stand = schoon(stand.group(1)) if stand else "Direct beschikbaar"
-        slk = re.search(r'kiko-bedroom"></span>\s*(\d+)', kaart)
+        slk = re.search(r'kiko-bedroom"></span>\s*(\d+)', kaart)  # ondanks de naam is dit het aantal kamers
         open_ = "beschikbaar" in stand.lower() and not DOELGROEP.search(schoon(kaart))
         lijst.append(woning("Van der Linden", schoon(adres.group(1)), schoon(plaats.group(1)), "https://www.vanderlinden.nl" + link.group(1),
-                            prijs(schoon(kaart)), maat(schoon(kaart)), int(slk.group(1)) if slk else None, open_, stand=stand))
+                            prijs(schoon(kaart)), maat(schoon(kaart)), int(slk.group(1)) - 1 if slk else None, open_, stand=stand))
     return lijst
 
 
@@ -187,7 +202,7 @@ def bpd():
 
 def nmg():
     lijst = []
-    t = pagina("https://nmgwonen.nl/huur?plaats=amsterdam")
+    t = re.sub(r"<svg\b.*?</svg>", "", pagina("https://nmgwonen.nl/huur?plaats=amsterdam"), flags=re.S)
     for kaart in re.findall(r'<article class="house huur.*?</article>', t, re.S):
         link = re.search(r'href="(https://nmgwonen\.nl/woning/([^"/]+)/)"', kaart)
         if not link or not link.group(2).startswith("amsterdam-"):
@@ -202,7 +217,74 @@ def nmg():
     return lijst
 
 
-BRONNEN = {"MVGM Wonen": mvgm, "vb&t": vbt, "Van der Linden": vanderlinden, "BPD Woningfonds": bpd, "NMG Wonen": nmg}
+def schep():
+    lijst = []
+    for nummer in (1, 2, 3):
+        t = pagina(f"https://zoeken.schepvastgoedmanagers.nl/huur/woningen?order=-published_at&page={nummer}&filter=stage:available|area:cities/Amsterdam", browser=True)
+        kaarten = re.findall(r'<a [^>]*href="(/huur/woningen/[^"]+)"[^>]*class="app-link offer-card__content">(.*?)</a>', t, re.S)
+        for link, kaart in kaarten:
+            kop = re.search(r'class="offer-card__title[^"]*">(.*?)</div>', kaart, re.S)
+            plaats = re.search(r"(\d{4})\s?([A-Z]{2}),\s*([^<]+)<", kaart)
+            if not kop or not plaats:
+                continue
+            delen = [schoon(d) for d in re.findall(r'class="property__details--item">(.*?)</span>', kaart, re.S)]
+            slk = [d for d in delen if re.fullmatch(r"\d", d)]
+            lijst.append(woning("Schep", schoon(kop.group(1)), plaats.group(3).title(), "https://zoeken.schepvastgoedmanagers.nl" + link, prijs(schoon(kaart)),
+                                min((maat(d) for d in delen if maat(d)), default=None), int(slk[-1]) if slk else None, True, stand="Beschikbaar",
+                                postcode=plaats.group(1) + plaats.group(2)))
+        if len(kaarten) < 12:
+            break
+    return lijst
+
+
+def vesteda():
+    lijst = []
+    t = pagina("https://www.vesteda.com/nl/woning-zoeken?placeType=1&radius=5&s=Amsterdam&sc=woning&latitude=52.3676&longitude=4.9041&priceFrom=500&priceTo=1800", browser=True)
+    for kaart in t.split('class="o-card--listview-container"')[1:]:
+        link = re.search(r'href="(/nl/huurwoningen-[^"]+)"', kaart)
+        kop = re.search(r"<h3[^>]*>(.*?)</h3>", kaart, re.S)
+        if not link or not kop:
+            continue
+        kaal = schoon(kaart)
+        slk = re.search(r"slaapkamer\(s\)\s*(\d+)", kaal)
+        m2 = re.search(r"Woonoppervlakte\s*(\d+)", kaal)
+        bezet = re.search(r"gereserveerd|verhuurd onder voorbehoud|woningdelen|sleutelberoep\w*|voorrang verlaten sociale huurwoning|50\+|senioren", kaal, re.I)
+        naam, _, plaats = schoon(kop.group(1)).partition(",")
+        if not plaats:
+            plaats = "Amsterdam" if re.search(r"-amsterdam-\d+$", link.group(1)) else "elders"
+            naam = re.sub(r"\s+Amsterdam$", "", naam)
+        lijst.append(woning("Vesteda", naam, plaats, "https://www.vesteda.com" + link.group(1), prijs(kaal), int(m2.group(1)) if m2 else None,
+                            int(slk.group(1)) if slk else None, not bezet, stand=bezet.group().capitalize() if bezet else "Te huur"))
+    return lijst
+
+
+BRONNEN = {"MVGM Wonen": mvgm, "vb&t": vbt, "Van der Linden": vanderlinden, "BPD Woningfonds": bpd, "NMG Wonen": nmg, "Schep": schep, "Vesteda": vesteda}
+
+# Gebruikelijke huureis per verhuurder, zie BRONNEN.md: (laagste factor, hoogste factor, deel van het tweede inkomen).
+EISEN = {"MVGM Wonen": (3.5, 4, None), "vb&t": (4, 4, 100), "Van der Linden": (4, 4, 100), "BPD Woningfonds": (4, 4, 100), "NMG Wonen": (3.5, 4, 100),
+         "Schep": (3.5, 4, None), "Vesteda": (4, 4, 100)}
+
+
+def lees_eis(w, t):
+    """Zoekt de huureis op de woningpagina, anders geldt de gebruikelijke eis van de verhuurder."""
+    laag, hoog, tweede = EISEN[w["verhuurder"]]
+    bron = "gebruikelijk"
+    zinnen = [z for z in re.split(r"(?<=[a-z)])[.!?]\s+|(?<=\d)\.\s+(?=[A-Z])", t) if re.search(r"inkomen", z, re.I)]
+    for zin in zinnen:
+        m = re.search(r"(\d{1,2}(?:,\d{1,2})?)\s*(?:maal|keer|x|×)", zin, re.I)
+        if m:
+            keer = getal(m.group(1))
+            keer = keer / 12 if 30 <= keer <= 60 else keer
+            if 2.5 <= keer <= 5:
+                laag = hoog = round(keer, 2)
+                bron = "verhuurder"
+                break
+    alles = " ".join(zinnen)
+    if re.search(r"tweede inkomen[^.]{0,60}(100 ?(%|procent)|volledig|helemaal)|beide inkomens[^.]{0,40}(100|volledig)", alles, re.I):
+        tweede = 100
+    elif re.search(r"50 ?(%|procent)[^.]{0,40}tweede|tweede[^.]{0,60}(50 ?(%|procent)|de helft)", alles, re.I):
+        tweede = 50
+    w.update(factor=[laag, hoog], factor_bron=bron, tweede_inkomen=tweede)
 
 
 def past(w):
@@ -210,27 +292,28 @@ def past(w):
     cijfers = int(w["postcode"][:4]) if w["postcode"] else None
     return (w["plaats"].lower() == "amsterdam" and w["huur"] is not None and 300 <= w["huur"] <= HOOGSTE_HUUR
             and w["m2"] is not None and w["m2"] > 40 and (w["slaapkamers"] is None or w["slaapkamers"] >= 2)
-            and not (cijfers and (1101 <= cijfers <= 1108 or cijfers in (1086, 1087))) and not IJBURG.match(w["adres"]))
+            and not (cijfers and (1101 <= cijfers <= 1108 or cijfers in (1086, 1087))) and not IJBURG.match(w["adres"]) and not DELEN.match(w["adres"]))
 
 
 def verdiep(w):
     """Leest de woningpagina: doelgroep, voorrang, inkomenseis en sluitdatum. Geeft False als de woning afvalt."""
     try:
-        t = schoon(pagina(w["link"]))
+        t = schoon(pagina(w["link"], browser=w["verhuurder"] in ("Schep", "Vesteda")))
     except Exception as e:
         print(f"{w['adres']}: woningpagina niet gelezen ({type(e).__name__})")
+        lees_eis(w, "")
         return True
     if w["verhuurder"] == "MVGM Wonen":
         t = t.split("Omschrijving", 1)[-1].split("Plattegronden")[0].split("Vergelijkbare huurwoningen")[0]
     code = re.search(r"\b(1\d{3})\s?([A-Z]{2})\b", t)
     if code and not w["postcode"]:
         w["postcode"] = code.group(1) + code.group(2)
-    slk = re.search(r"(?:slaapkamers?:?\s+(\d)\b|\b(\d)\s+slaapkamers?)", t, re.I)
+    slk = re.search(r"\bslaapkamers?:?\s+(\d)\b(?!\s*(?:m2|m²|e\b))", t, re.I) or re.search(r"(?<!m2 )(?<!m )\b(\d)\s+slaapkamers?\b", t, re.I)
     if slk and w["slaapkamers"] is None:
-        w["slaapkamers"] = int(slk.group(1) or slk.group(2))
-    eis = re.search(r"[^.!?]*\b(?:inkomenseis|inkomen)\b[^.!?]*(?:\d[^.!?]*){1}[.!?]", t, re.I)
-    if eis and len(eis.group()) < 260:
-        w["eis"] = eis.group().strip()
+        w["slaapkamers"] = int(slk.group(1))
+    if w["slaapkamers"] is not None and re.search(r"\b(2-kamer|tweekamer|met (1|één|een) slaapkamer)", t, re.I):
+        w["let_op"] = "De omschrijving noemt 1 slaapkamer. Kijk op de plattegrond."
+    lees_eis(w, t)
     return past(w) and not VOORRANG.search(t) and not re.search(r"alleen voor (senioren|gezinnen|studenten)|55\s?\+|65\s?\+", t, re.I)
 
 
@@ -256,7 +339,7 @@ def vergelijk(oud, gevonden, bekend):
         site = op_link.get(w["link"].rstrip("/")) or op_id.get(w["id"])
         w["eerst_gezien"] = vorige["eerst_gezien"] if vorige else tijd
         if vorige:
-            w.update({v: vorige[v] for v in ("postcode", "slaapkamers", "sluit", "online_sinds", "eis", "afgekeurd") if w.get(v) is None and vorige.get(v) is not None})
+            w.update({v: vorige[v] for v in ("postcode", "slaapkamers", "sluit", "online_sinds", "factor", "factor_bron", "tweede_inkomen", "let_op", "afgekeurd") if w.get(v) is None and vorige.get(v) is not None})
         w["op_site"] = bool(site)
         if site and site["status"] == "beschikbaar":
             if vorige and vorige["status"] != w["status"]:
@@ -325,7 +408,7 @@ def main():
     te_melden = [w for w in nieuw if w["verhuurder"] not in nieuwe_bronnen]
     for w in stand if a.toon else nieuw + veranderd:
         print(f"{'NIEUW' if w in nieuw else 'ANDERS' if w in veranderd else '     '} {w['verhuurder']}: {w['adres']} {w['postcode']} {euro(w['huur'])} {w['m2']} m2 slk={w['slaapkamers']} "
-              f"{w['stand']} reacties={w['reacties']} online={w['online_sinds']} op_site={w['op_site']} eis={w.get('eis')} {w['link']}")
+              f"{w['stand']} reacties={w['reacties']} online={w['online_sinds']} op_site={w['op_site']} eis={w.get('factor')}/{w.get('factor_bron')}/{w.get('tweede_inkomen')} {w.get('let_op') or ''} {w['link']}")
     bestand.parent.mkdir(parents=True, exist_ok=True)
     bestand.write_text(json.dumps({"tijd": tijd, "bronnen": bronnen, "woningen": stand}, ensure_ascii=False, indent=1) + "\n")
     berichten = meldingen(te_melden, veranderd)
