@@ -52,6 +52,9 @@ def maak(updates):
         tekst = "Er zijn geen woningen afgevallen." if not weg else f"{weg} woning{'' if weg == 1 else 'en'} afgevallen."
         return "Geen nieuwe woningen", tekst, None, False
     beste = nieuw[0]
+    if all(u.get("nagekeken") for u in updates):  # deze woning is al gemeld door de snelle controle
+        kop = f"Nagekeken: {beste['adres']} past" if len(nieuw) == 1 else f"Nagekeken: {len(nieuw)} woningen passen"
+        return kop, f"{omschrijf(beste)}. Lees de notitie in de app." if len(nieuw) == 1 else ", ".join(w["adres"] for w in nieuw), beste["id"], True
     if len(nieuw) == 1:
         return f"Nieuw: {beste['adres']}, {beste['plaats']}", omschrijf(beste), beste["id"], True
     return f"{len(nieuw)} nieuwe woningen", f"{beste['adres']}: {omschrijf(beste)}. En nog {len(nieuw) - 1}.", beste["id"], True

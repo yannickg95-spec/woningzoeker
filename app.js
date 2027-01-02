@@ -316,7 +316,7 @@
     if (!zichtbaar.length && !teKoop.length) {
       doel.append(el("p", "leeg", filter === "kopen" && openKoop.length
         ? "Geen koopwoning past bij je filters."
-        : "Er staan nu geen nieuwe passende woningen open. De volgende update komt om 08:40 of 16:40."));
+        : "Er staan nu geen nieuwe passende woningen open. Nieuwe huurwoningen verschijnen hier vanzelf; de volgende grote update komt om 08:40."));
     }
   }
 

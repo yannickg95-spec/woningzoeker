@@ -1,6 +1,6 @@
 # Woningzoeker
 
-Statische site met huurwoningen in Amsterdam en koopwoningen in en rond Amsterdam. Wordt twee keer per dag bijgewerkt en via GitHub Pages getoond vanaf `main`.
+Statische site met huurwoningen in Amsterdam en koopwoningen in en rond Amsterdam. Krijgt elke ochtend een grote update. Nieuwe huurwoningen uit de snelle controle worden overdag elk uur nagekeken. Staat online via GitHub Pages, vanaf `main`.
 
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
@@ -87,7 +87,7 @@ Lang online betekent niet dat er weinig belangstelling is. In `BRONNEN.md` staat
 `id` (begint met `koop-`), `adres`, `plaats`, `stadsdeel`, `prijs` (vraagprijs als geheel getal), `m2`, `slaapkamers`, `vve` en `stookkosten` (per maand, of `null` als het niet vermeld is; `vve` is `0` bij een huis zonder VvE), `erfpacht` (korte tekst of `null`), `energielabel`, `bouwjaar`, `makelaar`, `link`, `op_funda` (`JJJJ-MM-DD` of `null`), `rang` (1 = laagste en duidelijkste vaste kosten, zonder gaten; huizen met een onzekere fundering onderaan), `gecontroleerd`, `notitie`, `status`, `eerst_gezien`, `laatst_gezien`.
 
 ## Velden van een update
-`tijd`, `samenvatting` (één of twee zinnen, staat groot bovenaan de site), `nieuw` en `weg` (lijsten met id's van huur- en koopwoningen), `niet_gelukt` (bronnen die niet te lezen waren). Voeg ook een item toe als er niets nieuws is.
+`tijd`, `samenvatting` (één of twee zinnen, staat groot bovenaan de site), `nieuw` en `weg` (lijsten met id's van huur- en koopwoningen), `niet_gelukt` (bronnen die niet te lezen waren). Voeg bij de grote update ook een item toe als er niets nieuws is. `nagekeken`: `true` als de update alleen woningen bevat die de snelle controle al had gemeld; de melding zegt dan dat ze zijn nagekeken. Bij een grote update weglaten.
 
 ## Velden van een project
 `naam`, `huur`, `woningen`, `stand`, `doen` en `link`, allemaal korte tekst.
