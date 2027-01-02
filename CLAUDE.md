@@ -1,6 +1,6 @@
 # Woningzoeker
 
-Statische site met huurwoningen in Amsterdam en koopwoningen in en rond Amsterdam. Krijgt elke ochtend een grote update. Nieuwe huurwoningen uit de snelle controle worden overdag elk uur nagekeken. Staat online via GitHub Pages, vanaf `main`.
+Statische site met huurwoningen in Amsterdam en koopwoningen in en rond Amsterdam. Krijgt elke ochtend een grote update. Nieuwe huurwoningen uit de snelle controle worden overdag elke twee uur nagekeken. Staat online via GitHub Pages, vanaf `main`.
 
 ## De site is openbaar
 Zet nooit namen, inkomens, spaargeld, winst, huidige woonsituatie, contactgegevens of reacties van verhuurders in deze repo, ook niet in commitberichten. Schrijf in een notitie wat de verhuurder vraagt of wat er onduidelijk is, niet of de zoekers daaraan voldoen.
