@@ -7,6 +7,8 @@ Meldt WebFetch `PROVENANCE_REQUIRED`, zoek de pagina dan met WebSearch en open d
 
 Voorbeeld: zoek op "vb&t verhuurmakelaars woningen te huur Amsterdam aanbod". Dat geeft links als https://www.vbtverhuurmakelaars.nl/en/woningen/3. Niet elke lijst staat in de zoekresultaten.
 
+Voor Funda werkt dit ook: een zoekopdracht beperkt tot funda.nl geeft lijsten per plaats, zoals https://www.funda.nl/zoeken/koop/?selected_area=%5B%22amsterdam%22%5D&price=%22-300000%22. Je ziet dan alleen de eerste 15 woningen, en soms een oude kopie. Woningpagina's die in zo'n lijst staan, zijn daarna ook te lezen.
+
 ## Snelle controle: begin hier
 GitHub leest elk half uur tussen ongeveer 06:00 en 23:00 het aanbod van MVGM, vb&t, Van der Linden, BPD, NMG, Schep en Vesteda (`tools/snel.py`). Het resultaat staat op de branch `snel`:
 
