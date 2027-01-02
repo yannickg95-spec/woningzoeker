@@ -104,7 +104,7 @@ for w in koop:
 if sorted(w["rang"] for w in koop if w.get("status") == "beschikbaar") != list(range(1, sum(w.get("status") == "beschikbaar" for w in koop) + 1)):
     fouten.append("rang in koop.json moet doorlopen van 1 tot en met het aantal")
 for u in updates:
-    if set(u) != {"tijd", "samenvatting", "nieuw", "weg", "niet_gelukt"} or not TIJD.fullmatch(u["tijd"]):
+    if set(u) - {"nagekeken"} != {"tijd", "samenvatting", "nieuw", "weg", "niet_gelukt"} or not TIJD.fullmatch(u["tijd"]):
         fouten.append(f"update {u.get('tijd')}: velden of tijd kloppen niet")
         continue
     for i in u["nieuw"] + u["weg"]:
